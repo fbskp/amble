@@ -1,75 +1,105 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "": {
-      "shouldTranslate": false
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+      "shouldTranslate" : false
     },
-    "%@ and %@ to go. No rush.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch %@ und %@. Keine Eile."
+    "%@ and %@ to go. No rush." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch %@ und %@. Keine Eile."
           }
         }
       }
     },
-    "%@ to %@ km/h, step %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ bis %@ km/h, Schritt %@"
+    "%@ km to go" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch %@ km"
           }
         }
       }
     },
-    "%@ to go. No rush.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch %@. Keine Eile."
+    "%@ to %@ km/h, step %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bis %@ km/h, Schritt %@"
           }
         }
       }
     },
-    "%lld %%": {
-      "shouldTranslate": false
+    "%@ to go. No rush." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch %@. Keine Eile."
+          }
+        }
+      }
     },
-    "%lld more minutes": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Minute"
+    "%@ walked in total" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ insgesamt gegangen"
+          }
+        }
+      }
+    },
+    "%@ · %@ · avg. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ · Ø %3$@"
+          }
+        }
+      }
+    },
+    "%lld %%" : {
+      "shouldTranslate" : false
+    },
+    "%lld more minutes" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Minute"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Minuten"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Minuten"
                 }
               }
             }
           }
         },
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more minute"
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more minute"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more minutes"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more minutes"
                 }
               }
             }
@@ -77,89 +107,39 @@
         }
       }
     },
-    "%lld more walks": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Spaziergang"
+    "%lld more walks" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Spaziergang"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Spaziergänge"
-                }
-              }
-            }
-          }
-        },
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more walk"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more walks"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld of %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld von %lld"
-          }
-        }
-      }
-    },
-    "%lld weeks in a row": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Woche in Folge"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Wochen in Folge"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Spaziergänge"
                 }
               }
             }
           }
         },
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld week in a row"
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more walk"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld weeks in a row"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more walks"
                 }
               }
             }
@@ -167,2052 +147,3199 @@
         }
       }
     },
-    "A calm companion for your walking pad.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein ruhiger Begleiter für dein Walking Pad."
+    "%lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von %lld"
           }
         }
       }
     },
-    "A sloth sleeping": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein schlafendes Faultier"
+    "%lld weeks in a row" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Woche in Folge"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wochen in Folge"
+                }
+              }
+            }
           }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld week in a row"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weeks in a row"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "A calm companion for your walking pad." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein ruhiger Begleiter für dein Walking Pad."
+          }
+        }
+      }
+    },
+    "A capybara sleeping" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein schlafendes Capybara"
+          }
+        }
+      }
+    },
+    "A capybara walking" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Capybara beim Gehen"
+          }
+        }
+      }
+    },
+    "A koala sleeping" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein schlafender Koala"
+          }
+        }
+      }
+    },
+    "A koala walking" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Koala beim Gehen"
+          }
+        }
+      }
+    },
+    "A message from a very patient friend: it's walk o'clock." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein sehr geduldiger Freund lässt ausrichten: Zeit für eine Runde."
+          }
+        }
+      }
+    },
+    "A penguin sleeping" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein schlafender Pinguin"
+          }
+        }
+      }
+    },
+    "A penguin walking" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Pinguin beim Gehen"
+          }
+        }
+      }
+    },
+    "A sloth sleeping" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein schlafendes Faultier"
+          }
+        }
+      }
+    },
+    "A sloth walking" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Faultier beim Gehen"
+          }
+        }
+      }
+    },
+    "A snail sleeping" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine schlafende Schnecke"
+          }
+        }
+      }
+    },
+    "A snail walking" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine laufende Schnecke"
+          }
+        }
+      }
+    },
+    "A tortoise sleeping" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine schlafende Schildkröte"
+          }
+        }
+      }
+    },
+    "A tortoise walking" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine laufende Schildkröte"
+          }
+        }
+      }
+    },
+    "A week runs from %@ to %@. Both goals must be reached to complete it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Woche läuft von %@ bis %@. Beide Ziele müssen erreicht werden, um sie abzuschließen."
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info"
+          }
+        }
+      }
+    },
+    "Achievement unlocked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfolg freigeschaltet"
+          }
+        }
+      }
+    },
+    "Achievements" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfolge"
+          }
+        }
+      }
+    },
+    "Achievements unlocked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfolge freigeschaltet"
+          }
+        }
+      }
+    },
+    "Ah, the perfect speed. Fast enough to count, slow enough to enjoy." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genau mein Tempo: Es zählt, und man kann es trotzdem genießen."
+          }
+        }
+      }
+    },
+    "All walks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Spaziergänge"
+          }
+        }
+      }
+    },
+    "Amble can start and stop the belt and change its speed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amble kann das Band starten und stoppen und die Geschwindigkeit ändern."
+          }
+        }
+      }
+    },
+    "Amble controls your pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amble steuert dein Pad"
+          }
+        }
+      }
+    },
+    "Amble is not allowed to write workouts. Enable it in Settings > Health > Data Access." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amble darf keine Workouts schreiben. Aktiviere das unter Einstellungen > Health > Datenzugriff & Geräte."
+          }
+        }
+      }
+    },
+    "Amble works with pads that follow the standard Bluetooth fitness protocol (FTMS). It has only been verified with one pad model, so others may work only partly. Pads without a step count are normal: Amble estimates steps from distance." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amble funktioniert mit Pads, die das standardisierte Bluetooth-Fitnessprotokoll (FTMS) unterstützen. Es wurde bisher nur mit einem Pad-Modell geprüft, andere funktionieren daher möglicherweise nur teilweise. Pads ohne Schrittzähler sind normal: Amble schätzt die Schritte anhand der Strecke."
+          }
+        }
+      }
+    },
+    "Apple Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Health"
+          }
+        }
+      }
+    },
+    "Apple Health did not accept your walk from %@, even after several tries, so it was not saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Health hat deinen Spaziergang vom %@ auch nach mehreren Versuchen nicht angenommen. Er wurde nicht gespeichert."
+          }
+        }
+      }
+    },
+    "Around the Tree" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um den Baum"
+          }
+        }
+      }
+    },
+    "Automatic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        }
+      }
+    },
+    "Automatic follows your region. The pad itself always works in km/h; Amble only converts what it shows." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch richtet sich nach deiner Region. Das Pad selbst arbeitet immer in km/h; Amble rechnet nur die Anzeige um."
+          }
+        }
+      }
+    },
+    "Average in Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durchschnitt in Health"
+          }
+        }
+      }
+    },
+    "Average speed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ø Tempo"
+          }
+        }
+      }
+    },
+    "Awards" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfolge"
+          }
+        }
+      }
+    },
+    "Bluetooth is off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth ist aus"
+          }
+        }
+      }
+    },
+    "Bluetooth not ready" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth nicht bereit"
+          }
+        }
+      }
+    },
+    "Bluetooth not supported" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth wird nicht unterstützt"
+          }
+        }
+      }
+    },
+    "Bluetooth permission denied (Settings > Amble)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth-Zugriff verweigert (Einstellungen > Amble)"
+          }
+        }
+      }
+    },
+    "Branch to Branch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von Ast zu Ast"
+          }
+        }
+      }
+    },
+    "Breathe. Sip some water. Admire the belt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durchatmen. Einen Schluck trinken. Das Band bewundern."
+          }
+        }
+      }
+    },
+    "Canopy Crossing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kronendach-Überquerung"
+          }
+        }
+      }
+    },
+    "Capybara" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capybara"
+          }
+        }
+      }
+    },
+    "Careful, at this speed I might actually break a sweat." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorsicht, bei dem Tempo komme ich noch ins Schwitzen."
+          }
+        }
+      }
+    },
+    "Command failed: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Befehl fehlgeschlagen: %@"
+          }
+        }
+      }
+    },
+    "Companion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begleiter"
+          }
+        }
+      }
+    },
+    "Companions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begleiter"
+          }
+        }
+      }
+    },
+    "Connect" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinden"
+          }
+        }
+      }
+    },
+    "Connect a pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pad verbinden"
+          }
+        }
+      }
+    },
+    "Connect a pad to see what it supports." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde ein Pad, um zu sehen, was es unterstützt."
+          }
+        }
+      }
+    },
+    "Connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden"
+          }
+        }
+      }
+    },
+    "Connecting to %@..." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde mit %@..."
+          }
+        }
+      }
+    },
+    "Connecting..." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde..."
+          }
+        }
+      }
+    },
+    "Control your pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuere dein Pad"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiert"
+          }
+        }
+      }
+    },
+    "Copy report" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bericht kopieren"
+          }
+        }
+      }
+    },
+    "Could not connect: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung fehlgeschlagen: %@"
+          }
+        }
+      }
+    },
+    "Daily reminder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tägliche Erinnerung"
+          }
+        }
+      }
+    },
+    "Deep Roots" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiefe Wurzeln"
+          }
+        }
+      }
+    },
+    "Demo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo"
+          }
+        }
+      }
+    },
+    "Demo mode" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo-Modus"
+          }
+        }
+      }
+    },
+    "Demo mode is on" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo-Modus ist an"
+          }
+        }
+      }
+    },
+    "Demo mode uses a simulated pad, so there is nothing to report. Connect a real pad to see what it supports." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Demo-Modus nutzt ein simuliertes Pad, daher gibt es nichts zu berichten. Verbinde ein echtes Pad, um zu sehen, was es unterstützt."
+          }
+        }
+      }
+    },
+    "Demo pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo-Pad"
+          }
+        }
+      }
+    },
+    "Discard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwerfen"
+          }
+        }
+      }
+    },
+    "Disconnect" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trennen"
+          }
+        }
+      }
+    },
+    "Disconnect automatically" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch trennen"
+          }
+        }
+      }
+    },
+    "Disconnected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getrennt"
+          }
+        }
+      }
+    },
+    "Disconnected, pad is free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getrennt, Pad ist frei"
+          }
+        }
+      }
+    },
+    "Display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzeige"
+          }
+        }
+      }
+    },
+    "Distance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strecke"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
+    },
+    "Early Sloth" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frühes Faultier"
+          }
+        }
+      }
+    },
+    "Earned" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreicht"
+          }
+        }
+      }
+    },
+    "Elapsed time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laufzeit"
+          }
+        }
+      }
+    },
+    "Endless Branch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endloser Ast"
+          }
+        }
+      }
+    },
+    "Energy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energie"
+          }
+        }
+      }
+    },
+    "Enter step length" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schrittlänge eingeben"
+          }
+        }
+      }
+    },
+    "Even a snail gets there in the end. Shall we start today?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch eine Schnecke kommt irgendwann an. Fangen wir heute an?"
+          }
+        }
+      }
+    },
+    "Even five minutes would make me so proud." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schon fünf Minuten würden mich richtig stolz machen."
+          }
+        }
+      }
+    },
+    "Evergreen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immergrün"
+          }
+        }
+      }
+    },
+    "Every great journey begins with one very slow step." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch die längste Reise beginnt mit einem ganz langsamen Schritt."
+          }
+        }
+      }
+    },
+    "Everyone is welcome on this belt. Even oranges." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Band sind alle willkommen. Sogar Orangen."
+          }
+        }
+      }
+    },
+    "Far From the Trunk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weit weg vom Stamm"
+          }
+        }
+      }
+    },
+    "Faster" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schneller"
+          }
         }
       }
     },
-    "A sloth walking": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein Faultier beim Gehen"
+    "Feel that breeze? That's us!" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spürst du den Fahrtwind? Das sind wir!"
           }
         }
       }
     },
-    "A week runs from %@ to %@. Both goals must be reached to complete it.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine Woche läuft von %@ bis %@. Beide Ziele müssen erreicht werden, um sie abzuschließen."
+    "Finish" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beenden"
           }
         }
       }
     },
-    "Achievement unlocked": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erfolg freigeschaltet"
+    "Finish 10 walks." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beende 10 Spaziergänge."
           }
         }
       }
     },
-    "Achievements unlocked": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erfolge freigeschaltet"
+    "Finish 100 walks." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beende 100 Spaziergänge."
           }
         }
       }
     },
-    "Amble can start and stop the belt and change its speed.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amble kann das Band starten und stoppen und die Geschwindigkeit ändern."
+    "Finish 50 walks." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beende 50 Spaziergänge."
           }
         }
       }
     },
-    "Amble controls your pad": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amble steuert dein Pad"
+    "Finish your first walk." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beende deinen ersten Spaziergang."
           }
         }
       }
     },
-    "Amble is not allowed to write workouts. Enable it in Settings > Health > Data Access.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amble darf keine Workouts schreiben. Aktiviere das unter Einstellungen > Health > Datenzugriff & Geräte."
+    "First Steps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erste Schritte"
           }
         }
       }
     },
-    "Amble works with pads that follow the standard Bluetooth fitness protocol (FTMS). It has only been verified with one pad model, so others may work only partly. Pads without a step count are normal: Amble estimates steps from distance.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amble funktioniert mit Pads, die das standardisierte Bluetooth-Fitnessprotokoll (FTMS) unterstützen. Es wurde bisher nur mit einem Pad-Modell geprüft, andere funktionieren daher möglicherweise nur teilweise. Pads ohne Schrittzähler sind normal: Amble schätzt die Schritte anhand der Strecke."
+    "Forget" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergessen"
           }
         }
       }
     },
-    "Apple Health": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Health"
+    "Fun fact: I only climb down from my tree once a week." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wusstest du? Ich klettere nur einmal pro Woche vom Baum."
           }
         }
       }
     },
-    "Apple Health did not accept your walk from %@, even after several tries, so it was not saved.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Health hat deinen Spaziergang vom %@ auch nach mehreren Versuchen nicht angenommen. Er wurde nicht gespeichert."
+    "Get started" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los geht's"
           }
         }
       }
     },
-    "Around the Tree": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um den Baum"
+    "Goal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel"
           }
         }
       }
     },
-    "Average in Health": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Durchschnitt in Health"
+    "Goal reached. Your companion is proud of you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel erreicht. Dein Begleiter ist stolz auf dich."
           }
         }
       }
     },
-    "Awards": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erfolge"
+    "Goals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziele"
           }
         }
       }
     },
-    "Bluetooth is off": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bluetooth ist aus"
+    "Goals reached. Everything from here on is a bonus." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziele erreicht. Alles ab jetzt ist Zugabe."
           }
         }
       }
     },
-    "Bluetooth not ready": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bluetooth nicht bereit"
+    "Grand Tour" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Große Reise"
           }
         }
       }
     },
-    "Bluetooth not supported": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bluetooth wird nicht unterstützt"
+    "Hanging On" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festgeklammert"
           }
         }
       }
     },
-    "Bluetooth permission denied (Settings > Amble)": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bluetooth-Zugriff verweigert (Einstellungen > Amble)"
+    "Health data is not available on this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health-Daten sind auf diesem Gerät nicht verfügbar."
           }
         }
       }
     },
-    "Branch to Branch": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Von Ast zu Ast"
+    "Height: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe: %@"
           }
         }
       }
     },
-    "Canopy Crossing": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kronendach-Überquerung"
+    "I can't fly, but I can walk for miles. Waddling counts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fliegen kann ich nicht, aber watscheln zählt auch."
           }
         }
       }
     },
-    "Command failed: %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Befehl fehlgeschlagen: %@"
+    "I carry my whole house around. You only need a water bottle." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich schleppe mein ganzes Haus mit mir herum. Du brauchst nur eine Wasserflasche."
           }
         }
       }
     },
-    "Connect": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbinden"
+    "I could go for a walk. Or a nap. The belt does look inviting, though." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laufen oder Nickerchen? Schwierig. Das Band steht ja schon da..."
           }
         }
       }
     },
-    "Connect a pad": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pad verbinden"
+    "I didn't know I could go this fast. It's a bit scary." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich wusste gar nicht, dass ich so schnell kann. Ein bisschen unheimlich."
           }
         }
       }
     },
-    "Connect a pad to see what it supports.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbinde ein Pad, um zu sehen, was es unterstützt."
+    "I sleep twenty hours a day, so a walk is a big deal for me." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich schlafe zwanzig Stunden am Tag. Ein Spaziergang ist für mich ein echtes Ereignis."
           }
         }
       }
     },
-    "Connected": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbunden"
+    "I understand and will stay in control of my pad." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich habe verstanden und behalte mein Pad im Griff."
           }
         }
       }
     },
-    "Connecting to %@...": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbinde mit %@..."
+    "I'm not lazy. I'm energy-efficient." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich bin nicht faul, ich bin im Energiesparmodus."
           }
         }
       }
     },
-    "Connecting...": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbinde..."
+    "I've seen a lot of years go by. Trust me, there's no hurry." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich habe schon viele Jahre kommen und gehen sehen. Glaub mir, es eilt nicht."
           }
         }
       }
     },
-    "Control your pad": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Steuere dein Pad"
+    "Imperial (mi, mph)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imperial (mi, mph)"
           }
         }
       }
     },
-    "Copied": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopiert"
+    "Jungle Trek" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dschungeltour"
           }
         }
       }
     },
-    "Copy report": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bericht kopieren"
+    "Keep your walks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behalte deine Spaziergänge"
           }
         }
       }
     },
-    "Could not connect: %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbindung fehlgeschlagen: %@"
+    "Koala" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koala"
           }
         }
       }
     },
-    "Demo mode": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo-Modus"
+    "Last pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letztes Pad"
           }
         }
       }
     },
-    "Demo mode is on": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo-Modus ist an"
+    "Lazy Sunday" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fauler Sonntag"
           }
         }
       }
     },
-    "Demo mode uses a simulated pad, so there is nothing to report. Connect a real pad to see what it supports.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Demo-Modus nutzt ein simuliertes Pad, daher gibt es nichts zu berichten. Verbinde ein echtes Pad, um zu sehen, was es unterstützt."
+    "Leaf Eater" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blattfresser"
           }
         }
       }
     },
-    "Demo pad": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo-Pad"
+    "Leave demo mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo-Modus beenden"
           }
         }
       }
     },
-    "Disconnect": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trennen"
+    "Left, right, left... wait, where was I? Left?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links, rechts, links... wo war ich? Links?"
           }
         }
       }
     },
-    "Disconnect automatically": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatisch trennen"
+    "Loading..." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lädt..."
           }
         }
       }
     },
-    "Disconnected": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Getrennt"
+    "Long Siesta" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lange Siesta"
           }
         }
       }
     },
-    "Disconnected, pad is free": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Getrennt, Pad ist frei"
+    "Look at those steps. Very professional." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schöne Schritte. Ganz wie die Profis."
           }
         }
       }
     },
-    "Distance": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strecke"
+    "Look at us go! Mostly forwards." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir kommen voran! Meistens sogar vorwärts."
           }
         }
       }
     },
-    "Done": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fertig"
+    "Look at you, overachieving at a leisurely pace." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr geschafft als geplant, und das ganz gemütlich. Respekt!"
           }
         }
       }
     },
-    "Early Sloth": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frühes Faultier"
+    "Manual" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manuell"
           }
         }
       }
     },
-    "Elapsed time": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Laufzeit"
+    "Manual walk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manueller Spaziergang"
           }
         }
       }
     },
-    "Energy": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energie"
+    "Metric (km, km/h)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metrisch (km, km/h)"
           }
         }
       }
     },
-    "Enter step length": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schrittlänge eingeben"
+    "Minutes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuten"
           }
         }
       }
     },
-    "Faster": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schneller"
+    "Minutes per week" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuten pro Woche"
           }
         }
       }
     },
-    "Finish": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beenden"
+    "Minutes per week: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuten pro Woche: %lld"
           }
         }
       }
     },
-    "Finish your first walk.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beende deinen ersten Spaziergang."
+    "My height" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Größe"
           }
         }
       }
     },
-    "First Steps": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erste Schritte"
+    "Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
           }
         }
       }
     },
-    "Forget": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vergessen"
+    "Nearby devices" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geräte in der Nähe"
           }
         }
       }
     },
-    "Get started": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los geht's"
+    "New companion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Begleiter"
           }
         }
       }
     },
-    "Goal": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ziel"
+    "Next, iOS asks for Apple Health access, then for Bluetooth." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als Nächstes fragt iOS nach dem Zugriff auf Apple Health und danach auf Bluetooth."
           }
         }
       }
     },
-    "Goal reached. The sloth is proud of you.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ziel erreicht. Das Faultier ist stolz auf dich."
+    "Nice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Super"
           }
         }
       }
     },
-    "Goals": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ziele"
+    "Nice rhythm! I'm getting a little excited. Don't tell anyone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schöner Rhythmus! Ich werde ganz hibbelig. Nicht weitersagen."
           }
         }
       }
     },
-    "Hanging On": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Festgeklammert"
+    "Night Shift" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachtschicht"
           }
         }
       }
     },
-    "Health data is not available on this device.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Health-Daten sind auf diesem Gerät nicht verfügbar."
+    "No" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein"
           }
         }
       }
     },
-    "I understand and will stay in control of my pad.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ich habe verstanden und behalte mein Pad im Griff."
+    "No Bluetooth" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Bluetooth"
           }
         }
       }
     },
-    "Keep your walks": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Behalte deine Spaziergänge"
+    "No Bluetooth on your pad?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Bluetooth an deinem Pad?"
           }
         }
       }
     },
-    "Last pad": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Letztes Pad"
+    "No pad at hand?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Pad zur Hand?"
           }
         }
       }
     },
-    "Leaf Eater": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blattfresser"
+    "No pad at hand? Look around in demo mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Pad zur Hand? Demo-Modus ansehen"
           }
         }
       }
     },
-    "Leave demo mode": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo-Modus beenden"
+    "No pad connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Pad verbunden"
           }
         }
       }
     },
-    "Loading...": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lädt..."
+    "No pressure. Just a gentle nudge towards the belt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Druck. Nur ein sanfter Stupser Richtung Band."
           }
         }
       }
     },
-    "Minutes": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minuten"
+    "No pressure. Well, maybe a little. The gentle kind." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Druck. Na gut, ein kleines bisschen. Ganz sanft."
           }
         }
       }
     },
-    "Minutes per week": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minuten pro Woche"
+    "No rush. We'll get there when we get there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Eile. Wir kommen schon noch an."
           }
         }
       }
     },
-    "Minutes per week: %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minuten pro Woche: %lld"
+    "No walking pad found yet. A pad accepts only one connection, so make sure no other phone or app is connected to it, including Amble on another device. If you use the pad with several phones, turn on “Disconnect automatically” in Settings on each one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch kein Walking Pad gefunden. Ein Pad akzeptiert nur eine Verbindung: Stelle sicher, dass kein anderes Handy und keine andere App damit verbunden ist, auch nicht Amble auf einem anderen Gerät. Wenn du das Pad mit mehreren Handys nutzt, aktiviere „Automatisch trennen“ in den Einstellungen auf jedem Handy."
           }
         }
       }
     },
-    "My height": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meine Größe"
+    "No walking step length found in Apple Health. It needs an iPhone or Apple Watch that has recorded walks, and read access for Amble. Until then your height is used." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Apple Health wurde keine Schrittlänge gefunden. Dafür braucht es ein iPhone oder eine Apple Watch, die Spaziergänge aufgezeichnet hat, und Lesezugriff für Amble. Bis dahin wird deine Größe verwendet."
           }
         }
       }
     },
-    "Name": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name"
+    "No walks found yet. Amble reads the walks it saved to Apple Health. If you have walked before, allow Amble to read workouts in Settings > Health > Data Access & Devices > Amble." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Spaziergänge gefunden. Amble liest die Spaziergänge, die es in Apple Health gespeichert hat. Wenn du schon früher gegangen bist, erlaube Amble das Lesen von Workouts unter Einstellungen > Health > Datenzugriff & Geräte > Amble."
           }
         }
       }
     },
-    "Nearby devices": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geräte in der Nähe"
+    "Not in range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht in Reichweite"
           }
         }
       }
     },
-    "Next, iOS asks for Apple Health access, then for Bluetooth.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Als Nächstes fragt iOS nach dem Zugriff auf Apple Health und danach auf Bluetooth."
+    "Not now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht jetzt"
           }
         }
       }
     },
-    "No pad at hand? Look around in demo mode": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein Pad zur Hand? Demo-Modus ansehen"
+    "Not reported" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gemeldet"
           }
         }
       }
     },
-    "Set your step length for better step counts": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schrittlänge für genauere Schritte festlegen"
+    "Not tried yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht ausprobiert"
           }
         }
       }
     },
-    "Nice": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Super"
+    "Notifications are off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen sind aus"
           }
         }
       }
     },
-    "Night Shift": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nachtschicht"
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
     },
-    "No": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nein"
+    "Old Growth" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Urwald"
           }
         }
       }
     },
-    "No pad at hand?": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein Pad zur Hand?"
+    "Open Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
           }
         }
       }
     },
-    "No pad connected": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein Pad verbunden"
+    "Opens quick speeds" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die Schnellauswahl für die Geschwindigkeit"
           }
         }
       }
     },
-    "No walking pad found yet. A pad accepts only one connection, so make sure no other phone or app is connected to it, including Amble on another device. If you use the pad with several phones, turn on “Disconnect automatically” in Settings on each one.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch kein Walking Pad gefunden. Ein Pad akzeptiert nur eine Verbindung: Stelle sicher, dass kein anderes Handy und keine andere App damit verbunden ist, auch nicht Amble auf einem anderen Gerät. Wenn du das Pad mit mehreren Handys nutzt, aktiviere „Automatisch trennen“ in den Einstellungen auf jedem Handy."
+    "Optional" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
           }
         }
       }
     },
-    "No walking step length found in Apple Health. It needs an iPhone or Apple Watch that has recorded walks, and read access for Amble. Until then your height is used.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In Apple Health wurde keine Schrittlänge gefunden. Dafür braucht es ein iPhone oder eine Apple Watch, die Spaziergänge aufgezeichnet hat, und Lesezugriff für Amble. Bis dahin wird deine Größe verwendet."
+    "Optional. Without steps or energy, Amble estimates them from distance and speed. Without a speed, the average is used." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. Ohne Schritte oder Energie schätzt Amble sie aus Strecke und Geschwindigkeit. Ohne Geschwindigkeit wird der Durchschnitt genutzt."
           }
         }
       }
     },
-    "No walks found yet. Amble reads the walks it saved to Apple Health. If you have walked before, allow Amble to read workouts in Settings > Health > Data Access & Devices > Amble.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch keine Spaziergänge gefunden. Amble liest die Spaziergänge, die es in Apple Health gespeichert hat. Wenn du schon früher gegangen bist, erlaube Amble das Lesen von Workouts unter Einstellungen > Health > Datenzugriff & Geräte > Amble."
+    "Pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pad"
           }
         }
       }
     },
-    "Not in range": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nicht in Reichweite"
+    "Pad compatibility" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pad-Kompatibilität"
           }
         }
       }
     },
-    "Not reported": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nicht gemeldet"
+    "Pad not reachable" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pad nicht erreichbar"
           }
         }
       }
     },
-    "Not tried yet": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch nicht ausprobiert"
+    "Pause" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
           }
         }
       }
     },
-    "OK": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
+    "Paused. My favourite button." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause. Mein Lieblingsknopf."
           }
         }
       }
     },
-    "Opens quick speeds": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öffnet die Schnellauswahl für die Geschwindigkeit"
+    "Pauses" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausen"
           }
         }
       }
     },
-    "Pad": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pad"
+    "Penguin" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinguin"
           }
         }
       }
     },
-    "Pad compatibility": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pad-Kompatibilität"
+    "Possible walking pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mögliches Walking Pad"
           }
         }
       }
     },
-    "Pad not reachable": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pad nicht erreichbar"
+    "Privacy policy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzerklärung"
           }
         }
       }
     },
-    "Pause": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pause"
+    "Psst. The belt is free, and your companion has started yawning." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Psst. Das Band ist frei, und dein Begleiter gähnt schon."
           }
         }
       }
     },
-    "Possible walking pad": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mögliches Walking Pad"
+    "Quick break? I'm all for it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurze Pause? Bin dabei."
           }
         }
       }
     },
-    "Privacy policy": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Datenschutzerklärung"
+    "Reach your goals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreiche deine Ziele"
           }
         }
       }
     },
-    "Reach your goals": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erreiche deine Ziele"
+    "Reach your weekly goals 3 weeks in a row." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreiche deine Wochenziele 3 Wochen in Folge."
           }
         }
       }
     },
-    "Reach your weekly goals 3 weeks in a row.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erreiche deine Wochenziele 3 Wochen in Folge."
+    "Reach your weekly goals 8 weeks in a row." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreiche deine Wochenziele 8 Wochen in Folge."
           }
         }
       }
     },
-    "Reach your weekly goals.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erreiche deine Wochenziele."
+    "Reach your weekly goals." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreiche deine Wochenziele."
           }
         }
       }
     },
-    "Read from Apple Health again": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erneut aus Apple Health lesen"
+    "Read from Apple Health again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut aus Apple Health lesen"
           }
         }
       }
     },
-    "Read the safety notice": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sicherheitshinweis lesen"
+    "Read the safety notice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherheitshinweis lesen"
           }
         }
       }
     },
-    "Resume": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fortsetzen"
+    "Regular Visitor" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stammgast"
           }
         }
       }
     },
-    "Safety": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sicherheit"
+    "Remind me at" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnere mich um"
           }
         }
       }
     },
-    "Saved": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gespeichert"
+    "Required" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pflichtfeld"
           }
         }
       }
     },
-    "Saves each walk to Apple Health, with distance and estimated steps.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Speichert jeden Spaziergang in Apple Health, mit Strecke und geschätzten Schritten."
+    "Required. Use the distance shown on your pad." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pflichtfeld. Nimm die Strecke, die dein Pad anzeigt."
           }
         }
       }
     },
-    "Searching...": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suche..."
+    "Resume" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsetzen"
           }
         }
       }
     },
-    "Select a pad": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pad auswählen"
+    "River Crossing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flussüberquerung"
           }
         }
       }
     },
-    "Set speed": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geschwindigkeit einstellen"
+    "Safety" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherheit"
           }
         }
       }
     },
-    "Set weekly goals and watch the sloth cheer you on.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Setze dir Wochenziele und lass dich vom Faultier anfeuern."
+    "Save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichern"
           }
         }
       }
     },
-    "Settings": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einstellungen"
+    "Save walk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergang speichern"
           }
         }
       }
     },
-    "Share your result on GitHub": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ergebnis auf GitHub teilen"
+    "Saved" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeichert"
           }
         }
       }
     },
-    "Sloth Marathon": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faultier-Marathon"
+    "Saves each walk to Apple Health, with distance and estimated steps." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichert jeden Spaziergang in Apple Health, mit Strecke und geschätzten Schritten."
           }
         }
       }
     },
-    "Slow and Steady": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Langsam und stetig"
+    "Searching..." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche..."
           }
         }
       }
     },
-    "Slower": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Langsamer"
+    "Select a pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pad auswählen"
           }
         }
       }
     },
-    "Some pads accept only one Bluetooth connection. With this option, Amble disconnects from the pad automatically while in the background, as soon as the pad is switched off or nothing has happened for 10 minutes. Then another device can connect. Opening Amble reconnects.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einige Pads akzeptieren nur eine Bluetooth-Verbindung. Mit dieser Option trennt Amble im Hintergrund automatisch die Verbindung zum Pad, sobald es ausgeschaltet wird oder 10 Minuten nichts passiert. Dann kann sich ein anderes Gerät verbinden. Beim Öffnen von Amble wird wieder verbunden."
+    "Set speed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschwindigkeit einstellen"
           }
         }
       }
     },
-    "Source": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quelle"
+    "Set weekly goals and watch the sloth cheer you on." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setze dir Wochenziele und lass dich vom Faultier anfeuern."
           }
         }
       }
     },
-    "Speed range": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geschwindigkeitsbereich"
+    "Set your step length for better step counts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schrittlänge für genauere Schritte festlegen"
           }
         }
       }
     },
-    "Spend 10 hours walking in total.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbringe insgesamt 10 Stunden mit Gehen."
+    "Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
           }
         }
       }
     },
-    "Start": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start"
+    "Share walk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergang teilen"
           }
         }
       }
     },
-    "Start a walk after 9 pm.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starte einen Spaziergang nach 21 Uhr."
+    "Share your result on GitHub" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ergebnis auf GitHub teilen"
           }
         }
       }
     },
-    "Start a walk before 9 am.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starte einen Spaziergang vor 9 Uhr."
+    "Sloth" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faultier"
           }
         }
       }
     },
-    "Start, stop, pause and set the speed over Bluetooth.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starte, stoppe und pausiere das Pad und stelle die Geschwindigkeit per Bluetooth ein."
+    "Sloth Marathon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faultier-Marathon"
           }
         }
       }
     },
-    "Stay close, keep the belt clear when you start, and know how to stop the pad without the app: its remote or its power switch.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bleib in der Nähe, halte das Band beim Start frei und stelle sicher, dass du das Pad ohne die App stoppen kannst: mit seiner Fernbedienung oder dem Netzschalter."
+    "Slow and Steady" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langsam und stetig"
           }
         }
       }
     },
-    "Step count": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schrittzähler"
+    "Slow and steady wins... something. I forget what." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Ruhe liegt die Kraft. Sagt man jedenfalls."
           }
         }
       }
     },
-    "Step length": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schrittlänge"
+    "Slow and steady." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langsam und stetig."
           }
         }
       }
     },
-    "Steps (est.)": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schritte (gesch.)"
+    "Slow steps count too. The belt is waiting." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch langsame Schritte zählen. Das Band wartet schon."
           }
         }
       }
     },
-    "Stop": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stopp"
+    "Slower" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langsamer"
           }
         }
       }
     },
-    "Stop the belt before changing the connection.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stoppe das Band, bevor du die Verbindung änderst."
+    "Snail" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnecke"
           }
         }
       }
     },
-    "Stopping...": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stoppt..."
+    "Some pads accept only one Bluetooth connection. With this option, Amble disconnects from the pad automatically while in the background, as soon as the pad is switched off or nothing has happened for 10 minutes. Then another device can connect. Opening Amble reconnects." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einige Pads akzeptieren nur eine Bluetooth-Verbindung. Mit dieser Option trennt Amble im Hintergrund automatisch die Verbindung zum Pad, sobald es ausgeschaltet wird oder 10 Minuten nichts passiert. Dann kann sich ein anderes Gerät verbinden. Beim Öffnen von Amble wird wieder verbunden."
           }
         }
       }
     },
-    "Suggested: about 41% of your height.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Empfehlung: etwa 41 % deiner Größe."
+    "Source" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle"
           }
         }
       }
     },
-    "Switch the pad on and close other apps that may be connected to it; a pad accepts only one connection. Only pads with the standard Bluetooth fitness machine profile (FTMS) work with Amble.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schalte das Pad ein und schließe andere Apps, die damit verbunden sein könnten; ein Pad akzeptiert nur eine Verbindung. Nur Pads mit dem standardisierten Bluetooth-Fitnessgeräteprofil (FTMS) funktionieren mit Amble."
+    "Speech bubbles" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprechblasen"
           }
         }
       }
     },
-    "That walk lasted less than %lld seconds, so it was not saved to Health.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieser Spaziergang dauerte weniger als %lld Sekunden und wurde deshalb nicht in Health gespeichert."
+    "Speed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo"
           }
         }
       }
     },
-    "The demo uses a simulated pad so you can look around. Demo walks are not saved to Apple Health.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Demo nutzt ein simuliertes Pad, damit du dich umsehen kannst. Demo-Spaziergänge werden nicht in Apple Health gespeichert."
+    "Speed range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschwindigkeitsbereich"
           }
         }
       }
     },
-    "The pad did not answer.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Pad hat nicht geantwortet."
+    "Spend 10 hours walking in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbringe insgesamt 10 Stunden mit Gehen."
           }
         }
       }
     },
-    "The pad does not count steps, so Amble estimates them from distance and belt speed: the slower you walk, the shorter and more frequent your steps are. Enter your step length at normal walking pace. Counts stay approximate.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Pad zählt keine Schritte, deshalb schätzt Amble sie aus Strecke und Bandgeschwindigkeit: Je langsamer du gehst, desto kürzer und häufiger sind die Schritte. Gib deine Schrittlänge bei normalem Gehtempo an. Die Zahlen bleiben Schätzwerte."
+    "Spend 50 hours walking in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbringe insgesamt 50 Stunden mit Gehen."
           }
         }
       }
     },
-    "The pad rejected the command (code %u).": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Pad hat den Befehl abgelehnt (Code %u)."
+    "Start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
           }
         }
       }
     },
-    "The report contains the pad's name and capabilities, your iOS version and the app version. Nothing else.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Bericht enthält nur den Namen und die Fähigkeiten des Pads, deine iOS-Version und die App-Version. Sonst nichts."
+    "Start a walk after 9 pm." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte einen Spaziergang nach 21 Uhr."
           }
         }
       }
     },
-    "This device does not offer the standard fitness machine service (FTMS), so Amble cannot control it.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieses Gerät bietet den Standarddienst für Fitnessgeräte (FTMS) nicht an, deshalb kann Amble es nicht steuern."
+    "Start a walk before 9 am." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte einen Spaziergang vor 9 Uhr."
           }
         }
       }
     },
-    "This device has no treadmill data, so Amble cannot use it.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieses Gerät liefert keine Laufbanddaten, deshalb kann Amble es nicht verwenden."
+    "Start the timer when you start your pad. Afterwards you enter the distance from its display." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte den Timer, wenn du dein Pad startest. Danach gibst du die Strecke von dessen Anzeige ein."
           }
         }
       }
     },
-    "This pad does not support pause.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieses Pad unterstützt keine Pause."
+    "Start, stop, pause and set the speed over Bluetooth." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte, stoppe und pausiere das Pad und stelle die Geschwindigkeit per Bluetooth ein."
           }
         }
       }
     },
-    "Three-Toed": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dreizehig"
+    "Stay close, keep the belt clear when you start, and know how to stop the pad without the app: its remote or its power switch." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleib in der Nähe, halte das Band beim Start frei und stelle sicher, dass du das Pad ohne die App stoppen kannst: mit seiner Fernbedienung oder dem Netzschalter."
           }
         }
       }
     },
-    "Time": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeit"
+    "Step count" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schrittzähler"
           }
         }
       }
     },
-    "Treetop Habit": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Baumkronen-Gewohnheit"
+    "Step length" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schrittlänge"
           }
         }
       }
     },
-    "Try the demo": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo ausprobieren"
+    "Step length: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schrittlänge: %@"
           }
         }
       }
     },
-    "Typical adults: 60 to 80 cm at normal walking pace. Walk a known distance at that pace and divide it by your steps.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Typisch für Erwachsene: 60 bis 80 cm bei normalem Gehtempo. Geh in diesem Tempo eine bekannte Strecke und teile sie durch deine Schritte."
+    "Steps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritte"
           }
         }
       }
     },
-    "Unhurried": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ohne Eile"
+    "Steps (est.)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritte (gesch.)"
           }
         }
       }
     },
-    "Use Amble at your own risk.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Nutzung von Amble erfolgt auf eigene Gefahr."
+    "Still to earn" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch offen"
           }
         }
       }
     },
-    "Verified only with the Sportstech WalkMate. Other pads that use the standard Bluetooth fitness protocol (FTMS) may work, but can behave unexpectedly, for example by changing the speed on its own.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bisher nur mit dem Sportstech WalkMate geprüft. Andere Pads mit dem Bluetooth-Fitnessstandard (FTMS) funktionieren womöglich, können sich aber unerwartet verhalten, zum Beispiel die Geschwindigkeit von selbst ändern."
+    "Stop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopp"
           }
         }
       }
     },
-    "Waiting for Bluetooth...": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Warte auf Bluetooth..."
+    "Stop the belt before changing the connection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppe das Band, bevor du die Verbindung änderst."
           }
         }
       }
     },
-    "Walk": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gehen"
+    "Stopping..." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppt..."
           }
         }
       }
     },
-    "Walk 10 km in total.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geh insgesamt 10 km."
+    "Stretch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abschnitt"
           }
         }
       }
     },
-    "Walk 100 km in total.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geh insgesamt 100 km."
+    "Suggested: about 41% of your height." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfehlung: etwa 41 % deiner Größe."
           }
         }
       }
     },
-    "Walk 3 times in one week.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geh 3-mal in einer Woche."
+    "Switch the pad on and close other apps that may be connected to it; a pad accepts only one connection. Only pads with the standard Bluetooth fitness machine profile (FTMS) work with Amble." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte das Pad ein und schließe andere Apps, die damit verbunden sein könnten; ein Pad akzeptiert nur eine Verbindung. Nur Pads mit dem standardisierten Bluetooth-Fitnessgeräteprofil (FTMS) funktionieren mit Amble."
           }
         }
       }
     },
-    "Walk 30 minutes in one go.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geh 30 Minuten am Stück."
+    "Take a walk on a Sunday." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh an einem Sonntag spazieren."
           }
         }
       }
     },
-    "Walk 42.2 km in total.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geh insgesamt 42,2 km."
+    "Take your time. I always do." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lass dir Zeit. Mache ich auch immer."
           }
         }
       }
     },
-    "Walk 60 minutes in one go.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geh 60 Minuten am Stück."
+    "Tap to choose" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Auswählen tippen"
           }
         }
       }
     },
-    "Walk in 4 weeks in a row.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geh 4 Wochen in Folge."
+    "That is further than anyone walks in this time. Please check the distance." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist weiter, als man in dieser Zeit gehen kann. Bitte prüfe die Strecke."
           }
         }
       }
     },
-    "Walk not saved": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spaziergang nicht gespeichert"
+    "That walk lasted less than %lld seconds, so it was not saved to Health." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Spaziergang dauerte weniger als %lld Sekunden und wurde deshalb nicht in Health gespeichert."
           }
         }
       }
     },
-    "Walk too short": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spaziergang zu kurz"
+    "The demo uses a simulated pad so you can look around. Demo walks are not saved to Apple Health." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Demo nutzt ein simuliertes Pad, damit du dich umsehen kannst. Demo-Spaziergänge werden nicht in Apple Health gespeichert."
           }
         }
       }
     },
-    "Walking pad": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Walking Pad"
+    "The pad did not answer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Pad hat nicht geantwortet."
           }
         }
       }
     },
-    "Walks": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spaziergänge"
+    "The pad does not count steps, so Amble estimates them from distance and belt speed: the slower you walk, the shorter and more frequent your steps are. Enter your step length at normal walking pace. Counts stay approximate." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Pad zählt keine Schritte, deshalb schätzt Amble sie aus Strecke und Bandgeschwindigkeit: Je langsamer du gehst, desto kürzer und häufiger sind die Schritte. Gib deine Schrittlänge bei normalem Gehtempo an. Die Zahlen bleiben Schätzwerte."
           }
         }
       }
     },
-    "Walks per week: %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spaziergänge pro Woche: %lld"
+    "The pad rejected the command (code %u)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Pad hat den Befehl abgelehnt (Code %u)."
           }
         }
       }
     },
-    "Week": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Woche"
+    "The report contains the pad's name and capabilities, your iOS version and the app version. Nothing else." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Bericht enthält nur den Namen und die Fähigkeiten des Pads, deine iOS-Version und die App-Version. Sonst nichts."
           }
         }
       }
     },
-    "Weekly goals": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wochenziele"
+    "The speed curve is shown for walks recorded with this version of Amble or later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Tempokurve gibt es für Spaziergänge, die mit dieser oder einer neueren Version von Amble aufgezeichnet wurden."
           }
         }
       }
     },
-    "Welcome to Amble": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Willkommen bei Amble"
+    "This device does not offer the standard fitness machine service (FTMS), so Amble cannot control it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät bietet den Standarddienst für Fitnessgeräte (FTMS) nicht an, deshalb kann Amble es nicht steuern."
           }
         }
       }
     },
-    "What this pad reports": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Was dieses Pad meldet"
+    "This device has no treadmill data, so Amble cannot use it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät liefert keine Laufbanddaten, deshalb kann Amble es nicht verwenden."
           }
         }
       }
     },
-    "Yes": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ja"
+    "This is the fastest I've moved all year." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So schnell war ich das ganze Jahr nicht unterwegs."
           }
         }
       }
     },
-    "You are using a simulated pad. Walks are not saved to Apple Health.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du nutzt ein simuliertes Pad. Spaziergänge werden nicht in Apple Health gespeichert."
+    "This pad does not support pause." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Pad unterstützt keine Pause."
           }
         }
       }
     },
-    "achievements earned": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erfolge erreicht"
+    "Three-Toed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dreizehig"
           }
         }
       }
     },
-    "pad": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pad"
+    "Time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeit"
           }
         }
       }
     },
-    "paused": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "pausiert"
+    "Time for a slow stroll? Even a few minutes count." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lust auf eine gemütliche Runde? Schon ein paar Minuten zählen."
           }
         }
       }
     },
-    "unknown error": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "unbekannter Fehler"
+    "Time your walk in Amble and enter the distance from your pad's display afterwards. The walk is saved to Apple Health." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miss die Zeit in Amble und gib danach die Strecke von der Anzeige deines Pads ein. Der Spaziergang wird in Apple Health gespeichert."
           }
         }
       }
     },
-    "z": {
-      "shouldTranslate": false
+    "To get a daily reminder, allow notifications for Amble in the iOS Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube Mitteilungen für Amble in den iOS-Einstellungen, um täglich erinnert zu werden."
+          }
+        }
+      }
+    },
+    "Tortoise" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schildkröte"
+          }
+        }
+      }
+    },
+    "Total distance: %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesamtstrecke: %@"
+          }
+        }
+      }
+    },
+    "Track walks manually" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergänge manuell erfassen"
+          }
+        }
+      }
+    },
+    "Tree Dweller" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baumbewohner"
+          }
+        }
+      }
+    },
+    "Treetop Habit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baumkronen-Gewohnheit"
+          }
+        }
+      }
+    },
+    "Try the demo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo ausprobieren"
+          }
+        }
+      }
+    },
+    "Typical adults: 24 to 31 inches at normal walking pace. Walk a known distance at that pace and divide it by your steps." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typisch für Erwachsene: 24 bis 31 Zoll bei normalem Gehtempo. Geh in diesem Tempo eine bekannte Strecke und teile sie durch deine Schritte."
+          }
+        }
+      }
+    },
+    "Typical adults: 60 to 80 cm at normal walking pace. Walk a known distance at that pace and divide it by your steps." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typisch für Erwachsene: 60 bis 80 cm bei normalem Gehtempo. Geh in diesem Tempo eine bekannte Strecke und teile sie durch deine Schritte."
+          }
+        }
+      }
+    },
+    "Unhurried" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Eile"
+          }
+        }
+      }
+    },
+    "Units" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einheiten"
+          }
+        }
+      }
+    },
+    "Use Amble at your own risk." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Nutzung von Amble erfolgt auf eigene Gefahr."
+          }
+        }
+      }
+    },
+    "Use a Bluetooth pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth-Pad verwenden"
+          }
+        }
+      }
+    },
+    "Use height from Health (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe aus Health verwenden (%@)"
+          }
+        }
+      }
+    },
+    "Verified only with the Sportstech WalkMate. Other pads that use the standard Bluetooth fitness protocol (FTMS) may work, but can behave unexpectedly, for example by changing the speed on its own." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bisher nur mit dem Sportstech WalkMate geprüft. Andere Pads mit dem Bluetooth-Fitnessstandard (FTMS) funktionieren womöglich, können sich aber unerwartet verhalten, zum Beispiel die Geschwindigkeit von selbst ändern."
+          }
+        }
+      }
+    },
+    "Waiting for Apple Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartet auf Apple Health"
+          }
+        }
+      }
+    },
+    "Waiting for Bluetooth..." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warte auf Bluetooth..."
+          }
+        }
+      }
+    },
+    "Walk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gehen"
+          }
+        }
+      }
+    },
+    "Walk 1,000 km in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh insgesamt 1.000 km."
+          }
+        }
+      }
+    },
+    "Walk 10 km in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh insgesamt 10 km."
+          }
+        }
+      }
+    },
+    "Walk 100 km in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh insgesamt 100 km."
+          }
+        }
+      }
+    },
+    "Walk 2 hours in one go." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh 2 Stunden am Stück."
+          }
+        }
+      }
+    },
+    "Walk 25 km in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laufe insgesamt 25 km."
+          }
+        }
+      }
+    },
+    "Walk 250 km in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh insgesamt 250 km."
+          }
+        }
+      }
+    },
+    "Walk 3 times in one week." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh 3-mal in einer Woche."
+          }
+        }
+      }
+    },
+    "Walk 30 minutes in one go." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh 30 Minuten am Stück."
+          }
+        }
+      }
+    },
+    "Walk 42.2 km in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh insgesamt 42,2 km."
+          }
+        }
+      }
     },
-    "•": {
-      "shouldTranslate": false
+    "Walk 5 km in one go." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh 5 km am Stück."
+          }
+        }
+      }
     },
-    "Sloth": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faultier"
+    "Walk 50 km in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh insgesamt 50 km."
           }
         }
       }
     },
-    "Snail": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schnecke"
+    "Walk 500 km in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh insgesamt 500 km."
           }
         }
       }
     },
-    "Tortoise": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schildkröte"
+    "Walk 60 minutes in one go." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh 60 Minuten am Stück."
           }
         }
       }
     },
-    "A snail walking": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine laufende Schnecke"
+    "Walk 75 km in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh insgesamt 75 km."
           }
         }
       }
     },
-    "A tortoise walking": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine laufende Schildkröte"
+    "Walk in 12 weeks in a row." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh 12 Wochen in Folge."
           }
         }
       }
     },
-    "A snail sleeping": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine schlafende Schnecke"
+    "Walk in 4 weeks in a row." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh 4 Wochen in Folge."
           }
         }
       }
     },
-    "A tortoise sleeping": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine schlafende Schildkröte"
+    "Walk not saved" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergang nicht gespeichert"
           }
         }
       }
     },
-    "Your first companion.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein erster Begleiter."
+    "Walk of %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergang: %@"
           }
         }
       }
     },
-    "Walk 25 km in total.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Laufe insgesamt 25 km."
+    "Walk together" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemeinsam gehen"
           }
         }
       }
     },
-    "Walking with you": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Läuft mit dir"
+    "Walk too short" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergang zu kurz"
           }
         }
       }
     },
-    "Tap to choose": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zum Auswählen tippen"
+    "Walked %@ in %@ with Amble %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in %@ gegangen, mit Amble %@"
           }
         }
       }
     },
-    "%@ km to go": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch %@ km"
+    "Walking on your pad. Press Stop when you are done, then enter what its display shows." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du gehst auf deinem Pad. Tippe auf Stopp, wenn du fertig bist, und gib dann ein, was die Anzeige zeigt."
           }
         }
       }
     },
-    "Companions": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Begleiter"
+    "Walking pad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walking Pad"
           }
         }
       }
     },
-    "Achievements": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erfolge"
+    "Walking with you" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft mit dir"
           }
         }
       }
     },
-    "New companion": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neuer Begleiter"
+    "Walks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergänge"
           }
         }
       }
     },
-    "Your reward for walking %lld km in total.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deine Belohnung für insgesamt %lld km."
+    "Walks per week: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergänge pro Woche: %lld"
           }
         }
       }
     },
-    "Walk together": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gemeinsam gehen"
+    "Week" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woche"
           }
         }
       }
     },
-    "Not now": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nicht jetzt"
+    "Weekly goals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wochenziele"
           }
         }
       }
     },
-    "You can change companions on the Awards tab.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du kannst den Begleiter jederzeit im Tab „Erfolge“ wechseln."
+    "Weekly goals done! I'm so proud I need a nap." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wochenziele geschafft! Vor lauter Stolz brauche ich erst mal ein Nickerchen."
           }
         }
       }
     },
-    "All walks": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle Spaziergänge"
+    "Welcome to Amble" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen bei Amble"
           }
         }
       }
     },
-    "Waiting for Apple Health": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wartet auf Apple Health"
+    "What this pad reports" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was dieses Pad meldet"
           }
         }
       }
     },
-    "Speed": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tempo"
+    "Whoa, speedy! Are we being chased?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hui, ganz schön flott! Werden wir verfolgt?"
           }
         }
       }
     },
-    "Average speed": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ø Tempo"
+    "Yes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
           }
         }
       }
     },
-    "Pauses": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pausen"
+    "You are using a simulated pad. Walks are not saved to Apple Health." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du nutzt ein simuliertes Pad. Spaziergänge werden nicht in Apple Health gespeichert."
           }
         }
       }
     },
-    "Stretch": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abschnitt"
+    "You can change companions on the Awards tab." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst den Begleiter jederzeit im Tab „Erfolge“ wechseln."
           }
         }
       }
     },
-    "The speed curve is shown for walks recorded with this version of Amble or later.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Tempokurve gibt es für Spaziergänge, die mit dieser oder einer neueren Version von Amble aufgezeichnet wurden."
+    "You did it! Time for a celebratory snooze." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschafft! Darauf ein Feier-Nickerchen."
           }
         }
       }
     },
-    "Units": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einheiten"
+    "Your companion has been eyeing the belt all day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Begleiter schielt schon den ganzen Tag zum Band."
           }
         }
       }
     },
-    "Automatic": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatisch"
+    "Your companion sometimes says something on the Walk screen. The reminder is optional: one short message a day, skipped on days you have already walked. It is scheduled on this phone only." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Begleiter sagt manchmal etwas auf dem Lauf-Bildschirm. Die Erinnerung ist optional: eine kurze Nachricht pro Tag, die entfällt, wenn du schon gelaufen bist. Sie wird nur auf diesem iPhone geplant."
           }
         }
       }
     },
-    "Metric (km, km/h)": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Metrisch (km, km/h)"
+    "Your first companion." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein erster Begleiter."
           }
         }
       }
     },
-    "Imperial (mi, mph)": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Imperial (mi, mph)"
+    "Your reward for walking %lld km in total." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Belohnung für insgesamt %lld km."
           }
         }
       }
     },
-    "Automatic follows your region. The pad itself always works in km/h; Amble only converts what it shows.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatisch richtet sich nach deiner Region. Das Pad selbst arbeitet immer in km/h; Amble rechnet nur die Anzeige um."
+    "Your weekly goals won't walk themselves. A short stroll?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Wochenziele erlaufen sich nicht von allein. Eine kleine Runde?"
           }
         }
       }
     },
-    "Height: %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Größe: %@"
+    "Zzz..." : {},
+    "Zzz... oh, hi! Shall we go for a stroll?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zzz... oh, hallo! Lust auf eine kleine Runde?"
           }
         }
       }
     },
-    "Use height from Health (%@)": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Größe aus Health verwenden (%@)"
+    "achievements earned" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfolge erreicht"
           }
         }
       }
     },
-    "Step length: %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schrittlänge: %@"
+    "kcal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kcal"
           }
         }
       }
     },
-    "Typical adults: 24 to 31 inches at normal walking pace. Walk a known distance at that pace and divide it by your steps.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Typisch für Erwachsene: 24 bis 31 Zoll bei normalem Gehtempo. Geh in diesem Tempo eine bekannte Strecke und teile sie durch deine Schritte."
+    "pad" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pad"
           }
         }
       }
     },
-    "Display": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anzeige"
+    "paused" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pausiert"
           }
         }
       }
     },
-    "About": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Info"
+    "unknown error" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unbekannter Fehler"
           }
         }
       }
+    },
+    "z" : {
+      "shouldTranslate" : false
+    },
+    "•" : {
+      "shouldTranslate" : false
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

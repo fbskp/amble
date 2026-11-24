@@ -149,7 +149,7 @@ enum SlothArt {
 /// The animals that can walk on the belt. Raw values match `AnimalID` in AmbleCore, which decides what is unlocked;
 /// this type lives here because the widgets draw the animal too and do not link AmbleCore.
 enum Companion: String, CaseIterable, Identifiable {
-    case sloth, snail, tortoise
+    case sloth, snail, tortoise, koala, capybara, penguin
 
     var id: String { rawValue }
 
@@ -167,6 +167,9 @@ enum Companion: String, CaseIterable, Identifiable {
         case .sloth: SlothArt.draw(&ctx, size: size, pose: pose)
         case .snail: SnailArt.draw(&ctx, size: size, pose: pose)
         case .tortoise: TortoiseArt.draw(&ctx, size: size, pose: pose)
+        case .koala: KoalaArt.draw(&ctx, size: size, pose: pose)
+        case .capybara: CapybaraArt.draw(&ctx, size: size, pose: pose)
+        case .penguin: PenguinArt.draw(&ctx, size: size, pose: pose)
         }
     }
 
@@ -175,29 +178,32 @@ enum Companion: String, CaseIterable, Identifiable {
         case .sloth: SlothArt.drawFace(&ctx, size: size)
         case .snail: SnailArt.drawFace(&ctx, size: size)
         case .tortoise: TortoiseArt.drawFace(&ctx, size: size)
+        case .koala: KoalaArt.drawFace(&ctx, size: size)
+        case .capybara: CapybaraArt.drawFace(&ctx, size: size)
+        case .penguin: PenguinArt.drawFace(&ctx, size: size)
         }
     }
 }
 
-private func fit(_ ctx: inout GraphicsContext, size: CGSize) {
+func fit(_ ctx: inout GraphicsContext, size: CGSize) {
     let scale = min(size.width / SlothArt.designSize.width, size.height / SlothArt.designSize.height)
     ctx.translateBy(x: (size.width - SlothArt.designSize.width * scale) / 2, y: (size.height - SlothArt.designSize.height * scale) / 2)
     ctx.scaleBy(x: scale, y: scale)
 }
 
-private func blinking(_ pose: SlothPose) -> Bool { (pose.time / 4.5).truncatingRemainder(dividingBy: 1) < 0.035 }
+func blinking(_ pose: SlothPose) -> Bool { (pose.time / 4.5).truncatingRemainder(dividingBy: 1) < 0.035 }
 
-private func sleepyEye(_ ctx: inout GraphicsContext, at p: CGPoint, color: Color) {
+func sleepyEye(_ ctx: inout GraphicsContext, at p: CGPoint, color: Color) {
     var lid = Path()
     lid.move(to: CGPoint(x: p.x - 5, y: p.y))
     lid.addQuadCurve(to: CGPoint(x: p.x + 5, y: p.y), control: CGPoint(x: p.x, y: p.y + 4))
     ctx.stroke(lid, with: .color(color), style: StrokeStyle(lineWidth: 2, lineCap: .round))
 }
 
-private let eyeInk = Color(red: 0.13, green: 0.10, blue: 0.09)
+let eyeInk = Color(red: 0.13, green: 0.10, blue: 0.09)
 
 /// A round dark eye with two highlights. `ring` adds a light rim, for eyes that sit on dark fur.
-private func shinyEye(_ ctx: inout GraphicsContext, at p: CGPoint, radius r: Double, ring: Color? = nil) {
+func shinyEye(_ ctx: inout GraphicsContext, at p: CGPoint, radius r: Double, ring: Color? = nil) {
     if let ring { ctx.fill(Path(ellipseIn: CGRect(x: p.x - r, y: p.y - r, width: 2 * r, height: 2 * r)), with: .color(ring)) }
     let e = ring == nil ? r : r * 0.8
     ctx.fill(Path(ellipseIn: CGRect(x: p.x - e, y: p.y - e, width: 2 * e, height: 2 * e)), with: .color(eyeInk))
@@ -205,13 +211,13 @@ private func shinyEye(_ ctx: inout GraphicsContext, at p: CGPoint, radius r: Dou
     ctx.fill(Path(ellipseIn: CGRect(x: p.x + e * 0.15, y: p.y + e * 0.20, width: e * 0.30, height: e * 0.30)), with: .color(.white.opacity(0.7)))
 }
 
-private func blush(_ ctx: inout GraphicsContext, at p: CGPoint, width w: Double) {
+func blush(_ ctx: inout GraphicsContext, at p: CGPoint, width w: Double) {
     ctx.fill(Path(ellipseIn: CGRect(x: p.x - w / 2, y: p.y - w * 0.28, width: w, height: w * 0.56)),
              with: .color(Color(red: 0.96, green: 0.56, blue: 0.52).opacity(0.42)))
 }
 
 /// A limb that is thicker at the body than at the foot, with round ends.
-private func tapered(_ ctx: inout GraphicsContext, from a: CGPoint, to b: CGPoint, startWidth: Double, endWidth: Double, color: Color) {
+func tapered(_ ctx: inout GraphicsContext, from a: CGPoint, to b: CGPoint, startWidth: Double, endWidth: Double, color: Color) {
     let dx = b.x - a.x, dy = b.y - a.y
     let len = max(0.001, (dx * dx + dy * dy).squareRoot())
     let nx = -dy / len, ny = dx / len
@@ -229,7 +235,7 @@ private func tapered(_ ctx: inout GraphicsContext, from a: CGPoint, to b: CGPoin
 }
 
 /// Three z's drifting up and to the right while the animal sleeps.
-private func drawZs(_ ctx: inout GraphicsContext, pose: SlothPose, from origin: CGPoint) {
+func drawZs(_ ctx: inout GraphicsContext, pose: SlothPose, from origin: CGPoint) {
     for i in 0..<3 {
         let t = (pose.time * 0.35 + Double(i) / 3).truncatingRemainder(dividingBy: 1)
         let text = Text("z")
@@ -506,8 +512,9 @@ enum SnailArt {
     }
 
     static func drawFace(_ ctx: inout GraphicsContext, size: CGSize) {
-        let scale = min(size.width, size.height) / 70
-        ctx.translateBy(x: size.width / 2, y: size.height / 2 + 6 * scale)
+        // The stalks reach up to about y = -47, so fit the whole figure (-47...26) with a small margin.
+        let scale = min(size.width, size.height) / 82
+        ctx.translateBy(x: size.width / 2, y: size.height / 2 + 10.5 * scale)
         ctx.scaleBy(x: scale, y: scale)
         drawStalks(&ctx, head: CGPoint(x: -2, y: 4), pose: SlothPose(phase: 0, walk: 0, awake: 0.9, time: 1))
         ctx.fill(Path(ellipseIn: CGRect(x: -26, y: -16, width: 52, height: 42)),

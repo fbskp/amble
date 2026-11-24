@@ -12,8 +12,15 @@ struct WalkActivityAttributes: ActivityAttributes {
         var timerStart: Date
         /// Set while the walk is paused: the timer freezes at this moment.
         var pausedAt: Date?
+        /// A walk timed by hand: there is no speed, distance, steps or energy to show, only the timer.
+        var isManual = false
 
         var isPaused: Bool { pausedAt != nil }
+
+        /// Whole minutes walked at `now`, frozen while paused. The compact Dynamic Island shows these.
+        func elapsedMinutes(at now: Date = Date()) -> Int {
+            max(0, Int((pausedAt ?? now).timeIntervalSince(timerStart))) / 60
+        }
     }
 
     var padName: String

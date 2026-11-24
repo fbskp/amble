@@ -17,6 +17,13 @@ enum WalkFormat {
             .formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated, maximumUnitCount: 2))
     }
 
+    /// Whole minutes as "1:05 h", or "32 min" under an hour, for tight spaces.
+    static func durationMinutes(_ seconds: Double) -> String {
+        let minutes = Int((seconds / 60).rounded())
+        if minutes < 60 { return "\(minutes) min" }
+        return String(format: "%d:%02d h", minutes / 60, minutes % 60)
+    }
+
     /// "0:32:10" style, for the detail.
     static func clock(_ seconds: Double) -> String {
         Duration.seconds(seconds.rounded()).formatted(.time(pattern: .hourMinuteSecond))
@@ -128,6 +135,7 @@ struct AllWalksView: View {
 struct WalkDetailView: View {
     let entry: HistoryEntry
     @State private var segments: [WalkSegment]?
+    @State private var shareCard: UIImage?
     @Environment(\.units) private var units
 
     private var walk: WalkSession { entry.walk }
@@ -160,7 +168,25 @@ struct WalkDetailView: View {
         }
         .navigationTitle(Text(walk.start, format: .dateTime.weekday(.wide).day().month(.wide)))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { shareButton } }
         .task { await load() }
+        .task(id: units) { shareCard = WalkShare.image(for: walk, units: units, companion: GoalsStore.shared.companion) }
+    }
+
+    /// The share sheet gets a picture with the numbers and a short text; apps that take only text use the text.
+    @ViewBuilder private var shareButton: some View {
+        let text = WalkShare.text(for: walk, units: units, companion: GoalsStore.shared.companion)
+        let title = WalkShare.title(for: walk, units: units)
+        if let shareCard {
+            let image = Image(uiImage: shareCard)
+            ShareLink(item: image, message: Text(text), preview: SharePreview(title, image: image)) {
+                Image(systemName: "square.and.arrow.up")
+            }
+            .accessibilityLabel("Share walk")
+        } else {
+            ShareLink(item: text) { Image(systemName: "square.and.arrow.up") }
+                .accessibilityLabel("Share walk")
+        }
     }
 
     private var timeRange: String {

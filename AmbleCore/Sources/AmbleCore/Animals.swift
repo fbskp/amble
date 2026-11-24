@@ -2,7 +2,7 @@ import Foundation
 
 /// Companions that walk on the belt. The sloth is always available; the others are unlocked by lifetime distance.
 public enum AnimalID: String, CaseIterable, Codable, Sendable {
-    case sloth, snail, tortoise
+    case sloth, snail, tortoise, koala, capybara, penguin
 
     /// Lifetime distance at which the animal joins.
     public var unlockDistanceMeters: Double {
@@ -10,6 +10,9 @@ public enum AnimalID: String, CaseIterable, Codable, Sendable {
         case .sloth: 0
         case .snail: 10_000
         case .tortoise: 25_000
+        case .koala: 50_000
+        case .capybara: 75_000
+        case .penguin: 100_000
         }
     }
 

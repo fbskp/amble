@@ -14,6 +14,7 @@ Amble ist ein kostenloses, nicht kommerzielles privates Projekt. Es enthält kei
 - **Bluetooth.** Um dein Walking Pad zu finden und mit ihm zu sprechen. Geschwindigkeit, Strecke, Energie und Zeit vom Pad werden in der App angezeigt und genutzt, um deine Spaziergänge aufzuzeichnen. Name und Kennung des gewählten Pads werden auf deinem Handy gespeichert, damit sich Amble wieder verbinden kann.
 - **Apple Health.** Nur mit deiner Erlaubnis. Amble speichert jeden Spaziergang als Indoor-Geh-Workout mit Strecke, aktiver Energie, geschätzten Schritten und Pausen. Es liest die Spaziergänge, die es selbst gespeichert hat, mit Strecke, Energie, Schritten und Pausen (für deinen Verlauf, deine Wochenziele und Erfolge), deine durchschnittliche Schrittlänge und deine Körpergröße (um Schritte zu schätzen). Dabei schaut es nur auf Daten, die Amble selbst geschrieben hat, nicht auf Spaziergänge oder Schritte aus anderen Apps oder Geräten. Deine Health-Daten bleiben in Apple Health. Amble sendet sie nirgendwohin, und sie werden nie für Werbung verwendet. Wenn du iCloud für Health aktiviert hast, synchronisiert Apple sie zwischen deinen Geräten; das geschieht zwischen dir und Apple. Den Zugriff kannst du jederzeit unter Einstellungen > Health > Datenzugriff & Geräte > Amble ändern oder widerrufen.
 - **Speicherung auf deinem Handy.** Deine Einstellungen (Quelle der Schrittlänge, Körpergröße, Schrittlänge, Einheiten), deine Wochenziele, die Daten der erreichten Erfolge, Spaziergänge, die noch auf das Speichern in Health warten, der laufende Spaziergang und ob du den Willkommenshinweis gelesen hast. Eine kleine Zusammenfassung des Fortschritts der aktuellen Woche wird in einem Speicherbereich auf deinem Handy zwischen der App und ihrem Home-Bildschirm-Widget geteilt.
+- **Erinnerung.** Wenn du die optionale tägliche Erinnerung einschaltest, fragt Amble iOS um Erlaubnis für Mitteilungen und plant sie auf deinem Handy zur gewählten Uhrzeit. Es ist kein Server beteiligt. Du kannst sie unter Einstellungen > Begleiter oder in den iOS-Einstellungen ausschalten.
 - **Live Activity und Widget.** Sie zeigen deinen Spaziergang und deinen Wochenfortschritt auf dem Sperrbildschirm und dem Home-Bildschirm. Das geschieht nur auf deinem Gerät.
 
 ## Was Amble nicht tut
@@ -25,6 +26,7 @@ Amble hat keine Konten, keine Server, keine Analyse, keine Werbung und kein Trac
 Amble gibt nichts weiter. Daten verlassen dein Handy nur, wenn du es entscheidest:
 
 - **Bericht kopieren** (Einstellungen > Pad-Kompatibilität) kopiert einen kurzen Text mit dem Namen und den Fähigkeiten des Pads, deiner iOS-Version und der Amble-Version. Wenn du ihn in ein öffentliches GitHub-Issue einfügst, ist er öffentlich.
+- **Spaziergang teilen** (auf der Detailseite eines Spaziergangs) öffnet das iOS-Teilen-Menü mit einem Bild von Strecke, Zeit, Tempo und Energie dieses Spaziergangs und einem kurzen Text. Es wird nichts gesendet, bis du eine App oder Person zum Teilen auswählst.
 - **Ergebnis auf GitHub teilen** öffnet eine Seite in deinem Browser. Dort gilt die Datenschutzerklärung von GitHub.
 
 ## Apple

@@ -42,6 +42,7 @@
       "shouldTranslate" : false
     },
     "%lld kcal" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -172,6 +173,7 @@
       }
     },
     "~%lld steps" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -194,12 +196,12 @@
         }
       }
     },
-    "Goal reached. The sloth is proud of you." : {
+    "Goal reached. Your companion is proud of you." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ziel erreicht. Das Faultier ist stolz auf dich."
+            "value" : "Ziel erreicht. Dein Begleiter ist stolz auf dich."
           }
         }
       }

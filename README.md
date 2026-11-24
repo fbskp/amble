@@ -32,9 +32,12 @@ Amble is a personal project. It is **not affiliated with** Sportstech, FITHOME o
   walks wait in a queue while the phone is locked and are saved on unlock
 - Live Activity on the lock screen and in the Dynamic Island, showing speed, distance and time
 - Walk history with each walk's numbers and a speed curve (saved to Health minute by minute)
-- Weekly goals (walks and minutes), progress rings, streaks, and 13 sloth-themed achievements,
+- Weekly goals (walks and minutes), progress rings, streaks, a lifetime distance counter, and 25 sloth-themed achievements,
   all computed from the walks in Health, so there is no separate database
-- An animated sloth that sleeps, wakes up and walks at the pace of the belt
+- An animated sloth that sleeps, wakes up and walks at the pace of the belt; a snail, tortoise, koala, capybara and penguin
+  join as you walk further, and the companion sometimes says something in a speech bubble
+- Share a finished walk as a picture with its numbers, or as plain text
+- Optional daily reminder, scheduled on the phone only (no server, no account)
 - Step length from Apple Health, from your height, or entered by hand
 - Metric or imperial units (km/h or mph), by region or set by hand; the pad itself stays in km/h
 - Home screen widget (small and medium) with this week's progress

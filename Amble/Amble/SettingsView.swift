@@ -5,6 +5,10 @@ struct SettingsView: View {
     @Bindable var stride: StrideSettings
     @Environment(\.dismiss) private var dismiss
     @State private var showNotice = false
+    @State private var showNotificationsOff = false
+    @AppStorage(Nudges.enabledKey) private var bubblesOn = true
+    @AppStorage(Reminder.enabledKey) private var reminderOn = false
+    @AppStorage(Reminder.minutesKey) private var reminderMinutes = Reminder.defaultMinutes
     @Bindable private var goalsStore = GoalsStore.shared
     @Bindable private var pad = PadConnection.shared
     @AppStorage(Units.choiceKey, store: Units.store) private var unitChoice: UnitChoice = .automatic
@@ -55,6 +59,18 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Toggle("Speech bubbles", isOn: $bubblesOn)
+                    Toggle("Daily reminder", isOn: Binding(get: { reminderOn }, set: setReminder))
+                    if reminderOn {
+                        DatePicker("Remind me at", selection: reminderTime, displayedComponents: .hourAndMinute)
+                    }
+                } header: {
+                    Text("Companion")
+                } footer: {
+                    Text("Your companion sometimes says something on the Walk screen. The reminder is optional: one short message a day, skipped on days you have already walked. It is scheduled on this phone only.")
+                }
+
+                Section {
                     Toggle("Disconnect automatically", isOn: $pad.disconnectsWhenIdle)
                     NavigationLink("Pad compatibility") { CompatibilityView(pad: PadConnection.shared) }
                 } header: {
@@ -78,6 +94,14 @@ struct SettingsView: View {
             .onChange(of: stride.manualStrideCm) { _, _ in stride.persist() }
             .onChange(of: goalsStore.goals) { _, _ in goalsStore.persist() }
             .onDisappear { stride.confirm() }
+            .alert("Notifications are off", isPresented: $showNotificationsOff) {
+                Button("Open Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                }
+                Button("Not now", role: .cancel) {}
+            } message: {
+                Text("To get a daily reminder, allow notifications for Amble in the iOS Settings.")
+            }
             .sheet(isPresented: $showNotice) {
                 NavigationStack {
                     ScrollView { SafetyNoticeCard().padding() }
@@ -123,6 +147,34 @@ struct SettingsView: View {
             }
         }
         .font(.footnote).foregroundStyle(.secondary)
+    }
+
+    private var reminderTime: Binding<Date> {
+        Binding(
+            get: { Calendar.current.date(bySettingHour: reminderMinutes / 60, minute: reminderMinutes % 60, second: 0, of: Date()) ?? Date() },
+            set: { date in
+                let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+                reminderMinutes = (parts.hour ?? 18) * 60 + (parts.minute ?? 0)
+                Task { await Reminder.reschedule() }
+            })
+    }
+
+    /// Turning the reminder on asks iOS for permission first; if it is refused the switch stays off.
+    private func setReminder(_ on: Bool) {
+        guard on else {
+            reminderOn = false
+            Task { await Reminder.reschedule() }
+            return
+        }
+        Task {
+            if await Reminder.requestAccess() {
+                reminderOn = true
+                await Reminder.reschedule()
+            } else {
+                reminderOn = false
+                showNotificationsOff = true
+            }
+        }
     }
 
     private var weekdayName: String {

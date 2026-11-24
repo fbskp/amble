@@ -20,6 +20,12 @@ private struct WalkTimer: View {
     }
 }
 
+/// "51m", or "1h05" from an hour on. Frozen at the pause time while paused.
+private func compactElapsed(_ state: WalkActivityAttributes.ContentState) -> String {
+    let minutes = state.elapsedMinutes()
+    return minutes < 60 ? "\(minutes)m" : String(format: "%dh%02d", minutes / 60, minutes % 60)
+}
+
 private func distanceText(_ meters: Int) -> String { Units.current.distance(Double(meters)) }
 
 /// Speed with one decimal in the unit chosen in the app, in the user's number format (3,5 in German).
@@ -38,33 +44,49 @@ struct WalkLiveActivity: Widget {
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { context in
             DynamicIsland {
+                // The same layout as the lock screen card: companion and name, the timer, then the four numbers.
                 DynamicIslandExpandedRegion(.leading) {
-                    HStack(spacing: 6) {
-                        SlothFaceView().frame(width: 30, height: 30)
-                        Text(verbatim: Units.current.speedText(context.state.speedKmh))
-                            .font(.headline)
-                            .foregroundStyle(Theme.green)
+                    HStack(spacing: 8) {
+                        SlothFaceView().frame(width: 32, height: 32)
+                        Text("Amble").font(.headline)
                     }
+                    .padding(.leading, 8)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     WalkTimer(state: context.state)
-                        .font(.headline.monospacedDigit())
-                        .frame(maxWidth: 80, alignment: .trailing)
+                        .font(.title3.weight(.semibold).monospacedDigit())
+                        .multilineTextAlignment(.trailing)
+                        .foregroundStyle(Theme.green)
+                        .frame(maxWidth: 90, alignment: .trailing)
+                        .padding(.trailing, 8)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    HStack {
-                        Text(distanceText(context.state.distanceMeters))
-                        Spacer()
-                        Text("~\(context.state.steps) steps")
-                        Spacer()
-                        Text("\(context.state.energyKcal) kcal")
+                    if !context.state.isManual {
+                        WalkMetrics(state: context.state, valueFont: .headline)
+                            .padding(.horizontal, 8)
+                            .padding(.top, 6)
                     }
-                    .font(.subheadline)
                 }
             } compactLeading: {
                 SlothFaceView().frame(width: 22, height: 22)
             } compactTrailing: {
-                Text(speedText(context.state.speedKmh)).monospacedDigit().foregroundStyle(Theme.green)
+                Group {
+                    if context.state.isManual {
+                        // A manual walk gets no updates, so only the self-running timer stays correct.
+                        // A running timer text takes all the width it is offered, which makes the island wide, so the width
+                        // is capped. Only capped, not fixed: the strip on an iPhone Duo is narrower than 40 pt, and a fixed
+                        // width would clip the text there instead of letting it scale down.
+                        WalkTimer(state: context.state)
+                            .frame(maxWidth: 40, alignment: .trailing)
+                    } else {
+                        // Whole minutes are shorter than m:ss and fit the narrow strip on an iPhone Duo. Plain text takes
+                        // only the width it needs, so the island centres it there. The app publishes each new minute.
+                        Text(verbatim: compactElapsed(context.state))
+                    }
+                }
+                .font(.caption2.weight(.semibold).monospacedDigit())
+                .lineLimit(1).minimumScaleFactor(0.5)
+                .foregroundStyle(Theme.green)
             } minimal: {
                 SlothFaceView().frame(width: 22, height: 22)
             }
@@ -92,19 +114,24 @@ private struct ActivityFamilyView: View {
     }
 }
 
-/// Speed and timer, sized for a Watch card.
+/// The companion and the walk timer, sized for a Watch card. Like the Dynamic Island it shows no speed,
+/// so it needs no updates while walking: the timer runs by itself.
 private struct SmallWatchView: View {
     let context: ActivityViewContext<WalkActivityAttributes>
 
     var body: some View {
-        VStack(spacing: 6) {
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(speedText(context.state.speedKmh))
-                    .font(.title2.weight(.bold)).monospacedDigit()
-                speedLabel(context.state).font(.caption2)
-                Spacer(minLength: 2)
-                WalkTimer(state: context.state).font(.subheadline.weight(.semibold).monospacedDigit())
+        HStack(spacing: 8) {
+            SlothFaceView().frame(width: 28, height: 28)
+            VStack(alignment: .trailing, spacing: 0) {
+                WalkTimer(state: context.state)
+                    .font(.title2.weight(.bold).monospacedDigit())
+                    .multilineTextAlignment(.trailing)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                if context.state.isPaused {
+                    Text("paused").font(.caption2).foregroundStyle(.white.opacity(0.75))
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .padding(8)
         .foregroundStyle(.white)
@@ -126,22 +153,35 @@ private struct LockScreenView: View {
                     .font(.title3.weight(.semibold).monospacedDigit())
                     .multilineTextAlignment(.trailing)
             }
-            HStack {
-                metric(speedText(context.state.speedKmh), speedLabel(context.state))
-                Spacer()
-                metric(distanceText(context.state.distanceMeters), Text("distance"))
-                Spacer()
-                metric("~\(context.state.steps)", Text("steps"))
-                Spacer()
-                metric("\(context.state.energyKcal)", Text("kcal"))
+            if !context.state.isManual {
+                WalkMetrics(state: context.state, valueFont: .title3)
             }
         }
         .foregroundStyle(.white)
     }
+}
+
+/// Speed, distance, steps and energy, each a number over a small caption. Shared by the lock screen card and
+/// the expanded Dynamic Island so both look alike.
+private struct WalkMetrics: View {
+    let state: WalkActivityAttributes.ContentState
+    let valueFont: Font
+
+    var body: some View {
+        HStack {
+            metric(speedText(state.speedKmh), speedLabel(state))
+            Spacer()
+            metric(distanceText(state.distanceMeters), Text("distance"))
+            Spacer()
+            metric("~\(state.steps)", Text("steps"))
+            Spacer()
+            metric("\(state.energyKcal)", Text("kcal"))
+        }
+    }
 
     private func metric(_ value: String, _ title: Text) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.title3.weight(.semibold)).monospacedDigit()
+            Text(value).font(valueFont.weight(.semibold)).monospacedDigit()
             title.font(.caption).foregroundStyle(.white.opacity(0.75))
         }
     }

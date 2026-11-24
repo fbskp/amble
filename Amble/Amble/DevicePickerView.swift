@@ -6,6 +6,7 @@ struct DevicePickerView: View {
     @Environment(\.dismiss) private var dismiss
     /// Shown when scanning has found no likely pad for a while.
     @State private var showHint = false
+    @AppStorage(ManualWalk.modeKey) private var manualMode = false
 
     var body: some View {
         NavigationStack {
@@ -21,6 +22,10 @@ struct DevicePickerView: View {
                     } footer: {
                         Text("You are using a simulated pad. Walks are not saved to Apple Health.")
                     }
+                }
+
+                if case .bluetoothUnavailable(let why) = pad.state {
+                    Section { Label(why, systemImage: "exclamationmark.triangle").font(.footnote) }
                 }
 
                 if pad.isWalkInProgress {
@@ -102,6 +107,18 @@ struct DevicePickerView: View {
                     Text("Nearby devices")
                 } footer: {
                     Text("Switch the pad on and close other apps that may be connected to it; a pad accepts only one connection. Only pads with the standard Bluetooth fitness machine profile (FTMS) work with Amble.")
+                }
+
+                Section {
+                    Button("Track walks manually") {
+                        manualMode = true
+                        dismiss()
+                    }
+                    .disabled(pad.isWalkInProgress)
+                } header: {
+                    Text("No Bluetooth on your pad?")
+                } footer: {
+                    Text("Time your walk in Amble and enter the distance from your pad's display afterwards. The walk is saved to Apple Health.")
                 }
 
                 if !pad.isDemo {

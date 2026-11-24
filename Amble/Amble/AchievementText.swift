@@ -18,6 +18,18 @@ extension AchievementID {
         case .unhurried: "Unhurried"
         case .nightShift: "Night Shift"
         case .earlySloth: "Early Sloth"
+        case .farFromTrunk: "Far From the Trunk"
+        case .endlessBranch: "Endless Branch"
+        case .regularVisitor: "Regular Visitor"
+        case .treeDweller: "Tree Dweller"
+        case .oldGrowth: "Old Growth"
+        case .lazySunday: "Lazy Sunday"
+        case .evergreen: "Evergreen"
+        case .deepRoots: "Deep Roots"
+        case .longSiesta: "Long Siesta"
+        case .riverCrossing: "River Crossing"
+        case .jungleTrek: "Jungle Trek"
+        case .grandTour: "Grand Tour"
         }
     }
 
@@ -36,6 +48,18 @@ extension AchievementID {
         case .unhurried: "Spend 10 hours walking in total."
         case .nightShift: "Start a walk after 9 pm."
         case .earlySloth: "Start a walk before 9 am."
+        case .farFromTrunk: "Walk 5 km in one go."
+        case .endlessBranch: "Walk 2 hours in one go."
+        case .regularVisitor: "Finish 10 walks."
+        case .treeDweller: "Finish 50 walks."
+        case .oldGrowth: "Finish 100 walks."
+        case .lazySunday: "Take a walk on a Sunday."
+        case .evergreen: "Walk in 12 weeks in a row."
+        case .deepRoots: "Reach your weekly goals 8 weeks in a row."
+        case .longSiesta: "Spend 50 hours walking in total."
+        case .riverCrossing: "Walk 250 km in total."
+        case .jungleTrek: "Walk 500 km in total."
+        case .grandTour: "Walk 1,000 km in total."
         }
     }
 }
@@ -48,6 +72,9 @@ extension Companion {
         case .sloth: "Sloth"
         case .snail: "Snail"
         case .tortoise: "Tortoise"
+        case .koala: "Koala"
+        case .capybara: "Capybara"
+        case .penguin: "Penguin"
         }
     }
 
@@ -56,6 +83,9 @@ extension Companion {
         case .sloth: "A sloth walking"
         case .snail: "A snail walking"
         case .tortoise: "A tortoise walking"
+        case .koala: "A koala walking"
+        case .capybara: "A capybara walking"
+        case .penguin: "A penguin walking"
         }
     }
 
@@ -64,6 +94,9 @@ extension Companion {
         case .sloth: "A sloth sleeping"
         case .snail: "A snail sleeping"
         case .tortoise: "A tortoise sleeping"
+        case .koala: "A koala sleeping"
+        case .capybara: "A capybara sleeping"
+        case .penguin: "A penguin sleeping"
         }
     }
 }
@@ -77,6 +110,9 @@ extension AnimalID {
         case .sloth: "Your first companion."
         case .snail: "Walk 10 km in total."
         case .tortoise: "Walk 25 km in total."
+        case .koala: "Walk 50 km in total."
+        case .capybara: "Walk 75 km in total."
+        case .penguin: "Walk 100 km in total."
         }
     }
 }

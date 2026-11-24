@@ -56,6 +56,12 @@ struct Units: Equatable {
             : "\(miles.formatted(.number.precision(.fractionLength(2)))) mi"
     }
 
+    /// A lifetime total: kilometres or miles with one decimal, and thousands separators.
+    func totalDistance(_ meters: Double) -> String {
+        let value = isMetric ? meters / 1000 : meters / (Self.kmPerMile * 1000)
+        return "\(value.formatted(.number.precision(.fractionLength(1)))) \(isMetric ? "km" : "mi")"
+    }
+
     /// A step length: centimetres, or inches.
     func stepLength(cm: Double) -> String {
         isMetric ? "\(Int(cm.rounded())) cm" : "\(Int((cm / 2.54).rounded())) in"

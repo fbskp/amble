@@ -60,7 +60,7 @@ enum GoalsSnapshotStore {
 /// can apply its own plural rules.
 enum GoalMessage {
     static func text(walks: Int, minutes: Int, goalWalks: Int, goalMinutes: Int) -> String {
-        if walks >= goalWalks && minutes >= goalMinutes { return String(localized: "Goal reached. The sloth is proud of you.") }
+        if walks >= goalWalks && minutes >= goalMinutes { return String(localized: "Goal reached. Your companion is proud of you.") }
         let walksLeft = max(0, goalWalks - walks)
         let minutesLeft = max(0, goalMinutes - minutes)
         switch (walksLeft, minutesLeft) {

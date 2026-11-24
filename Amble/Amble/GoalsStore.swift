@@ -45,6 +45,12 @@ final class GoalsStore {
     private let health = HealthWriter()
     private let defaults = UserDefaults.standard
     private var isRefreshing = false
+    /// A refresh was asked for while another was running; that one may have missed the newest walk, so run again.
+    private var refreshAgain = false
+    /// The user just finished or entered a walk, so whatever it earns is celebrated even if it is many awards or an old date.
+    private var walkJustSaved = false
+    private static let celebrateKey = "pendingCelebrateAchievements"
+    private static let celebrateAnimalsKey = "pendingCelebrateAnimals"
     private static let unlockedKey = "unlockedAchievements"
     private static let initialisedKey = "achievementsInitialised"
     private static let animalsKey = "unlockedAnimals"
@@ -54,16 +60,33 @@ final class GoalsStore {
         let minutes = defaults.object(forKey: "goalMinutes") as? Int ?? WeeklyGoals.default.minutes
         goals = WeeklyGoals(walks: walks, minutes: minutes)
         unlocked = Self.loadUnlocked()
+        #if !DEBUG
+        discardDebugLeftovers()
+        #endif
         unlockedAnimals = Self.loadAnimals()
+        // Celebrations that never got shown (app closed first) are still due.
+        celebrate = AchievementID.allCases.filter { (defaults.stringArray(forKey: Self.celebrateKey) ?? []).contains($0.rawValue) }
+        celebrateAnimals = AnimalID.allCases.filter { (defaults.stringArray(forKey: Self.celebrateAnimalsKey) ?? []).contains($0.rawValue) }
         if !unlockedAnimals.contains(Companion.current.animal) { companion = .sloth }
     }
 
     var currentWeek: WeekSummary { weeks.last ?? WeekSummary(start: Date()) }
     var streak: Int { WeeklyProgress.streak(summaries: allWeeks, goals: goals) }
     var isCurrentWeekComplete: Bool { goals.isMet(by: currentWeek) }
+    /// Whether a walk was started today; the daily reminder stays quiet then.
+    var walkedToday: Bool { walks.contains { Calendar.current.isDateInToday($0.walk.start) } }
 
     func progress(_ id: AchievementID) -> Double { unlocked[id] != nil ? 1 : report.progress(id) }
-    func clearCelebration() { celebrate = []; celebrateAnimals = [] }
+    func clearCelebration() {
+        celebrate = []; celebrateAnimals = []
+        saveCelebration()
+    }
+
+    /// Kept until the popup is dismissed, so a killed app or a busy screen does not lose it.
+    private func saveCelebration() {
+        defaults.set(celebrate.map(\.rawValue), forKey: Self.celebrateKey)
+        defaults.set(celebrateAnimals.map(\.rawValue), forKey: Self.celebrateAnimalsKey)
+    }
 
     /// 0...1 progress towards an animal, from lifetime distance.
     func progress(_ animal: AnimalID) -> Double {
@@ -83,6 +106,18 @@ final class GoalsStore {
         updateAnimals(historyRead: true)
     }
 
+    /// Release builds have no debug panel, so anything it left behind (from a TestFlight build that still had it)
+    /// can never be undone by hand. Drop it once; the animals are then earned again from the real distance.
+    private func discardDebugLeftovers() {
+        guard debugDistanceKm != nil || defaults.bool(forKey: "debugMode") else { return }
+        debugDistanceKm = nil
+        defaults.removeObject(forKey: "debugDistanceKm")
+        defaults.removeObject(forKey: "debugMode")
+        defaults.removeObject(forKey: Self.animalsKey)
+        Companion.current = .sloth
+        companion = .sloth   // observers don't fire inside init, so the stored copy is set by hand
+    }
+
     /// Back to just the sloth, with the real distance.
     func debugResetAnimals() {
         debugDistanceKm = nil
@@ -99,10 +134,19 @@ final class GoalsStore {
         if hasLoaded { publishSnapshot() }   // the widget shows the goals too
     }
 
+    func noteWalkSaved() { walkJustSaved = true }
+
     func refresh() async {
-        guard !isRefreshing else { return }
+        guard !isRefreshing else { refreshAgain = true; return }
         isRefreshing = true
         defer { isRefreshing = false }
+        repeat {
+            refreshAgain = false
+            await readHistory()
+        } while refreshAgain
+    }
+
+    private func readHistory() async {
 
         let calendar = Calendar.current
         let now = Date()
@@ -111,7 +155,7 @@ final class GoalsStore {
         healthAvailable = fromHealth != nil
 
         func record(_ w: WalkSession) -> WalkRecord {
-            WalkRecord(start: w.start, durationSeconds: w.activeSeconds, distanceMeters: w.distanceMeters, steps: w.steps)
+            WalkRecord(start: w.start, durationSeconds: w.activeSeconds, distanceMeters: w.distanceMeters, steps: w.steps, energyKcal: w.energyKcal)
         }
         let pending = HealthQueue.loadPending()
         let records = (fromHealth ?? []).map(record) + pending.map(record)
@@ -124,6 +168,7 @@ final class GoalsStore {
         hasLoaded = true
         // Only after a successful read: an unreadable Health must not blank the widget.
         if fromHealth != nil { publishSnapshot() }
+        await Reminder.reschedule()
     }
 
     /// Hands this week's progress to the home screen widget through the shared App Group container.
@@ -144,18 +189,24 @@ final class GoalsStore {
         report = AchievementEngine.evaluate(walks: records, goals: goals, calendar: calendar)
         updateAnimals(historyRead: historyRead)
         let earnedNow = report.unlocked.filter { unlocked[$0.key] == nil }
+        let initialised = defaults.bool(forKey: Self.initialisedKey)
+        // Mark the first successful read even when nothing is earned yet, so a new user's first walks are celebrated.
+        let savedJustNow = walkJustSaved
+        if historyRead { defaults.set(true, forKey: Self.initialisedKey); walkJustSaved = false }
         guard !earnedNow.isEmpty else { return }
 
-        let initialised = defaults.bool(forKey: Self.initialisedKey)
         // The first successful read, or a sudden pile of unlocks (history that only became readable, for example
         // after Health access was granted), is taken in silently instead of celebrating a dozen at once.
-        let celebrateThem = initialised && earnedNow.count <= 2
+        // A walk that just happened is always celebrated, however many awards it earned at once.
+        let justWalked = savedJustNow || earnedNow.values.contains { abs($0.timeIntervalSinceNow) < 6 * 3600 }
+        let celebrateThem = initialised && (earnedNow.count <= 2 || justWalked)
         for (id, date) in earnedNow { unlocked[id] = date }
         Self.saveUnlocked(unlocked)
         if celebrateThem {
-            celebrate = AchievementID.allCases.filter { earnedNow[$0] != nil }
+            // Added to anything still waiting rather than replacing it.
+            celebrate = AchievementID.allCases.filter { earnedNow[$0] != nil || celebrate.contains($0) }
+            saveCelebration()
         }
-        if historyRead { defaults.set(true, forKey: Self.initialisedKey) }
     }
 
     private func updateAnimals(historyRead: Bool) {
@@ -166,7 +217,8 @@ final class GoalsStore {
         defaults.set(unlockedAnimals.map(\.rawValue), forKey: Self.animalsKey)
         // Same rule as achievements: no celebrating the first read or a sudden pile.
         if debugDistanceKm != nil || (defaults.bool(forKey: Self.initialisedKey) && new.count <= 1) {
-            celebrateAnimals = AnimalID.allCases.filter { new.contains($0) }
+            celebrateAnimals = AnimalID.allCases.filter { new.contains($0) || celebrateAnimals.contains($0) }
+            saveCelebration()
         }
     }
 

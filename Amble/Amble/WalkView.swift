@@ -6,18 +6,23 @@ struct WalkView: View {
     @State private var showPicker = false
     @State private var showSettings = false
     @State private var showPresets = false
+    @State private var bubble: LocalizedStringResource?
+    @AppStorage(Nudges.enabledKey) private var bubblesOn = true
     @Environment(\.units) private var units
     /// Height this screen has between the bars. The sloth, the gap above it and the speed are sized from it,
     /// so the proportions hold from a small iPhone to an unfolded one.
     @State private var availableHeight: CGFloat = 0
+    /// Compact height means landscape, which includes the iPhone Duo's tent mode on its outer screen.
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    private var compact: Bool { verticalSizeClass == .compact }
 
     /// Proportions taken from a standard iPhone, where the screen has about 680 pt between the bars.
     private func share(_ fraction: CGFloat, fallback: CGFloat) -> CGFloat {
         availableHeight > 0 ? availableHeight * fraction : fallback
     }
-    private var slothMaxHeight: CGFloat { share(0.36, fallback: 220) }
+    private var slothMaxHeight: CGFloat { share(compact ? 0.45 : 0.36, fallback: 220) }
     private var topGap: CGFloat { share(0.025, fallback: 16) }
-    private var speedFontSize: CGFloat { min(max(share(0.12, fallback: 80), 60), 120) }
+    private var speedFontSize: CGFloat { min(max(share(compact ? 0.17 : 0.12, fallback: 80), 60), compact ? 90 : 120) }
 
     var body: some View {
         VStack(spacing: 14) {
@@ -34,56 +39,27 @@ struct WalkView: View {
             }
             // A small gap above; the free room goes below, between the read-outs and the controls.
             Spacer(minLength: 0).frame(maxHeight: topGap)
-            VStack(spacing: 4) {
-                // Slower and faster flank the sloth, far from Pause and Stop, so a tap while walking cannot hit those.
-                // The buttons sit over the empty margins of the artwork, so the sloth can use the full width.
-                ZStack {
-                    // The sloth gives way first when the screen is short.
-                    SlothView(speedKmh: pad.data.speedKmh ?? 0, isAwake: pad.isBeltActive || pad.isStopping || (pad.data.speedKmh ?? 0) > 0.1,
-                              companion: GoalsStore.shared.companion)
-                        .aspectRatio(SlothArt.designSize.width / SlothArt.designSize.height, contentMode: .fit)
-                        .frame(minHeight: 70, maxHeight: slothMaxHeight)
-                    HStack {
-                        stepButton("minus", delta: -0.1)
-                        Spacer()
-                        stepButton("plus", delta: 0.1)
+            if compact {
+                // Tent mode and landscape: little height, plenty of width. Two equal columns, each grouped and centred,
+                // so the free room sits around the content instead of in gaps inside it.
+                HStack(spacing: 32) {
+                    hero
+                        // The artwork keeps empty headroom for the speech bubble, so the box is centred but the
+                        // visible snail sits low. Lift it by about that headroom to centre what you actually see.
+                        .offset(y: -slothMaxHeight * 0.1)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    VStack(spacing: 16) {
+                        metricsGrid
+                        controls
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                .disabled(!pad.canControl || !pad.isBeltActive)
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(units.speed(pad.data.speedKmh ?? 0), format: .number.precision(.fractionLength(1)))
-                        .font(.system(size: speedFontSize, weight: .bold, design: .rounded))
-                        .monospacedDigit()
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .foregroundStyle(Theme.textGradient)
-                    Group { if pad.isPaused { Text("paused") } else { Text(verbatim: units.speedSymbol) } }
-                        .font(.title3)
-                        .foregroundStyle(pad.isPaused ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(.secondary))
-                    if canPickSpeed {
-                        Image(systemName: "chevron.down").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                    }
-                }
-                // Tapping the speed opens the quick-pick speeds, so they take no room on the screen.
-                .contentShape(Rectangle())
-                .onTapGesture { if canPickSpeed { showPresets = true } }
-                .popover(isPresented: $showPresets) { presets }
-                .presentationCompactAdaptation(.popover)
-                .accessibilityAddTraits(.isButton)
-                .accessibilityHint(canPickSpeed ? "Opens quick speeds" : "")
+            } else {
+                hero
+                metricsGrid
+                Spacer(minLength: 0)
+                controls
             }
-            Grid(horizontalSpacing: 12, verticalSpacing: 10) {
-                GridRow {
-                    metric("Steps (est.)", "\(pad.sessionSteps)")
-                    metric("Distance", units.distance(Double(pad.sessionDistanceMeters)))
-                }
-                GridRow {
-                    metric("Time", Self.clock(pad.sessionSeconds))
-                    metric("Energy", "\(pad.sessionEnergyKcal) kcal")
-                }
-            }
-            Spacer(minLength: 0)
-            controls
         }
         .padding(.horizontal)
         .padding(.bottom)
@@ -92,6 +68,7 @@ struct WalkView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .tint(Theme.accent)
+        .task(id: NudgeKey(context: nudgeContext, enabled: bubblesOn)) { await runNudges() }
         .alert(pad.healthQueue.alert?.title ?? "",
                isPresented: Binding(get: { pad.healthQueue.alert != nil }, set: { if !$0 { pad.healthQueue.dismissAlert() } }),
                presenting: pad.healthQueue.alert) { _ in
@@ -105,6 +82,71 @@ struct WalkView: View {
             // Keep the screen on while the belt runs; the phone may otherwise lock mid-walk.
             UIApplication.shared.isIdleTimerDisabled = active
         }
+    }
+
+    private var hero: some View {
+    VStack(spacing: 4) {
+        // Slower and faster flank the sloth, far from Pause and Stop, so a tap while walking cannot hit those.
+        // The buttons sit over the empty margins of the artwork, so the sloth can use the full width.
+        ZStack {
+            // The sloth gives way first when the screen is short.
+            SlothView(speedKmh: pad.data.speedKmh ?? 0, isAwake: pad.isBeltActive || pad.isStopping || (pad.data.speedKmh ?? 0) > 0.1,
+                      companion: GoalsStore.shared.companion)
+                .aspectRatio(SlothArt.designSize.width / SlothArt.designSize.height, contentMode: .fit)
+                // The snail's head reaches further right than the others', so it keeps clear of the + button.
+                .padding(.horizontal, GoalsStore.shared.companion == .snail ? 36 : 0)
+                .frame(minHeight: 70, maxHeight: max(70, slothMaxHeight))
+            HStack {
+                stepButton("minus", delta: -0.1)
+                Spacer()
+                stepButton("plus", delta: 0.1)
+            }
+        }
+        .disabled(!pad.canControl || !pad.isBeltActive)
+        // The companion's remark floats over the empty space above its back, clear of the speed buttons.
+        .overlay(alignment: .topLeading) {
+            if let bubble {
+                SpeechBubble(text: bubble)
+                    .frame(maxWidth: 230, alignment: .leading)
+                    .padding(.leading, 4)
+                    .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .bottomTrailing)))
+            }
+        }
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(units.speed(pad.data.speedKmh ?? 0), format: .number.precision(.fractionLength(1)))
+                .font(.system(size: speedFontSize, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .foregroundStyle(Theme.textGradient)
+            Group { if pad.isPaused { Text("paused") } else { Text(verbatim: units.speedSymbol) } }
+                .font(.title3)
+                .foregroundStyle(pad.isPaused ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(.secondary))
+            if canPickSpeed {
+                Image(systemName: "chevron.down").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            }
+        }
+        // Tapping the speed opens the quick-pick speeds, so they take no room on the screen.
+        .contentShape(Rectangle())
+        .onTapGesture { if canPickSpeed { showPresets = true } }
+        .popover(isPresented: $showPresets) { presets }
+        .presentationCompactAdaptation(.popover)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint(canPickSpeed ? "Opens quick speeds" : "")
+    }
+    }
+
+    private var metricsGrid: some View {
+    Grid(horizontalSpacing: 12, verticalSpacing: 10) {
+        GridRow {
+            metric("Steps (est.)", "\(pad.sessionSteps)")
+            metric("Distance", units.distance(Double(pad.sessionDistanceMeters)))
+        }
+        GridRow {
+            metric("Time", Self.clock(pad.sessionSeconds))
+            metric("Energy", "\(pad.sessionEnergyKcal) kcal")
+        }
+    }
     }
 
     /// The system navigation bar holds the title, so it keeps clear of rounded display corners on every device.
@@ -152,18 +194,19 @@ struct WalkView: View {
         .disabled(!enabled)
     }
 
+    /// Kept short on purpose: the toolbar button collapses into an overflow menu when its text is too wide.
+    /// Device name and details are shown in the picker sheet.
     private var connectionText: String {
         switch pad.state {
-        case .bluetoothUnavailable(let why): why
+        case .bluetoothUnavailable: String(localized: "No Bluetooth")
         case .idle:
             switch pad.releaseReason {
-            case .auto: String(localized: "Disconnected, pad is free")
-            case .user: String(localized: "Disconnected")
+            case .auto, .user: String(localized: "Disconnected")
             case nil: String(localized: "Select a pad")
             }
-        case .connecting: String(localized: "Connecting to \(pad.deviceName ?? String(localized: "pad"))...")
-        case .connected: pad.isDemo ? String(localized: "Demo mode") : (pad.deviceName ?? String(localized: "Connected"))
-        case .disconnected: String(localized: "Pad not reachable")
+        case .connecting: String(localized: "Connecting...")
+        case .connected: pad.isDemo ? String(localized: "Demo") : String(localized: "Connected")
+        case .disconnected: String(localized: "Not in range")
         }
     }
 
@@ -172,6 +215,35 @@ struct WalkView: View {
         case .connected: pad.isDemo ? Theme.accent : .green
         case .connecting: .orange
         default: .red
+        }
+    }
+
+    // MARK: Companion remarks
+
+    private struct NudgeKey: Equatable { let context: NudgeContext; let enabled: Bool }
+
+    private var nudgeContext: NudgeContext {
+        if pad.isPaused { return .paused }
+        if pad.isBeltActive { return NudgeContext(speedKmh: pad.data.speedKmh ?? 0) }
+        return .idle(goalsMet: GoalsStore.shared.isCurrentWeekComplete)
+    }
+
+    /// Every so often the companion says something for a few seconds. Restarts when what it is doing changes.
+    private func runNudges() async {
+        bubble = nil
+        guard bubblesOn else { return }
+        var last: String?
+        var wait = 2.5
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(wait))
+            guard !Task.isCancelled else { return }
+            let line = Nudges.line(for: nudgeContext, companion: GoalsStore.shared.companion, avoiding: last)
+            last = line.key
+            withAnimation(.easeOut(duration: 0.3)) { bubble = line }
+            try? await Task.sleep(for: .seconds(7))
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeIn(duration: 0.3)) { bubble = nil }
+            wait = 40
         }
     }
 

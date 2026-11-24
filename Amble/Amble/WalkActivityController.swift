@@ -11,6 +11,13 @@ final class WalkActivityController {
     private var lastUpdate = Date.distantPast
     private var lastPublishedSpeed = -1.0
     private var lastPublishedState: ContentState?
+    /// The minutes the compact island shows, which only an update can change.
+    private var lastPublishedMinutes = -1
+    /// The speed in the latest state the app passed in, and since when it has stayed there.
+    private var lastSeenSpeed = -1.0
+    private var speedSteadySince = Date.distantPast
+    /// How long the speed must hold before it counts as the end of a ramp.
+    private static let settleTime = 2.0
     private let log = Logger(subsystem: "org.biskup.amble", category: "activity")
 
     /// Whether two states look the same on screen (the timer runs by itself and is ignored).
@@ -40,6 +47,7 @@ final class WalkActivityController {
             lastUpdate = Date()
             lastPublishedSpeed = state.speedKmh
             lastPublishedState = state
+            lastPublishedMinutes = state.elapsedMinutes()
         } catch {
             log.notice("live activity not started: \(error.localizedDescription)")
         }
@@ -47,14 +55,30 @@ final class WalkActivityController {
 
     func update(_ state: ContentState, force: Bool = false) {
         guard let activity = liveActivity else { return }
-        // Every update re-renders the island and can make small views flicker, and iOS rate limits updates.
-        // So: at once when the speed changes, otherwise at most every 10 s, and never with identical content.
+        // Every update redraws the island, which shows as a visible jump, and iOS rate limits updates.
+        // The pad changes speed in 0.1 km/h steps about twice a second, so a speed change is a ramp of many steps.
+        // So: while the speed is still changing, publish nothing but a new minute, and keep showing the last
+        // published speed; once it has held for a moment, publish the final speed. Otherwise at most every 30 s
+        // (for the numbers on the lock screen), and never with identical content.
+        let now = Date()
+        if abs(state.speedKmh - lastSeenSpeed) >= 0.05 {
+            lastSeenSpeed = state.speedKmh
+            speedSteadySince = now
+        }
+        let ramping = now.timeIntervalSince(speedSteadySince) < Self.settleTime
+        var state = state
+        if ramping, !force, lastPublishedSpeed >= 0 { state.speedKmh = lastPublishedSpeed }
+
+        let minutes = state.elapsedMinutes()
+        let sinceLast = now.timeIntervalSince(lastUpdate)
         let speedChanged = abs(state.speedKmh - lastPublishedSpeed) >= 0.05
-        guard force || speedChanged || Date().timeIntervalSince(lastUpdate) >= 10 else { return }
-        if !force, let last = lastPublishedState, sameContent(state, last) { return }
+        let minuteChanged = minutes != lastPublishedMinutes
+        guard force || minuteChanged || speedChanged || (!ramping && sinceLast >= 30) else { return }
+        if !force, !minuteChanged, let last = lastPublishedState, sameContent(state, last) { return }
         lastUpdate = Date()
         lastPublishedSpeed = state.speedKmh
         lastPublishedState = state
+        lastPublishedMinutes = minutes
         // Activity is only ever used from the main actor here, so handing it to a main-actor task is safe.
         nonisolated(unsafe) let handle = activity
         Task { @MainActor in await handle.update(.init(state: state, staleDate: nil)) }
@@ -66,6 +90,8 @@ final class WalkActivityController {
         let all = Activity<WalkActivityAttributes>.activities
         liveActivity = nil
         lastPublishedState = nil
+        lastPublishedMinutes = -1
+        lastSeenSpeed = -1
         guard !all.isEmpty else { return }
         nonisolated(unsafe) let handles = all
         // .immediate: a finished activity must not linger, because its timer keeps running.

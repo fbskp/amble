@@ -80,4 +80,46 @@ import Testing
         #expect(g.totals.longestWeekRun == 2)
         #expect(abs(g.progress(.hangingOn) - 0.5) < 0.001)
     }
+
+    @Test func newSingleWalkAchievements() {
+        // 2026-11-01 is a Sunday.
+        let r = AchievementEngine.evaluate(walks: [walk("2026-11-01T12:00:00Z", minutes: 130, km: 5.5)], goals: easy, calendar: calendar)
+        #expect(r.unlocked[.lazySunday] != nil)
+        #expect(r.unlocked[.farFromTrunk] != nil)
+        #expect(r.unlocked[.endlessBranch] != nil)
+        let monday = AchievementEngine.evaluate(walks: [walk("2026-11-02T12:00:00Z", minutes: 119, km: 4.9)], goals: easy, calendar: calendar)
+        #expect(monday.unlocked[.lazySunday] == nil)
+        #expect(monday.unlocked[.farFromTrunk] == nil)
+        #expect(monday.unlocked[.endlessBranch] == nil)
+    }
+
+    @Test func walkCountAchievements() {
+        let walks = (0..<50).map { walk("2026-09-\(String(format: "%02d", 1 + $0 % 28))T12:00:00Z", minutes: 5, km: 0.1) }
+        let r = AchievementEngine.evaluate(walks: walks, goals: easy, calendar: calendar)
+        #expect(r.unlocked[.regularVisitor] != nil)
+        #expect(r.unlocked[.treeDweller] != nil)
+        #expect(r.unlocked[.oldGrowth] == nil)
+        #expect(abs(r.progress(.oldGrowth) - 0.5) < 0.001)
+    }
+
+    @Test func longDistanceAndTimeMilestones() {
+        let r = AchievementEngine.evaluate(walks: [walk("2026-11-03T12:00:00Z", minutes: 60, km: 300)], goals: easy, calendar: calendar)
+        #expect(r.unlocked[.riverCrossing] != nil)
+        #expect(r.unlocked[.jungleTrek] == nil)
+        #expect(r.progress(.grandTour) == 0.3)
+        #expect(r.totals.longestWalkMeters == 300_000)
+        #expect(r.unlocked[.longSiesta] == nil)
+    }
+
+    @Test func longStreaks() {
+        // 12 consecutive weeks, one walk each, goals easy: 12-week run and 8 goal weeks in a row.
+        let start = date("2026-08-04T10:00:00Z")
+        let walks = (0..<12).map { i in
+            WalkRecord(start: start.addingTimeInterval(Double(i) * 7 * 86_400), durationSeconds: 1200, distanceMeters: 1000, steps: 0)
+        }
+        let r = AchievementEngine.evaluate(walks: walks, goals: easy, calendar: calendar)
+        #expect(r.unlocked[.evergreen] != nil)
+        #expect(r.unlocked[.deepRoots] != nil)
+        #expect(r.totals.longestWeekRun == 12)
+    }
 }

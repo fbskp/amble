@@ -65,6 +65,7 @@ final class HealthQueue {
     func enqueue(_ walk: WalkSession) {
         pendingWalks.append(walk)
         Self.persist(pendingWalks)
+        GoalsStore.shared.noteWalkSaved()
         flush()
     }
 

@@ -182,7 +182,7 @@ final class HealthWriter {
                 events.append(HKWorkoutEvent(type: .resume, dateInterval: DateInterval(start: pause.end, duration: 0), metadata: nil))
             }
             if !events.isEmpty { try await builder.addWorkoutEvents(events) }
-            try await builder.addMetadata([HKMetadataKeyIndoorWorkout: true, "AmbleStepsEstimated": true])
+            try await builder.addMetadata([HKMetadataKeyIndoorWorkout: true, "AmbleStepsEstimated": walk.stepsEstimated ?? true])
             try await builder.endCollection(at: walk.end)
             _ = try await builder.finishWorkout()
         } catch {

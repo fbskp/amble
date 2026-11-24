@@ -35,10 +35,15 @@ private struct MainTabs: View {
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(Units.choiceKey, store: Units.store) private var unitChoice: UnitChoice = .automatic
     private let pad = PadConnection.shared
+    @State private var showCelebration = false
+    /// Whether the popup is really on screen (as opposed to only asked for while another sheet was up).
+    @State private var celebrationVisible = false
+
+    private var celebrationDue: Bool { !store.celebrate.isEmpty || !store.celebrateAnimals.isEmpty }
 
     var body: some View {
         TabView {
-            Tab("Walk", systemImage: "figure.walk") { NavigationStack { WalkView() } }
+            Tab("Walk", systemImage: "figure.walk") { NavigationStack { WalkTab() } }
             Tab("Goals", systemImage: "target") { GoalsView() }
             Tab("Awards", systemImage: "trophy.fill") { NavigationStack { AchievementsView() } }
         }
@@ -49,10 +54,34 @@ private struct MainTabs: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await store.refresh() } }
         }
-        .sheet(isPresented: Binding(get: { !store.celebrate.isEmpty || !store.celebrateAnimals.isEmpty }, set: { if !$0 { store.clearCelebration() } })) {
+        .sheet(isPresented: $showCelebration, onDismiss: { store.clearCelebration() }) {
             UnlockSheet(ids: store.celebrate, animals: store.celebrateAnimals) { store.clearCelebration() }
+                .onAppear { celebrationVisible = true }
+                .onDisappear { celebrationVisible = false }
+        }
+        // SwiftUI silently drops a sheet requested while another sheet or alert is up (the walk details sheet that is
+        // closing, settings, a Health alert). So keep asking until the popup is really on screen.
+        .task(id: celebrationDue) {
+            while celebrationDue && !Task.isCancelled {
+                if !celebrationVisible {
+                    showCelebration = false
+                    try? await Task.sleep(for: .milliseconds(100))
+                    showCelebration = celebrationDue
+                }
+                try? await Task.sleep(for: .milliseconds(1500))
+            }
+            showCelebration = false
         }
         // Last, so every screen and sheet inside shows the same units.
         .environment(\.units, Units(choice: unitChoice))
+    }
+}
+
+/// The pad screen, or the manual timer for pads without Bluetooth.
+private struct WalkTab: View {
+    @AppStorage(ManualWalk.modeKey) private var manualMode = false
+
+    var body: some View {
+        if manualMode { ManualWalkView() } else { WalkView() }
     }
 }

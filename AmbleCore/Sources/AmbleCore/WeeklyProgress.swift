@@ -6,12 +6,14 @@ public struct WalkRecord: Equatable, Sendable {
     public var durationSeconds: Double
     public var distanceMeters: Double
     public var steps: Int
+    public var energyKcal: Double
 
-    public init(start: Date, durationSeconds: Double, distanceMeters: Double = 0, steps: Int = 0) {
+    public init(start: Date, durationSeconds: Double, distanceMeters: Double = 0, steps: Int = 0, energyKcal: Double = 0) {
         self.start = start
         self.durationSeconds = durationSeconds
         self.distanceMeters = distanceMeters
         self.steps = steps
+        self.energyKcal = energyKcal
     }
 }
 

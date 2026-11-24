@@ -45,9 +45,13 @@ public struct WalkSession: Sendable, Codable, Equatable {
     public var saveAttempts: Int?
     /// The walk minute by minute; their sums match the totals above. Nil for walks recorded before segments existed.
     public var segments: [WalkSegment]?
+    /// False when the user entered the steps themselves (manual walks). Nil means estimated, as for every pad walk.
+    public var stepsEstimated: Bool?
 
     public init(start: Date, end: Date, distanceMeters: Double, energyKcal: Double, steps: Int,
-                pauses: [WalkPause]? = nil, saveAttempts: Int? = nil, segments: [WalkSegment]? = nil) {
+                pauses: [WalkPause]? = nil, saveAttempts: Int? = nil, segments: [WalkSegment]? = nil,
+                stepsEstimated: Bool? = nil) {
+        self.stepsEstimated = stepsEstimated
         self.start = start
         self.end = end
         self.distanceMeters = distanceMeters

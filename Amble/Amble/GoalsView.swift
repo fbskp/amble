@@ -7,6 +7,7 @@ struct GoalsView: View {
     @Environment(\.scenePhase) private var scenePhase
     private let pad = PadConnection.shared
     @State private var showSettings = false
+    @Environment(\.units) private var units
 
     var body: some View {
         NavigationStack {
@@ -15,12 +16,13 @@ struct GoalsView: View {
                     WeekCard(week: store.currentWeek, goals: store.goals, streak: store.streak, loaded: store.hasLoaded)
                     history
                     if !store.walks.isEmpty { RecentWalks(entries: store.walks) }
+                    if store.hasLoaded, store.report.totals.walks > 0 { totalLabel }
                 }
                 .padding([.horizontal, .bottom])
             }
             .navigationTitle("Goals")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .topBarLeading) {
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
                         .accessibilityLabel("Settings")
                 }
@@ -33,6 +35,24 @@ struct GoalsView: View {
             // A walk was just written to Health: reload the numbers.
             .onChange(of: pad.healthQueue.savedWalkCount) { _, _ in Task { await store.refresh() } }
         }
+    }
+
+    /// A quiet lifetime summary at the very end of the page: distance, then time, energy and average speed.
+    private var totalLabel: some View {
+        let totals = store.report.totals
+        let distance = units.totalDistance(totals.distanceMeters)
+        let time = WalkFormat.durationMinutes(totals.seconds)
+        let energy = "\(Int(totals.energyKcal.rounded()).formatted()) kcal"
+        let speed = units.speedText(totals.averageSpeedKmh)
+        return VStack(spacing: 2) {
+            Text("\(distance) walked in total")
+            Text("\(time) · \(energy) · avg. \(speed)")
+        }
+        .font(.footnote).foregroundStyle(.secondary)
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.top, 4)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: History

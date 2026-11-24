@@ -143,15 +143,9 @@ struct AchievementsView: View {
                 }
             }
             .padding(.top, 14)
-            Text("Achievements").font(.headline).frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal).padding(.top, 14)
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                // Earned first (newest first), then the rest in their usual order.
-                ForEach(sorted, id: \.self) { id in
-                    AchievementCard(id: id, progress: store.progress(id), date: store.unlocked[id])
-                }
-            }
-            .padding()
+            // Earned ones first, newest on top; then what is still open, the closest to done first.
+            if !earned.isEmpty { section("Earned", earned) }
+            if !open.isEmpty { section("Still to earn", open) }
         }
         .navigationTitle("Awards")
         .task { await store.refresh() }
@@ -169,10 +163,30 @@ struct AchievementsView: View {
         #endif
     }
 
-    private var sorted: [AchievementID] {
-        let earned = AchievementID.allCases.filter { store.unlocked[$0] != nil }
+    private func section(_ title: LocalizedStringKey, _ ids: [AchievementID]) -> some View {
+        VStack(spacing: 10) {
+            Text(title).font(.headline).frame(maxWidth: .infinity, alignment: .leading)
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                ForEach(ids, id: \.self) { id in
+                    AchievementCard(id: id, progress: store.progress(id), date: store.unlocked[id])
+                }
+            }
+        }
+        .padding(.horizontal).padding(.top, 14)
+    }
+
+    private var earned: [AchievementID] {
+        AchievementID.allCases.filter { store.unlocked[$0] != nil }
             .sorted { (store.unlocked[$0] ?? .distantPast) > (store.unlocked[$1] ?? .distantPast) }
-        return earned + AchievementID.allCases.filter { store.unlocked[$0] == nil }
+    }
+
+    /// Started ones by progress, highest first; the rest in the order of the enum, which runs from easy to hard.
+    private var open: [AchievementID] {
+        let all = AchievementID.allCases
+        return all.filter { store.unlocked[$0] == nil }.sorted { a, b in
+            let (pa, pb) = (store.progress(a), store.progress(b))
+            return pa != pb ? pa > pb : all.firstIndex(of: a)! < all.firstIndex(of: b)!
+        }
     }
 }
 
@@ -198,7 +212,7 @@ struct UnlockSheet: View {
         VStack(spacing: 18) {
             SlothFaceView(companion: .current).frame(width: 64, height: 64)
             Text(title).font(.title2.bold()).foregroundStyle(Theme.textGradient)
-            ForEach(ids, id: \.self) { EarnedRow(id: $0) }
+            ScrollView { VStack(spacing: 18) { ForEach(ids, id: \.self) { EarnedRow(id: $0) } } }
             GradientButton(title: "Nice", action: onDone)
         }
         .padding(24)
@@ -306,7 +320,8 @@ struct DebugPanel: View {
     @Binding var debugMode: Bool
 
     private let options: [(label: String, km: Double?)] = [
-        ("Real distance", nil), ("9.9 km", 9.9), ("10 km", 10), ("24.9 km", 24.9), ("25 km", 25), ("100 km", 100),
+        ("Real distance", nil), ("10 km", 10), ("25 km", 25), ("50 km", 50), ("100 km", 100),
+        ("150 km", 150), ("250 km", 250), ("500 km", 500), ("1000 km", 1000),
     ]
 
     var body: some View {

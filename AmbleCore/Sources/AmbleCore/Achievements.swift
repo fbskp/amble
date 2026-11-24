@@ -1,8 +1,11 @@
 import Foundation
 
 public enum AchievementID: String, CaseIterable, Codable, Sendable {
-    case firstSteps, slowAndSteady, branchToBranch, threeToed, leafEater, hangingOn, treetopHabit
-    case aroundTheTree, slothMarathon, canopyCrossing, unhurried, nightShift, earlySloth
+    // Roughly from easy to hard: this is the order in which achievements that are not started yet are listed.
+    case firstSteps, leafEater, earlySloth, nightShift, lazySunday
+    case slowAndSteady, threeToed, regularVisitor, aroundTheTree, branchToBranch, farFromTrunk
+    case hangingOn, treetopHabit, slothMarathon, endlessBranch, unhurried, treeDweller
+    case canopyCrossing, evergreen, deepRoots, oldGrowth, riverCrossing, longSiesta, jungleTrek, grandTour
 }
 
 public extension AchievementID {
@@ -22,6 +25,18 @@ public extension AchievementID {
         case .unhurried: "hourglass"
         case .nightShift: "moon.stars.fill"
         case .earlySloth: "sunrise.fill"
+        case .farFromTrunk: "figure.walk.motion"
+        case .endlessBranch: "infinity"
+        case .regularVisitor: "repeat"
+        case .treeDweller: "house.fill"
+        case .oldGrowth: "medal.fill"
+        case .lazySunday: "sun.max.fill"
+        case .evergreen: "leaf.arrow.triangle.circlepath"
+        case .deepRoots: "tree.fill"
+        case .longSiesta: "bed.double.fill"
+        case .riverCrossing: "water.waves"
+        case .jungleTrek: "binoculars.fill"
+        case .grandTour: "airplane"
         }
     }
 }
@@ -31,12 +46,17 @@ public struct AchievementTotals: Equatable, Sendable {
     public var walks = 0
     public var distanceMeters = 0.0
     public var seconds = 0.0
+    public var energyKcal = 0.0
     public var longestWalkSeconds = 0.0
+    public var longestWalkMeters = 0.0
     public var mostWalksInWeek = 0
     /// Longest run of consecutive weeks with at least one walk.
     public var longestWeekRun = 0
     /// Longest run of consecutive weeks in which the weekly goals were reached.
     public var longestGoalRun = 0
+
+    /// Average speed over all walks, in km/h; zero before the first walk.
+    public var averageSpeedKmh: Double { seconds > 0 ? distanceMeters / 1000 / (seconds / 3600) : 0 }
 
     public init() {}
 }
@@ -67,7 +87,18 @@ public struct AchievementReport: Equatable, Sendable {
         case .slothMarathon: (value, target) = (t.distanceMeters, 42_195)
         case .canopyCrossing: (value, target) = (t.distanceMeters, 100_000)
         case .unhurried: (value, target) = (t.seconds, 10 * 3600)
-        case .leafEater, .nightShift, .earlySloth: return 0
+        case .farFromTrunk: (value, target) = (t.longestWalkMeters, 5_000)
+        case .endlessBranch: (value, target) = (t.longestWalkSeconds, 2 * 3600)
+        case .regularVisitor: (value, target) = (Double(t.walks), 10)
+        case .treeDweller: (value, target) = (Double(t.walks), 50)
+        case .oldGrowth: (value, target) = (Double(t.walks), 100)
+        case .evergreen: (value, target) = (Double(t.longestWeekRun), 12)
+        case .deepRoots: (value, target) = (Double(t.longestGoalRun), 8)
+        case .longSiesta: (value, target) = (t.seconds, 50 * 3600)
+        case .riverCrossing: (value, target) = (t.distanceMeters, 250_000)
+        case .jungleTrek: (value, target) = (t.distanceMeters, 500_000)
+        case .grandTour: (value, target) = (t.distanceMeters, 1_000_000)
+        case .leafEater, .nightShift, .earlySloth, .lazySunday: return 0
         }
         return min(1, max(0, value / target))
     }
@@ -88,7 +119,9 @@ public enum AchievementEngine {
             totals.walks += 1
             totals.distanceMeters += walk.distanceMeters
             totals.seconds += walk.durationSeconds
+            totals.energyKcal += walk.energyKcal
             totals.longestWalkSeconds = max(totals.longestWalkSeconds, walk.durationSeconds)
+            totals.longestWalkMeters = max(totals.longestWalkMeters, walk.distanceMeters)
 
             unlock(.firstSteps, walk.start)
             if walk.durationSeconds >= 30 * 60 { unlock(.slowAndSteady, walk.start) }
@@ -97,6 +130,16 @@ public enum AchievementEngine {
             if totals.distanceMeters >= 42_195 { unlock(.slothMarathon, walk.start) }
             if totals.distanceMeters >= 100_000 { unlock(.canopyCrossing, walk.start) }
             if totals.seconds >= 10 * 3600 { unlock(.unhurried, walk.start) }
+            if totals.seconds >= 50 * 3600 { unlock(.longSiesta, walk.start) }
+            if totals.distanceMeters >= 250_000 { unlock(.riverCrossing, walk.start) }
+            if totals.distanceMeters >= 500_000 { unlock(.jungleTrek, walk.start) }
+            if totals.distanceMeters >= 1_000_000 { unlock(.grandTour, walk.start) }
+            if walk.distanceMeters >= 5_000 { unlock(.farFromTrunk, walk.start) }
+            if walk.durationSeconds >= 2 * 3600 { unlock(.endlessBranch, walk.start) }
+            if totals.walks >= 10 { unlock(.regularVisitor, walk.start) }
+            if totals.walks >= 50 { unlock(.treeDweller, walk.start) }
+            if totals.walks >= 100 { unlock(.oldGrowth, walk.start) }
+            if calendar.component(.weekday, from: walk.start) == 1 { unlock(.lazySunday, walk.start) }   // 1 = Sunday
             let hour = calendar.component(.hour, from: walk.start)
             if hour >= 21 { unlock(.nightShift, walk.start) }
             if hour < 9 { unlock(.earlySloth, walk.start) }
@@ -124,11 +167,13 @@ public enum AchievementEngine {
             weekRun = consecutive ? weekRun + 1 : 1
             totals.longestWeekRun = max(totals.longestWeekRun, weekRun)
             if weekRun >= 4 { unlock(.hangingOn, week.firstWalk) }
+            if weekRun >= 12 { unlock(.evergreen, week.firstWalk) }
 
             if let met = week.metDate {
                 goalRun = (consecutive && previousMet) ? goalRun + 1 : 1
                 totals.longestGoalRun = max(totals.longestGoalRun, goalRun)
                 if goalRun >= 3 { unlock(.treetopHabit, met) }
+                if goalRun >= 8 { unlock(.deepRoots, met) }
                 previousMet = true
             } else {
                 goalRun = 0
