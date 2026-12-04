@@ -8,12 +8,14 @@ A calm iPhone companion for Bluetooth walking pads. Amble connects to a pad over
 fitness machine profile (FTMS), shows your walk live, controls the belt, and saves each walk to Apple Health,
 which the pad vendor's own app did not do.
 
-**[Join the public beta on TestFlight](https://testflight.apple.com/join/FdvrnEd4)** (iPhone, iOS 18 or later)
+**[Get Amble on the App Store](https://apps.apple.com/app/id6831060912)** (iPhone, iOS 18 or later), free.
+New versions are tested first in the [public beta on TestFlight](https://testflight.apple.com/join/FdvrnEd4).
 
 <p align="center">
-  <img src="docs/screenshots/walk.png" alt="Walking screen with the sloth on the belt, showing speed, steps, distance, time and energy" width="280">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/awards.png" alt="Awards screen with sloth-themed achievements" width="280">
+  <img src="docs/screenshots/walk.png" alt="Walking screen with the sloth on the belt, showing speed, steps, distance, time and energy" width="190">
+  <img src="docs/screenshots/goals.png" alt="Goals screen with weekly progress rings, a streak and a chart of minutes per week" width="190">
+  <img src="docs/screenshots/walk-detail.png" alt="A past walk with its speed curve, time, distance, steps and energy" width="190">
+  <img src="docs/screenshots/awards.png" alt="Awards screen with companions and sloth-themed achievements" width="190">
 </p>
 
 Amble is a personal project. It is **not affiliated with** Sportstech, FITHOME or the pad's "WalkMate" brand.
