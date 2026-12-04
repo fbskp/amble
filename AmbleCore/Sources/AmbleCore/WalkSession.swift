@@ -47,11 +47,14 @@ public struct WalkSession: Sendable, Codable, Equatable {
     public var segments: [WalkSegment]?
     /// False when the user entered the steps themselves (manual walks). Nil means estimated, as for every pad walk.
     public var stepsEstimated: Bool?
+    /// True for a walk timed by hand, whose numbers the user entered. Nil (as for older walks) means a pad walk.
+    public var isManual: Bool?
 
     public init(start: Date, end: Date, distanceMeters: Double, energyKcal: Double, steps: Int,
                 pauses: [WalkPause]? = nil, saveAttempts: Int? = nil, segments: [WalkSegment]? = nil,
-                stepsEstimated: Bool? = nil) {
+                stepsEstimated: Bool? = nil, isManual: Bool? = nil) {
         self.stepsEstimated = stepsEstimated
+        self.isManual = isManual
         self.start = start
         self.end = end
         self.distanceMeters = distanceMeters
@@ -69,6 +72,35 @@ public struct WalkSession: Sendable, Codable, Equatable {
     }
 
     public var averageSpeedKmh: Double { activeSeconds > 0 ? distanceMeters / activeSeconds * 3.6 : 0 }
+
+    /// The stretches walked between pauses, in order. Pauses are clipped to the walk; overlapping ones merge.
+    public var activeStretches: [DateInterval] {
+        guard end > start else { return [] }
+        var stretches: [DateInterval] = []
+        var cursor = start
+        for pause in (pauses ?? []).sorted(by: { $0.start < $1.start }) {
+            let pauseStart = min(max(pause.start, start), end)
+            let pauseEnd = min(max(pause.end, start), end)
+            if pauseStart > cursor { stretches.append(DateInterval(start: cursor, end: pauseStart)) }
+            cursor = max(cursor, pauseEnd)
+        }
+        if end > cursor { stretches.append(DateInterval(start: cursor, end: end)) }
+        return stretches
+    }
+
+    /// For walks without minutes (manual walks): one segment per stretch between pauses, sharing the totals
+    /// by time. Health counts a sample only for the part outside the workout's pauses, so a single sample
+    /// spanning a pause would lose part of the distance.
+    public var stretchSegments: [WalkSegment] {
+        let stretches = activeStretches
+        let total = stretches.reduce(0) { $0 + $1.duration }
+        guard total > 0 else { return [] }
+        return stretches.map { stretch in
+            let share = stretch.duration / total
+            return WalkSegment(start: stretch.start, end: stretch.end, distanceMeters: distanceMeters * share,
+                               energyKcal: energyKcal * share, steps: Double(steps) * share)
+        }
+    }
 
     /// Whole steps per segment that add up to `steps` exactly (rounded along the running total, not one by one).
     public var segmentStepCounts: [Int] {

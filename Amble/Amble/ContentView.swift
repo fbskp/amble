@@ -49,7 +49,12 @@ private struct MainTabs: View {
         }
         .tint(Theme.accent)
         // Keep the history (goals, achievements) current whichever tab is open.
-        .task { await store.refresh() }
+        .task {
+            #if DEBUG
+            await ScreenshotSeed.runIfRequested()
+            #endif
+            await store.refresh()
+        }
         .onChange(of: pad.healthQueue.savedWalkCount) { _, _ in Task { await store.refresh() } }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await store.refresh() } }

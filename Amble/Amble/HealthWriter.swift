@@ -16,6 +16,9 @@ enum HealthError: LocalizedError {
 @MainActor
 final class HealthWriter {
     private let store = HKHealthStore()
+    /// Amble's own workout metadata: whether the steps are an estimate, and whether the walk was timed by hand.
+    private static let stepsEstimatedKey = "AmbleStepsEstimated"
+    private static let manualKey = "AmbleManual"
     /// Estimated steps are written by default; Health decides which source wins when the Watch also counts.
     var writeSteps = true
 
@@ -51,9 +54,14 @@ final class HealthWriter {
             sortDescriptors: [SortDescriptor(\.startDate, order: .reverse)],
             limit: HKObjectQueryNoLimit)
         guard let workouts = try? await query.result(for: store) else { return nil }
+        let totals = await sampleTotals(for: workouts, since: since)
         return workouts.map { w in
+            // Amble's own samples inside the workout, added up. The workout's statistics leave out the part of a
+            // sample that falls in a pause, which shrank manual walks saved as one sample across their pauses.
+            let own = totals[w.uuid]
             func sum(_ id: HKQuantityTypeIdentifier, _ unit: HKUnit) -> Double {
-                w.statistics(for: HKQuantityType(id))?.sumQuantity()?.doubleValue(for: unit) ?? 0
+                if let own { return own[HKQuantityType(id)] ?? 0 }
+                return w.statistics(for: HKQuantityType(id))?.sumQuantity()?.doubleValue(for: unit) ?? 0
             }
             // Pauses come back from the workout's pause and resume events.
             var pauses: [WalkPause] = []
@@ -71,7 +79,9 @@ final class HealthWriter {
                                    distanceMeters: sum(.distanceWalkingRunning, .meter()),
                                    energyKcal: sum(.activeEnergyBurned, .kilocalorie()),
                                    steps: Int(sum(.stepCount, .count())),
-                                   pauses: pauses.isEmpty ? nil : pauses)
+                                   pauses: pauses.isEmpty ? nil : pauses,
+                                   stepsEstimated: (w.metadata?[Self.stepsEstimatedKey] as? NSNumber)?.boolValue,
+                                   isManual: (w.metadata?[Self.manualKey] as? NSNumber)?.boolValue)
             // `duration` excludes paused time. If the events do not explain the difference, shorten `end`
             // instead, so `activeSeconds` stays right for goals.
             if abs(walk.activeSeconds - w.duration) > 1 {
@@ -82,13 +92,50 @@ final class HealthWriter {
         }
     }
 
+    /// Distance (m), energy (kcal) and steps of Amble's own samples that start inside each workout, by workout.
+    /// A workout without any is missing, so the caller can fall back to the workout's statistics.
+    private func sampleTotals(for workouts: [HKWorkout], since: Date) async -> [UUID: [HKQuantityType: Double]] {
+        let types: [(HKQuantityType, HKUnit)] = [(HKQuantityType(.distanceWalkingRunning), .meter()),
+                                                 (HKQuantityType(.activeEnergyBurned), .kilocalorie()),
+                                                 (HKQuantityType(.stepCount), .count())]
+        let mine = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            HKQuery.predicateForObjects(from: HKSource.default()),
+            HKQuery.predicateForSamples(withStart: since, end: nil),
+        ])
+        let query = HKSampleQueryDescriptor(
+            predicates: types.map { HKSamplePredicate.quantitySample(type: $0.0, predicate: mine) },
+            sortDescriptors: [SortDescriptor(\.startDate)])
+        guard let samples = try? await query.result(for: store), !samples.isEmpty else { return [:] }
+        let units = Dictionary(uniqueKeysWithValues: types)
+
+        var totals: [UUID: [HKQuantityType: Double]] = [:]
+        for w in workouts {
+            // First sample starting at or after the workout's start (samples are sorted by start).
+            var low = 0, high = samples.count
+            while low < high {
+                let mid = (low + high) / 2
+                if samples[mid].startDate < w.startDate { low = mid + 1 } else { high = mid }
+            }
+            var i = low
+            while i < samples.count, samples[i].startDate < w.endDate {
+                let sample = samples[i]
+                if sample.endDate <= w.endDate, let unit = units[sample.quantityType] {
+                    totals[w.uuid, default: [:]][sample.quantityType, default: 0] += sample.quantity.doubleValue(for: unit)
+                }
+                i += 1
+            }
+        }
+        return totals
+    }
+
     /// The walk minute by minute, from the samples Amble saved with it. Walks saved before Amble wrote
     /// minutes come back as one segment. Empty when Health is unavailable or not readable.
     func readSegments(for walk: WalkSession) async -> [WalkSegment] {
         guard HKHealthStore.isHealthDataAvailable() else { return [] }
         let mine = NSCompoundPredicate(andPredicateWithSubpredicates: [
             HKQuery.predicateForObjects(from: HKSource.default()),
-            HKQuery.predicateForSamples(withStart: walk.start, end: walk.end, options: [.strictStartDate, .strictEndDate]),
+            // Only the start must lie inside: `readWalks` may have moved `end` before the last sample's end.
+            HKQuery.predicateForSamples(withStart: walk.start, end: walk.end, options: [.strictStartDate]),
         ])
         let distance = HKQuantityType(.distanceWalkingRunning)
         let energy = HKQuantityType(.activeEnergyBurned)
@@ -140,6 +187,13 @@ final class HealthWriter {
     }
 
     func save(_ walk: WalkSession) async throws {
+        // A walk without minutes (a manual walk) is written per stretch between pauses: Health leaves the paused
+        // part of a sample out of the workout's totals, so one sample across a pause would shrink the distance.
+        var walk = walk
+        if walk.segments?.isEmpty ?? true {
+            let stretches = walk.stretchSegments
+            walk.segments = stretches.isEmpty ? nil : stretches
+        }
         guard HKHealthStore.isHealthDataAvailable() else { throw HealthError.unavailable }
         guard store.authorizationStatus(for: HKObjectType.workoutType()) == .sharingAuthorized else {
             throw HealthError.notAuthorized
@@ -162,7 +216,8 @@ final class HealthWriter {
                                                 start: start, end: end))
             }
             if let segments = walk.segments, !segments.isEmpty {
-                // Minute by minute, so Health (and Amble's history) can show how the pace changed.
+                // Minute by minute (or per stretch for manual walks), so Health and Amble's history can show
+                // how the pace changed, and no sample spans a pause.
                 for (segment, steps) in zip(segments, walk.segmentStepCounts) {
                     add(HKQuantityType(.distanceWalkingRunning), .meter(), segment.distanceMeters, from: segment.start, to: segment.end)
                     add(HKQuantityType(.activeEnergyBurned), .kilocalorie(), segment.energyKcal, from: segment.start, to: segment.end)
@@ -182,7 +237,9 @@ final class HealthWriter {
                 events.append(HKWorkoutEvent(type: .resume, dateInterval: DateInterval(start: pause.end, duration: 0), metadata: nil))
             }
             if !events.isEmpty { try await builder.addWorkoutEvents(events) }
-            try await builder.addMetadata([HKMetadataKeyIndoorWorkout: true, "AmbleStepsEstimated": walk.stepsEstimated ?? true])
+            try await builder.addMetadata([HKMetadataKeyIndoorWorkout: true,
+                                           Self.stepsEstimatedKey: walk.stepsEstimated ?? true,
+                                           Self.manualKey: walk.isManual ?? false])
             try await builder.endCollection(at: walk.end)
             _ = try await builder.finishWorkout()
         } catch {

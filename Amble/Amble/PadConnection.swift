@@ -128,7 +128,7 @@ final class PadConnection: NSObject {
     // The recorder keeps the walk, the queue writes it to Health, the activity shows it on the lock screen.
     private let recorder = WalkRecorder()
     let healthQueue = HealthQueue()
-    private let activity = WalkActivityController()
+    private let activity = WalkActivityController(manual: false)
 
     /// The walk is paused: the belt has stopped but the walk is not over and not yet saved.
     var isPaused: Bool { recorder.isPaused }
@@ -193,7 +193,8 @@ final class PadConnection: NSObject {
         let reference = recorder.pausedAt ?? Date()
         let timerStart = Date(timeIntervalSinceReferenceDate: floor(reference.timeIntervalSinceReferenceDate - Double(sessionSeconds)))
         return .init(speedKmh: data.speedKmh ?? 0, distanceMeters: sessionDistanceMeters, steps: sessionSteps,
-                     energyKcal: sessionEnergyKcal, timerStart: timerStart, pausedAt: recorder.pausedAt)
+                     energyKcal: sessionEnergyKcal, timerStart: timerStart, pausedAt: recorder.pausedAt,
+                     canPause: canControl)
     }
 
     private func startLiveActivity() {

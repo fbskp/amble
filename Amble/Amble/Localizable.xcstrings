@@ -593,7 +593,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kronendach-Überquerung"
+            "value" : "Durchs Blätterdach"
           }
         }
       }
@@ -956,6 +956,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schrittlänge eingeben"
+          }
+        }
+      }
+    },
+    "Entered by hand" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von Hand eingetragen"
           }
         }
       }
@@ -1790,12 +1800,12 @@
         }
       }
     },
-    "Optional. Without steps or energy, Amble estimates them from distance and speed. Without a speed, the average is used." : {
+    "Optional. Without steps or energy, Amble estimates them from the distance and your average speed." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. Ohne Schritte oder Energie schätzt Amble sie aus Strecke und Geschwindigkeit. Ohne Geschwindigkeit wird der Durchschnitt genutzt."
+            "value" : "Optional. Ohne Schritte oder Energie schätzt Amble sie aus der Strecke und deinem Durchschnittstempo."
           }
         }
       }
@@ -1837,6 +1847,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pause"
+          }
+        }
+      }
+    },
+    "Pause or resume walk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergang pausieren oder fortsetzen"
           }
         }
       }
@@ -2737,7 +2757,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baumkronen-Gewohnheit"
+            "value" : "Wipfel-Routine"
           }
         }
       }

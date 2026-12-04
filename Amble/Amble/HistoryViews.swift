@@ -144,14 +144,20 @@ struct WalkDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Text(verbatim: timeRange).font(.subheadline).foregroundStyle(.secondary)
-                speedCard
+                // A manual walk only has the totals the user entered, so there is no speed curve to show.
+                if walk.isManual == true {
+                    Label("Entered by hand", systemImage: "hand.tap")
+                        .font(.footnote).foregroundStyle(.secondary)
+                } else {
+                    speedCard
+                }
                 Grid(horizontalSpacing: 12, verticalSpacing: 10) {
                     GridRow {
                         tile("Time", WalkFormat.clock(walk.activeSeconds))
                         tile("Distance", units.distance(walk.distanceMeters))
                     }
                     GridRow {
-                        tile("Steps (est.)", walk.steps.formatted())
+                        tile(walk.stepsEstimated == false ? "Steps" : "Steps (est.)", walk.steps.formatted())
                         tile("Energy", "\(Int(walk.energyKcal.rounded())) kcal")
                     }
                     GridRow {
@@ -169,7 +175,7 @@ struct WalkDetailView: View {
         .navigationTitle(Text(walk.start, format: .dateTime.weekday(.wide).day().month(.wide)))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { shareButton } }
-        .task { await load() }
+        .task { if walk.isManual != true { await load() } }
         .task(id: units) { shareCard = WalkShare.image(for: walk, units: units, companion: GoalsStore.shared.companion) }
     }
 

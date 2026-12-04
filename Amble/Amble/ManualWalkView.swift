@@ -158,7 +158,6 @@ private struct ManualWalkDetailsSheet: View {
     @Environment(\.units) private var units
     @State private var distance: Double?
     @State private var steps: Int?
-    @State private var speed: Double?
     @State private var energy: Int?
 
     private let pad = PadConnection.shared
@@ -185,7 +184,6 @@ private struct ManualWalkDetailsSheet: View {
                         TextField("Optional", value: $steps, format: .number)
                             .keyboardType(.numberPad).multilineTextAlignment(.trailing)
                     }
-                    field("Speed", unit: units.speedSymbol, value: $speed, prompt: "Optional")
                     LabeledContent("Energy") {
                         HStack(spacing: 6) {
                             TextField("Optional", value: $energy, format: .number)
@@ -194,7 +192,7 @@ private struct ManualWalkDetailsSheet: View {
                         }
                     }
                 } footer: {
-                    Text("Optional. Without steps or energy, Amble estimates them from distance and speed. Without a speed, the average is used.")
+                    Text("Optional. Without steps or energy, Amble estimates them from the distance and your average speed.")
                 }
             }
             .navigationTitle("Save walk")
@@ -211,10 +209,10 @@ private struct ManualWalkDetailsSheet: View {
         .tint(Theme.accent)
     }
 
-    private func field(_ title: LocalizedStringKey, unit: String, value: Binding<Double?>, prompt: LocalizedStringKey = "Required") -> some View {
+    private func field(_ title: LocalizedStringKey, unit: String, value: Binding<Double?>) -> some View {
         LabeledContent(title) {
             HStack(spacing: 6) {
-                TextField(prompt, value: value, format: .number)
+                TextField("Required", value: value, format: .number)
                     .keyboardType(.decimalPad).multilineTextAlignment(.trailing)
                 Text(unit).foregroundStyle(.secondary)
             }
@@ -222,9 +220,8 @@ private struct ManualWalkDetailsSheet: View {
     }
 
     private func save() {
-        let kmh = speed.flatMap { $0 > 0 ? $0 * units.kmPerSpeedUnit : nil }
         let count = steps.flatMap { $0 > 0 ? $0 : nil }
-        guard let session = walk.finish(distanceMeters: meters, steps: count, speedKmh: kmh, energyKcal: energy.flatMap { $0 > 0 ? $0 : nil }, model: pad.stepModel) else { return }
+        guard let session = walk.finish(distanceMeters: meters, steps: count, energyKcal: energy.flatMap { $0 > 0 ? $0 : nil }, model: pad.stepModel) else { return }
         pad.healthQueue.enqueue(session)
     }
 }

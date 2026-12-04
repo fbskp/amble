@@ -23,7 +23,7 @@ final class ManualWalk {
 
     private var state: State? { didSet { persist() } }
     private let defaults: UserDefaults
-    private let activity = WalkActivityController()
+    private let activity = WalkActivityController(manual: true)
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -102,18 +102,18 @@ final class ManualWalk {
     /// Longest distance accepted for the walk's length, in metres.
     var plausibleMaxMeters: Double { activeSeconds() / 3600 * Self.fastestPlausibleKmh * 1000 }
 
-    /// Builds the walk from what the user entered and clears the timer. Steps are estimated from distance and
-    /// speed (the entered one, else the average) when the user gives none.
-    func finish(distanceMeters: Double, steps: Int?, speedKmh: Double?, energyKcal: Int?, model: StepModel) -> WalkSession? {
+    /// Builds the walk from what the user entered and clears the timer. Steps are estimated from the distance
+    /// at the walk's average speed when the user gives none.
+    func finish(distanceMeters: Double, steps: Int?, energyKcal: Int?, model: StepModel) -> WalkSession? {
         guard let s = state, let end = s.end, distanceMeters > 0 else { return nil }
         var walk = WalkSession(start: s.start, end: end, distanceMeters: distanceMeters,
                                energyKcal: Double(energyKcal ?? Self.estimatedEnergyKcal(distanceMeters: distanceMeters)), steps: 0,
-                               pauses: s.pauses.isEmpty ? nil : s.pauses)
+                               pauses: s.pauses.isEmpty ? nil : s.pauses, isManual: true)
         if let steps {
             walk.steps = steps
             walk.stepsEstimated = false
         } else {
-            let speed = speedKmh ?? (walk.activeSeconds > 0 ? distanceMeters / walk.activeSeconds * 3.6 : StepModel.referenceSpeedKmh)
+            let speed = walk.activeSeconds > 0 ? walk.averageSpeedKmh : StepModel.referenceSpeedKmh
             walk.steps = Int(model.steps(forDistance: distanceMeters, atSpeedKmh: speed).rounded())
         }
         state = nil

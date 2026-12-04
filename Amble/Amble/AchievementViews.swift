@@ -82,14 +82,21 @@ struct AchievementCard: View {
     let id: AchievementID
     let progress: Double
     let date: Date?
-    /// Every card has the same height, tall enough for the longest titles and descriptions in both languages.
+    /// Every card is at least this tall, which fits most titles and descriptions in both languages. A card whose
+    /// text needs more room grows instead of truncating it, and its row grows with it.
     @ScaledMetric(relativeTo: .body) private var cardHeight: CGFloat = 176
 
     var body: some View {
         VStack(spacing: 5) {
             AchievementBadge(id: id, progress: progress, size: 56)
+            // Never truncated: a long title in a narrow card needs its second line.
             Text(id.title).font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             Text(id.detail).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            // Badge and title stay at the top and the date at the bottom, so cards in a row line up at both ends
+            // however many lines their description takes.
+            Spacer(minLength: 0)
             if let date {
                 Text(date, format: .dateTime.day().month(.abbreviated).year())
                     .font(.caption2.weight(.medium)).foregroundStyle(Theme.accent)
@@ -97,9 +104,9 @@ struct AchievementCard: View {
                 Text("\(Int(progress * 100)) %").font(.caption2.weight(.medium)).foregroundStyle(.secondary)
             }
         }
-        .padding(.vertical, 10).padding(.horizontal, 8)
-        .frame(maxWidth: .infinity)
-        .frame(height: cardHeight)   // fixed size; the content sits in the vertical centre
+        .padding(.top, 14).padding(.bottom, 12).padding(.horizontal, 8)
+        // At least the base height, filling the row's height so cards in a row match.
+        .frame(maxWidth: .infinity, minHeight: cardHeight, maxHeight: .infinity)
         .background(Theme.accent.opacity(date == nil ? 0.04 : 0.10), in: RoundedRectangle(cornerRadius: 16))
         .opacity(date == nil ? 0.85 : 1)
     }

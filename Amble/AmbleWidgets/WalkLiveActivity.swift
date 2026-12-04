@@ -61,11 +61,16 @@ struct WalkLiveActivity: Widget {
                         .padding(.trailing, 8)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    if !context.state.isManual {
-                        WalkMetrics(state: context.state, valueFont: .headline)
-                            .padding(.horizontal, 8)
-                            .padding(.top, 6)
+                    VStack(spacing: 8) {
+                        if !context.state.isManual {
+                            WalkMetrics(state: context.state, valueFont: .headline)
+                        }
+                        if context.state.canPause {
+                            PauseButton(state: context.state, labelled: true)
+                        }
                     }
+                    .padding(.horizontal, 8)
+                    .padding(.top, 6)
                 }
             } compactLeading: {
                 SlothFaceView().frame(width: 22, height: 22)
@@ -143,7 +148,8 @@ private struct LockScreenView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
+            // Centred rather than on the text baseline: the round pause button has no baseline to line up.
+            HStack(alignment: .center, spacing: 12) {
                 HStack(spacing: 8) {
                     SlothFaceView().frame(width: 32, height: 32)
                     Text("Amble").font(.headline)
@@ -152,12 +158,44 @@ private struct LockScreenView: View {
                 WalkTimer(state: context.state)
                     .font(.title3.weight(.semibold).monospacedDigit())
                     .multilineTextAlignment(.trailing)
+                if context.state.canPause {
+                    PauseButton(state: context.state, labelled: false)
+                }
             }
             if !context.state.isManual {
                 WalkMetrics(state: context.state, valueFont: .title3)
             }
         }
         .foregroundStyle(.white)
+    }
+}
+
+/// Pauses or resumes the walk through the app, without opening it. Round with only the symbol on the lock
+/// screen, a labelled capsule in the expanded Dynamic Island.
+private struct PauseButton: View {
+    let state: WalkActivityAttributes.ContentState
+    let labelled: Bool
+
+    var body: some View {
+        Button(intent: ToggleWalkPauseIntent()) {
+            let symbol = state.isPaused ? "play.fill" : "pause.fill"
+            Group {
+                if labelled {
+                    Label { state.isPaused ? Text("Resume") : Text("Pause") } icon: { Image(systemName: symbol) }
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 16).padding(.vertical, 7)
+                        .background(.white.opacity(0.18), in: Capsule())
+                } else {
+                    Image(systemName: symbol)
+                        .font(.body.weight(.semibold))
+                        .frame(width: 36, height: 36)
+                        .background(.white.opacity(0.22), in: Circle())
+                        .accessibilityLabel(state.isPaused ? Text("Resume") : Text("Pause"))
+                }
+            }
+            .foregroundStyle(.white)
+        }
+        .buttonStyle(.plain)
     }
 }
 

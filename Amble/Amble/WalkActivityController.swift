@@ -19,20 +19,32 @@ final class WalkActivityController {
     /// How long the speed must hold before it counts as the end of a ramp.
     private static let settleTime = 2.0
     private let log = Logger(subsystem: "org.biskup.amble", category: "activity")
+    /// Manual walks and pad walks each have their own controller. Each only adopts and ends activities of its own
+    /// kind: the pad connection keeps running in manual mode and ends its walk on every disconnect or idle report,
+    /// which would otherwise take a manual walk's activity with it.
+    private let isManual: Bool
+
+    init(manual: Bool) { isManual = manual }
+
+    /// The running Walk activities this controller is responsible for.
+    private var ownActivities: [Activity<WalkActivityAttributes>] {
+        Activity<WalkActivityAttributes>.activities.filter { $0.content.state.isManual == isManual }
+    }
 
     /// Whether two states look the same on screen (the timer runs by itself and is ignored).
     private func sameContent(_ a: ContentState, _ b: ContentState) -> Bool {
         a.speedKmh == b.speedKmh && a.distanceMeters == b.distanceMeters && a.steps == b.steps
-            && a.energyKcal == b.energyKcal && a.pausedAt == b.pausedAt
+            && a.energyKcal == b.energyKcal && a.pausedAt == b.pausedAt && a.canPause == b.canPause
     }
 
     /// iOS only allows starting a Live Activity while the app is in the foreground; updates and ending work in the background.
     func start(padName: String, startDate: Date, state: ContentState) {
         guard liveActivity == nil, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         // After an app relaunch a previous activity may still be running: adopt it instead of starting a second one.
-        if let existing = Activity<WalkActivityAttributes>.activities.first {
+        let own = ownActivities
+        if let existing = own.first {
             liveActivity = existing
-            nonisolated(unsafe) let extras = Array(Activity<WalkActivityAttributes>.activities.dropFirst())
+            nonisolated(unsafe) let extras = Array(own.dropFirst())
             Task { @MainActor in
                 for extra in extras {
                     nonisolated(unsafe) let handle = extra
@@ -84,10 +96,10 @@ final class WalkActivityController {
         Task { @MainActor in await handle.update(.init(state: state, staleDate: nil)) }
     }
 
-    /// Ends every Walk activity, not only the one this process started: after an app relaunch (update, crash)
-    /// the old activity would otherwise stay on the lock screen with its timer still counting.
+    /// Ends every Walk activity of this kind, not only the one this process started: after an app relaunch
+    /// (update, crash) the old activity would otherwise stay on the lock screen with its timer still counting.
     func end(_ state: ContentState) {
-        let all = Activity<WalkActivityAttributes>.activities
+        let all = ownActivities
         liveActivity = nil
         lastPublishedState = nil
         lastPublishedMinutes = -1

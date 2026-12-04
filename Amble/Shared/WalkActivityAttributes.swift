@@ -14,6 +14,9 @@ struct WalkActivityAttributes: ActivityAttributes {
         var pausedAt: Date?
         /// A walk timed by hand: there is no speed, distance, steps or energy to show, only the timer.
         var isManual = false
+        /// Whether the Live Activity offers a pause button: always for a manual walk, for a pad only while
+        /// Amble can control it.
+        var canPause = true
 
         var isPaused: Bool { pausedAt != nil }
 
