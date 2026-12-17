@@ -15,6 +15,11 @@ struct ContentView: View {
     }
 }
 
+extension CGFloat {
+    /// Left and right edge of everything on the tabs: the line on which the floating tab bar ends.
+    static let pageMargin: CGFloat = 21
+}
+
 extension ContentView {
     /// Apple Health is asked first and on its own; only then is the pad connection created, which asks for Bluetooth.
     /// This way the two iOS prompts do not appear on top of each other.
@@ -44,6 +49,7 @@ private struct MainTabs: View {
     var body: some View {
         TabView {
             Tab("Walk", systemImage: "figure.walk") { NavigationStack { WalkTab() } }
+            Tab("Journeys", systemImage: "signpost.right.fill") { NavigationStack { JourneysView() } }
             Tab("Goals", systemImage: "target") { GoalsView() }
             Tab("Awards", systemImage: "trophy.fill") { NavigationStack { AchievementsView() } }
         }

@@ -62,10 +62,11 @@ final class HealthQueue {
     }
 
     /// Queue first, then try to write, so the walk survives a locked phone or an app restart.
-    func enqueue(_ walk: WalkSession) {
+    /// `celebrate` is false for walks that come from an import, whose achievements are not news.
+    func enqueue(_ walk: WalkSession, celebrate: Bool = true) {
         pendingWalks.append(walk)
         Self.persist(pendingWalks)
-        GoalsStore.shared.noteWalkSaved()
+        if celebrate { GoalsStore.shared.noteWalkSaved() }
         flush()
     }
 

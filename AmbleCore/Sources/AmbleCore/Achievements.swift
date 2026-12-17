@@ -44,12 +44,14 @@ public extension AchievementID {
 /// Running totals across all walks, used for progress bars on locked achievements.
 public struct AchievementTotals: Equatable, Sendable {
     public var walks = 0
+    /// Days with at least one walk.
+    public var activeDays = 0
     public var distanceMeters = 0.0
     public var seconds = 0.0
     public var energyKcal = 0.0
     public var longestWalkSeconds = 0.0
     public var longestWalkMeters = 0.0
-    public var mostWalksInWeek = 0
+    public var mostActiveDaysInWeek = 0
     /// Longest run of consecutive weeks with at least one walk.
     public var longestWeekRun = 0
     /// Longest run of consecutive weeks in which the weekly goals were reached.
@@ -80,7 +82,7 @@ public struct AchievementReport: Equatable, Sendable {
         case .firstSteps: (value, target) = (Double(t.walks), 1)
         case .slowAndSteady: (value, target) = (t.longestWalkSeconds, 30 * 60)
         case .branchToBranch: (value, target) = (t.longestWalkSeconds, 60 * 60)
-        case .threeToed: (value, target) = (Double(t.mostWalksInWeek), 3)
+        case .threeToed: (value, target) = (Double(t.mostActiveDaysInWeek), 3)
         case .hangingOn: (value, target) = (Double(t.longestWeekRun), 4)
         case .treetopHabit: (value, target) = (Double(t.longestGoalRun), 3)
         case .aroundTheTree: (value, target) = (t.distanceMeters, 10_000)
@@ -89,9 +91,9 @@ public struct AchievementReport: Equatable, Sendable {
         case .unhurried: (value, target) = (t.seconds, 10 * 3600)
         case .farFromTrunk: (value, target) = (t.longestWalkMeters, 5_000)
         case .endlessBranch: (value, target) = (t.longestWalkSeconds, 2 * 3600)
-        case .regularVisitor: (value, target) = (Double(t.walks), 10)
-        case .treeDweller: (value, target) = (Double(t.walks), 50)
-        case .oldGrowth: (value, target) = (Double(t.walks), 100)
+        case .regularVisitor: (value, target) = (Double(t.activeDays), 10)
+        case .treeDweller: (value, target) = (Double(t.activeDays), 50)
+        case .oldGrowth: (value, target) = (Double(t.activeDays), 100)
         case .evergreen: (value, target) = (Double(t.longestWeekRun), 12)
         case .deepRoots: (value, target) = (Double(t.longestGoalRun), 8)
         case .longSiesta: (value, target) = (t.seconds, 50 * 3600)
@@ -112,11 +114,15 @@ public enum AchievementEngine {
         var totals = AchievementTotals()
         func unlock(_ id: AchievementID, _ date: Date) { if unlocked[id] == nil { unlocked[id] = date } }
 
-        struct Week { var walks = 0; var seconds = 0.0; var firstWalk: Date; var metDate: Date? }
+        struct Week { var days: Set<Date> = []; var seconds = 0.0; var firstWalk: Date; var metDate: Date? }
         var weeks: [Date: Week] = [:]
 
+        var lastDay: Date?
         for walk in walks.sorted(by: { $0.start < $1.start }) {
             totals.walks += 1
+            // Walks are in order, so a new day is one that differs from the previous walk's.
+            let day = calendar.startOfDay(for: walk.start)
+            if day != lastDay { totals.activeDays += 1; lastDay = day }
             totals.distanceMeters += walk.distanceMeters
             totals.seconds += walk.durationSeconds
             totals.energyKcal += walk.energyKcal
@@ -136,9 +142,9 @@ public enum AchievementEngine {
             if totals.distanceMeters >= 1_000_000 { unlock(.grandTour, walk.start) }
             if walk.distanceMeters >= 5_000 { unlock(.farFromTrunk, walk.start) }
             if walk.durationSeconds >= 2 * 3600 { unlock(.endlessBranch, walk.start) }
-            if totals.walks >= 10 { unlock(.regularVisitor, walk.start) }
-            if totals.walks >= 50 { unlock(.treeDweller, walk.start) }
-            if totals.walks >= 100 { unlock(.oldGrowth, walk.start) }
+            if totals.activeDays >= 10 { unlock(.regularVisitor, walk.start) }
+            if totals.activeDays >= 50 { unlock(.treeDweller, walk.start) }
+            if totals.activeDays >= 100 { unlock(.oldGrowth, walk.start) }
             if calendar.component(.weekday, from: walk.start) == 1 { unlock(.lazySunday, walk.start) }   // 1 = Sunday
             let hour = calendar.component(.hour, from: walk.start)
             if hour >= 21 { unlock(.nightShift, walk.start) }
@@ -146,11 +152,11 @@ public enum AchievementEngine {
 
             guard let weekStart = calendar.dateInterval(of: .weekOfYear, for: walk.start)?.start else { continue }
             var week = weeks[weekStart] ?? Week(firstWalk: walk.start)
-            week.walks += 1
+            week.days.insert(day)
             week.seconds += walk.durationSeconds
-            totals.mostWalksInWeek = max(totals.mostWalksInWeek, week.walks)
-            if week.walks >= 3 { unlock(.threeToed, walk.start) }
-            if week.metDate == nil, goals.isMet(by: WeekSummary(start: weekStart, walks: week.walks, seconds: week.seconds)) {
+            totals.mostActiveDaysInWeek = max(totals.mostActiveDaysInWeek, week.days.count)
+            if week.days.count >= 3 { unlock(.threeToed, walk.start) }
+            if week.metDate == nil, goals.isMet(by: WeekSummary(start: weekStart, activeDays: week.days.count, seconds: week.seconds)) {
                 week.metDate = walk.start
                 unlock(.leafEater, walk.start)
             }

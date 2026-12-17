@@ -5,14 +5,14 @@ import Foundation
 struct GoalsSnapshot: Codable, Equatable {
     var weekStart: Date
     var weekEnd: Date
-    var walks: Int
+    var days: Int
     var minutes: Int
-    var goalWalks: Int
+    var goalDays: Int
     var goalMinutes: Int
     var streak: Int
 
-    var isComplete: Bool { walks >= goalWalks && minutes >= goalMinutes }
-    var walkProgress: Double { goalWalks > 0 ? min(1, Double(walks) / Double(goalWalks)) : 1 }
+    var isComplete: Bool { days >= goalDays && minutes >= goalMinutes }
+    var dayProgress: Double { goalDays > 0 ? min(1, Double(days) / Double(goalDays)) : 1 }
     var minuteProgress: Double { goalMinutes > 0 ? min(1, Double(minutes) / Double(goalMinutes)) : 1 }
 
     /// What this data means at `date`. Walks are only saved by the app, so once the saved week has ended
@@ -22,7 +22,7 @@ struct GoalsSnapshot: Codable, Equatable {
         var next = self
         next.weekStart = week.start
         next.weekEnd = week.end
-        next.walks = 0
+        next.days = 0
         next.minutes = 0
         // The streak carries on only if the week that just ended was complete and directly precedes this one.
         let followsDirectly = abs(week.start.timeIntervalSince(weekEnd)) < 1
@@ -34,7 +34,7 @@ struct GoalsSnapshot: Codable, Equatable {
     static var sample: GoalsSnapshot {
         let week = Calendar.current.dateInterval(of: .weekOfYear, for: Date())
         return GoalsSnapshot(weekStart: week?.start ?? Date(), weekEnd: week?.end ?? Date().addingTimeInterval(7 * 86_400),
-                             walks: 2, minutes: 55, goalWalks: 3, goalMinutes: 90, streak: 2)
+                             days: 2, minutes: 55, goalDays: 3, goalMinutes: 90, streak: 2)
     }
 }
 
@@ -59,14 +59,14 @@ enum GoalsSnapshotStore {
 /// The short encouragement under the rings, worded separately for each count so every language
 /// can apply its own plural rules.
 enum GoalMessage {
-    static func text(walks: Int, minutes: Int, goalWalks: Int, goalMinutes: Int) -> String {
-        if walks >= goalWalks && minutes >= goalMinutes { return String(localized: "Goal reached. Your companion is proud of you.") }
-        let walksLeft = max(0, goalWalks - walks)
+    static func text(days: Int, minutes: Int, goalDays: Int, goalMinutes: Int) -> String {
+        if days >= goalDays && minutes >= goalMinutes { return String(localized: "Goal reached. Your companion is proud of you.") }
+        let daysLeft = max(0, goalDays - days)
         let minutesLeft = max(0, goalMinutes - minutes)
-        switch (walksLeft, minutesLeft) {
+        switch (daysLeft, minutesLeft) {
         case (0, let m): return String(localized: "\(String(localized: "\(m) more minutes")) to go. No rush.")
-        case (let w, 0): return String(localized: "\(String(localized: "\(w) more walks")) to go. No rush.")
-        case (let w, let m): return String(localized: "\(String(localized: "\(w) more walks")) and \(String(localized: "\(m) more minutes")) to go. No rush.")
+        case (let d, 0): return String(localized: "\(String(localized: "\(d) more active days")) to go. No rush.")
+        case (let d, let m): return String(localized: "\(String(localized: "\(d) more active days")) and \(String(localized: "\(m) more minutes")) to go. No rush.")
         }
     }
 }

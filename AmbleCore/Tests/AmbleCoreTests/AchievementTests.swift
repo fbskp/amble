@@ -16,7 +16,7 @@ import Testing
         WalkRecord(start: date(iso), durationSeconds: minutes * 60, distanceMeters: km * 1000, steps: 0)
     }
 
-    private let easy = WeeklyGoals(walks: 1, minutes: 10)
+    private let easy = WeeklyGoals(days: 1, minutes: 10)
 
     @Test func nothingWithoutWalks() {
         let r = AchievementEngine.evaluate(walks: [], goals: easy, calendar: calendar)
@@ -60,9 +60,26 @@ import Testing
 
     @Test func threeWalksInOneWeek() {
         let walks = [walk("2026-11-02T10:00:00Z"), walk("2026-11-03T10:00:00Z"), walk("2026-11-05T10:00:00Z")]
-        let r = AchievementEngine.evaluate(walks: walks, goals: WeeklyGoals(walks: 9, minutes: 999), calendar: calendar)
+        let r = AchievementEngine.evaluate(walks: walks, goals: WeeklyGoals(days: 7, minutes: 999), calendar: calendar)
         #expect(r.unlocked[.threeToed] == date("2026-11-05T10:00:00Z"))
         #expect(r.unlocked[.leafEater] == nil)
+    }
+
+    @Test func severalWalksOnOneDayDoNotCountTowardsDayAwards() {
+        let sameDay = (10..<20).map { walk("2026-11-02T\($0):00:00Z") }
+        let r = AchievementEngine.evaluate(walks: sameDay, goals: easy, calendar: calendar)
+        #expect(r.unlocked[.threeToed] == nil)
+        #expect(r.unlocked[.regularVisitor] == nil)
+        #expect(abs(r.progress(.threeToed) - 1.0 / 3.0) < 0.001)
+        #expect(abs(r.progress(.regularVisitor) - 0.1) < 0.001)
+    }
+
+    @Test func weeklyGoalNeedsSeparateDays() {
+        let goals = WeeklyGoals(days: 2, minutes: 10)
+        let sameDay = [walk("2026-11-02T10:00:00Z"), walk("2026-11-02T18:00:00Z")]
+        #expect(AchievementEngine.evaluate(walks: sameDay, goals: goals, calendar: calendar).unlocked[.leafEater] == nil)
+        let twoDays = sameDay + [walk("2026-11-03T10:00:00Z")]
+        #expect(AchievementEngine.evaluate(walks: twoDays, goals: goals, calendar: calendar).unlocked[.leafEater] == date("2026-11-03T10:00:00Z"))
     }
 
     @Test func weekRunsNeedConsecutiveWeeks() {
@@ -93,13 +110,18 @@ import Testing
         #expect(monday.unlocked[.endlessBranch] == nil)
     }
 
-    @Test func walkCountAchievements() {
-        let walks = (0..<50).map { walk("2026-09-\(String(format: "%02d", 1 + $0 % 28))T12:00:00Z", minutes: 5, km: 0.1) }
+    @Test func activeDayCountAchievements() {
+        // 50 days with two walks each.
+        let start = date("2026-08-01T10:00:00Z")
+        let walks = (0..<100).map { i in
+            WalkRecord(start: start.addingTimeInterval(Double(i / 2) * 86_400 + Double(i % 2) * 3600), durationSeconds: 300, distanceMeters: 100, steps: 0)
+        }
         let r = AchievementEngine.evaluate(walks: walks, goals: easy, calendar: calendar)
         #expect(r.unlocked[.regularVisitor] != nil)
         #expect(r.unlocked[.treeDweller] != nil)
         #expect(r.unlocked[.oldGrowth] == nil)
         #expect(abs(r.progress(.oldGrowth) - 0.5) < 0.001)
+        #expect(r.totals.activeDays == 50)
     }
 
     @Test func longDistanceAndTimeMilestones() {

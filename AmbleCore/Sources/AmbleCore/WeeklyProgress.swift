@@ -21,6 +21,8 @@ public struct WalkRecord: Equatable, Sendable {
 public struct WeekSummary: Equatable, Sendable, Identifiable {
     public var start: Date
     public var walks: Int
+    /// Days of the week with at least one walk; this is what the goal counts.
+    public var activeDays: Int
     public var seconds: Double
     public var distanceMeters: Double
     public var steps: Int
@@ -28,9 +30,10 @@ public struct WeekSummary: Equatable, Sendable, Identifiable {
     public var id: Date { start }
     public var minutes: Int { Int(seconds / 60) }
 
-    public init(start: Date, walks: Int = 0, seconds: Double = 0, distanceMeters: Double = 0, steps: Int = 0) {
+    public init(start: Date, walks: Int = 0, activeDays: Int = 0, seconds: Double = 0, distanceMeters: Double = 0, steps: Int = 0) {
         self.start = start
         self.walks = walks
+        self.activeDays = activeDays
         self.seconds = seconds
         self.distanceMeters = distanceMeters
         self.steps = steps
@@ -38,23 +41,24 @@ public struct WeekSummary: Equatable, Sendable, Identifiable {
 }
 
 /// The user's weekly targets. A week is complete when both are reached.
+/// Days are counted rather than walks, so several short walks on one day cannot fill the goal.
 public struct WeeklyGoals: Equatable, Sendable {
-    public var walks: Int
+    public var days: Int
     public var minutes: Int
 
-    public static let `default` = WeeklyGoals(walks: 3, minutes: 90)
+    public static let `default` = WeeklyGoals(days: 3, minutes: 90)
 
-    public init(walks: Int, minutes: Int) {
-        self.walks = walks
+    public init(days: Int, minutes: Int) {
+        self.days = days
         self.minutes = minutes
     }
 
     public func isMet(by week: WeekSummary) -> Bool {
-        week.walks >= walks && week.minutes >= minutes
+        week.activeDays >= days && week.minutes >= minutes
     }
 
     /// Progress 0...1 for each goal, for rings.
-    public func walkProgress(_ week: WeekSummary) -> Double { walks > 0 ? min(1, Double(week.walks) / Double(walks)) : 1 }
+    public func dayProgress(_ week: WeekSummary) -> Double { days > 0 ? min(1, Double(week.activeDays) / Double(days)) : 1 }
     public func minuteProgress(_ week: WeekSummary) -> Double { minutes > 0 ? min(1, Double(week.minutes) / Double(minutes)) : 1 }
 }
 
@@ -66,10 +70,12 @@ public enum WeeklyProgress {
         var result: [WeekSummary] = (0..<weeks).reversed().compactMap { back in
             calendar.date(byAdding: .weekOfYear, value: -back, to: currentStart).map { WeekSummary(start: $0) }
         }
+        var days: Set<Date> = []
         for walk in walks {
             guard let start = calendar.dateInterval(of: .weekOfYear, for: walk.start)?.start,
                   let i = result.firstIndex(where: { $0.start == start }) else { continue }
             result[i].walks += 1
+            if days.insert(calendar.startOfDay(for: walk.start)).inserted { result[i].activeDays += 1 }
             result[i].seconds += walk.durationSeconds
             result[i].distanceMeters += walk.distanceMeters
             result[i].steps += walk.steps

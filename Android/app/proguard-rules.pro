@@ -1,0 +1,7 @@
+-keepattributes *Annotation*, InnerClasses
+-dontnote kotlinx.serialization.AnnotationsKt
+-keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
+-keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
+-keep,includedescriptorclasses class org.biskup.amble.**$$serializer { *; }
+-keepclassmembers class org.biskup.amble.** { *** Companion; }
+-keepclasseswithmembers class org.biskup.amble.** { kotlinx.serialization.KSerializer serializer(...); }

@@ -15,6 +15,8 @@ struct WalkView: View {
     /// Compact height means landscape, which includes the iPhone Duo's tent mode on its outer screen.
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     private var compact: Bool { verticalSizeClass == .compact }
+    /// A small iPhone held upright: the four read-outs share one row, so the picture above them stays large enough.
+    private var isShort: Bool { !compact && availableHeight > 0 && availableHeight < 620 }
 
     /// Proportions taken from a standard iPhone, where the screen has about 680 pt between the bars.
     private func share(_ fraction: CGFloat, fallback: CGFloat) -> CGFloat {
@@ -37,7 +39,7 @@ struct WalkView: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(Theme.accent)
             }
-            // A small gap above; the free room goes below, between the read-outs and the controls.
+            // A small gap above; the free room is shared between the picture, the read-outs and the controls.
             Spacer(minLength: 0).frame(maxHeight: topGap)
             if compact {
                 // Tent mode and landscape: little height, plenty of width. Two equal columns, each grouped and centred,
@@ -55,13 +57,15 @@ struct WalkView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             } else {
-                hero
+                // The picture takes the free height first, up to its limit; the gaps get what is left.
+                hero.layoutPriority(1)
+                Spacer(minLength: 0)
                 metricsGrid
                 Spacer(minLength: 0)
                 controls
             }
         }
-        .padding(.horizontal)
+        .padding(.horizontal, .pageMargin)
         .padding(.bottom)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { availableHeight = $0 }
         // No title: the speed is this screen's headline, and the tab already says where you are.
@@ -88,21 +92,31 @@ struct WalkView: View {
     VStack(spacing: 4) {
         // Slower and faster flank the sloth, far from Pause and Stop, so a tap while walking cannot hit those.
         // The buttons sit over the empty margins of the artwork, so the sloth can use the full width.
-        ZStack {
-            // The sloth gives way first when the screen is short.
-            SlothView(speedKmh: pad.data.speedKmh ?? 0, isAwake: pad.isBeltActive || pad.isStopping || (pad.data.speedKmh ?? 0) > 0.1,
-                      companion: GoalsStore.shared.companion)
-                .aspectRatio(SlothArt.designSize.width / SlothArt.designSize.height, contentMode: .fit)
-                // The snail's head reaches further right than the others', so it keeps clear of the + button.
-                .padding(.horizontal, GoalsStore.shared.companion == .snail ? 36 : 0)
-                .frame(minHeight: 70, maxHeight: max(70, slothMaxHeight))
+        ZStack(alignment: Alignment(horizontal: .center, vertical: .pictureCenter)) {
+            // The sloth gives way first when the screen is short. While a journey is on, the trail takes the belt's place.
+            Group {
+                if let journey = JourneyLog.shared.underway {
+                    JourneyWalkView(speedKmh: pad.data.speedKmh ?? 0, isAwake: pad.isBeltActive || pad.isStopping || (pad.data.speedKmh ?? 0) > 0.1,
+                                    companion: GoalsStore.shared.companion, journey: journey,
+                                    meters: JourneyLog.shared.progress(journey).meters + Double(pad.openWalkMeters))
+                } else {
+                    SlothView(speedKmh: pad.data.speedKmh ?? 0, isAwake: pad.isBeltActive || pad.isStopping || (pad.data.speedKmh ?? 0) > 0.1,
+                              companion: GoalsStore.shared.companion)
+                        .aspectRatio(SlothArt.designSize.width / SlothArt.designSize.height, contentMode: .fit)
+                        // The snail's head reaches further right than the others', so it keeps clear of the + button.
+                        .padding(.horizontal, GoalsStore.shared.companion == .snail ? 36 : 0)
+                }
+            }
+            .frame(minHeight: 70, maxHeight: max(70, slothMaxHeight) + (onTrail ? 30 : 0))   // the line under the landscape
             HStack {
                 stepButton("minus", delta: -0.1)
                 Spacer()
                 stepButton("plus", delta: 0.1)
             }
+            // Keeps the buttons off the edge of the landscape.
+            .padding(.horizontal, onTrail ? 12 : 0)
+            .disabled(!pad.canControl || !pad.isBeltActive)
         }
-        .disabled(!pad.canControl || !pad.isBeltActive)
         // The companion's remark floats over the empty space above its back, clear of the speed buttons.
         .overlay(alignment: .topLeading) {
             if let bubble {
@@ -113,7 +127,7 @@ struct WalkView: View {
             }
         }
         HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(units.speed(pad.data.speedKmh ?? 0), format: .number.precision(.fractionLength(1)))
+            Text(units.speed(pad.shownSpeedKmh), format: .number.precision(.fractionLength(1)))
                 .font(.system(size: speedFontSize, weight: .bold, design: .rounded))
                 .monospacedDigit()
                 .lineLimit(1)
@@ -137,17 +151,34 @@ struct WalkView: View {
     }
 
     private var metricsGrid: some View {
-    Grid(horizontalSpacing: 12, verticalSpacing: 10) {
-        GridRow {
-            metric("Steps (est.)", "\(pad.sessionSteps)")
-            metric("Distance", units.distance(Double(pad.sessionDistanceMeters)))
-        }
-        GridRow {
-            metric("Time", Self.clock(pad.sessionSeconds))
-            metric("Energy", "\(pad.sessionEnergyKcal) kcal")
+    Grid(horizontalSpacing: isShort ? 8 : 12, verticalSpacing: 10) {
+        if isShort {
+            GridRow {
+                steps
+                distance
+                time
+                energy
+            }
+        } else {
+            GridRow {
+                steps
+                distance
+            }
+            GridRow {
+                time
+                energy
+            }
         }
     }
+    // Full height always. The read-outs may shrink to fit their width, which also makes them shrinkable in height,
+    // and the stack between the picture and the buttons would otherwise squeeze them to 70 % and give the room to the gaps.
+    .fixedSize(horizontal: false, vertical: true)
     }
+
+    private var steps: some View { metric(isShort ? "Steps" : "Steps (est.)", "\(pad.sessionSteps)") }
+    private var distance: some View { metric("Distance", units.distance(Double(pad.sessionDistanceMeters))) }
+    private var time: some View { metric("Time", Self.clock(pad.sessionSeconds)) }
+    private var energy: some View { metric("Energy", "\(pad.sessionEnergyKcal) kcal") }
 
     /// The system navigation bar holds the title, so it keeps clear of rounded display corners on every device.
     @ToolbarContentBuilder
@@ -172,8 +203,10 @@ struct WalkView: View {
 
     private func metric(_ title: LocalizedStringKey, _ value: String) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.title2.weight(.semibold)).monospacedDigit()
+            Text(value).font((isShort ? Font.headline : .title2).weight(.semibold)).monospacedDigit()
+                .lineLimit(1).minimumScaleFactor(0.7)
             Text(title).font(.caption).foregroundStyle(.secondary)
+                .lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
@@ -247,6 +280,9 @@ struct WalkView: View {
         }
     }
 
+    /// The landscape of a journey is showing instead of the belt.
+    private var onTrail: Bool { JourneyLog.shared.underway != nil }
+
     private var canPickSpeed: Bool { pad.canControl && pad.isBeltActive }
 
     private var presets: some View {
@@ -266,7 +302,7 @@ struct WalkView: View {
 
     /// Both buttons are the same circle, so minus and plus look equally large.
     private func stepButton(_ symbol: String, delta: Double) -> some View {
-        RepeatButton(size: 56) { pad.changeSpeed(by: delta, kmPerUnit: units.kmPerSpeedUnit) } label: {
+        RepeatButton(size: 56, glass: onTrail) { pad.changeSpeed(by: delta, kmPerUnit: units.kmPerSpeedUnit) } label: {
             Image(systemName: symbol).font(.title2.weight(.bold))
         }
         .accessibilityLabel(delta > 0 ? "Faster" : "Slower")

@@ -1,16 +1,16 @@
 import SwiftUI
 
-/// Two rings (walks outside, minutes inside) with the sloth's face in the middle.
+/// Two rings (active days outside, minutes inside) with the sloth's face in the middle.
 /// `diameter` is the outer ring's size; the stroke extends half a line width beyond it.
 struct GoalRings: View {
-    var walkProgress: Double
+    var dayProgress: Double
     var minuteProgress: Double
     var diameter: CGFloat = 150
 
     var body: some View {
         let line = diameter * 0.107
         ZStack {
-            ring(progress: walkProgress, diameter: diameter, line: line, colors: [Theme.teal, Theme.green])
+            ring(progress: dayProgress, diameter: diameter, line: line, colors: [Theme.teal, Theme.green])
             ring(progress: minuteProgress, diameter: diameter * 0.747, line: line, colors: [Theme.textTeal, Theme.mint])
             SlothFaceView().frame(width: diameter * 0.293, height: diameter * 0.293)
         }

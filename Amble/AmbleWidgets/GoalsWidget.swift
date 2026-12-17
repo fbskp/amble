@@ -1,14 +1,14 @@
 import SwiftUI
 import WidgetKit
 
-/// Home screen widget: this week's walks and minutes against the weekly goals.
+/// Home screen widget: this week's active days and minutes against the weekly goals.
 struct GoalsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: GoalsSnapshotStore.widgetKind, provider: GoalsProvider()) { entry in
             GoalsWidgetView(entry: entry)
         }
         .configurationDisplayName("Weekly goals")
-        .description("Your walks and minutes this week.")
+        .description("Your active days and minutes this week.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -43,7 +43,7 @@ struct GoalsProvider: TimelineProvider {
     private func entry(at date: Date) -> GoalsEntry {
         guard let saved = GoalsSnapshotStore.load() else {
             var empty = GoalsSnapshot.sample
-            empty.walks = 0; empty.minutes = 0; empty.streak = 0
+            empty.days = 0; empty.minutes = 0; empty.streak = 0
             return GoalsEntry(date: date, snapshot: empty, isSetUp: false)
         }
         return GoalsEntry(date: date, snapshot: saved.adjusted(to: date), isSetUp: true)
@@ -73,7 +73,7 @@ struct GoalsWidgetView: View {
 
     private var message: String {
         entry.isSetUp
-            ? GoalMessage.text(walks: s.walks, minutes: s.minutes, goalWalks: s.goalWalks, goalMinutes: s.goalMinutes)
+            ? GoalMessage.text(days: s.days, minutes: s.minutes, goalDays: s.goalDays, goalMinutes: s.goalMinutes)
             : String(localized: "Open Amble to see your week.")
     }
 
@@ -81,11 +81,11 @@ struct GoalsWidgetView: View {
 
     private var small: some View {
         VStack(spacing: 10) {
-            GoalRings(walkProgress: s.walkProgress, minuteProgress: s.minuteProgress, diameter: 82)
+            GoalRings(dayProgress: s.dayProgress, minuteProgress: s.minuteProgress, diameter: 82)
                 .padding(5)   // room for the ring strokes, which extend past the diameter
             if entry.isSetUp {
                 HStack(spacing: 14) {
-                    compactLegend(Theme.green, "\(s.walks) / \(s.goalWalks)", "Walks")
+                    compactLegend(Theme.green, "\(s.days) / \(s.goalDays)", "Active days")
                     compactLegend(Theme.mint, "\(s.minutes) / \(s.goalMinutes)", "Minutes")
                 }
             } else {
@@ -108,7 +108,7 @@ struct GoalsWidgetView: View {
 
     private var medium: some View {
         HStack(spacing: 18) {
-            GoalRings(walkProgress: s.walkProgress, minuteProgress: s.minuteProgress, diameter: 100)
+            GoalRings(dayProgress: s.dayProgress, minuteProgress: s.minuteProgress, diameter: 100)
                 .padding(8)
             VStack(alignment: .leading, spacing: 9) {
                 HStack {
@@ -121,7 +121,7 @@ struct GoalsWidgetView: View {
                             .accessibilityLabel(Text("\(s.streak) weeks in a row"))
                     }
                 }
-                legend(Theme.green, "\(s.walks) / \(s.goalWalks)", "Walks")
+                legend(Theme.green, "\(s.days) / \(s.goalDays)", "Active days")
                 legend(Theme.mint, "\(s.minutes) / \(s.goalMinutes)", "Minutes")
                 Text(message)
                     .font(.caption).foregroundStyle(.secondary)

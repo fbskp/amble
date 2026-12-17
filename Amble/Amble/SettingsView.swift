@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import AmbleCore
 
 struct SettingsView: View {
@@ -6,6 +7,10 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showNotice = false
     @State private var showNotificationsOff = false
+    @State private var isTransferring = false
+    @State private var sharedFile: SharedFile?
+    @State private var showImporter = false
+    @State private var transferAlert: TransferAlert?
     @AppStorage(Nudges.enabledKey) private var bubblesOn = true
     @AppStorage(Reminder.enabledKey) private var reminderOn = false
     @AppStorage(Reminder.minutesKey) private var reminderMinutes = Reminder.defaultMinutes
@@ -19,8 +24,8 @@ struct SettingsView: View {
             Form {
                 // Every group has a heading. Things to set first, most used at the top; things to read last.
                 Section {
-                    Stepper(value: $goalsStore.goals.walks, in: GoalsStore.walkRange) {
-                        Text("Walks per week: \(goalsStore.goals.walks)")
+                    Stepper(value: $goalsStore.goals.days, in: GoalsStore.dayRange) {
+                        Text("Active days per week: \(goalsStore.goals.days)")
                     }
                     Stepper(value: $goalsStore.goals.minutes, in: GoalsStore.minuteRange, step: 10) {
                         Text("Minutes per week: \(goalsStore.goals.minutes)")
@@ -28,7 +33,23 @@ struct SettingsView: View {
                 } header: {
                     Text("Weekly goals")
                 } footer: {
-                    Text("A week runs from \(weekdayName) to \(lastWeekdayName). Both goals must be reached to complete it.")
+                    Text("A week runs from \(weekdayName) to \(lastWeekdayName). An active day is a day with at least one walk. Both goals must be reached to complete it.")
+                }
+
+                Section {
+                    Toggle("Count outdoor walks", isOn: Binding(
+                        get: { goalsStore.countsOutdoorWalks },
+                        set: { goalsStore.setOutdoorWalks($0, since: goalsStore.outdoorSince) }))
+                    if goalsStore.countsOutdoorWalks {
+                        DatePicker("Count walks from", selection: Binding(
+                            get: { goalsStore.outdoorSince },
+                            set: { goalsStore.setOutdoorWalks(true, since: $0) }),
+                                   in: ...Date(), displayedComponents: .date)
+                    }
+                } header: {
+                    Text("Outdoor walks")
+                } footer: {
+                    Text("Walking and hiking workouts that your Apple Watch or another app saves to Apple Health count like walks on the pad. Steps without a workout do not count.")
                 }
 
                 Section {
@@ -59,6 +80,10 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    NavigationLink("App icon") { AppIconView() }
+                }
+
+                Section {
                     Toggle("Speech bubbles", isOn: $bubblesOn)
                     Toggle("Daily reminder", isOn: Binding(get: { reminderOn }, set: setReminder))
                     if reminderOn {
@@ -80,6 +105,20 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Button("Export progress") { export(csv: false) }
+                    Button("Import progress") { showImporter = true }
+                    Button("Export walks as CSV") { export(csv: true) }
+                    if isTransferring {
+                        HStack(spacing: 10) { ProgressView(); Text("Preparing...").foregroundStyle(.secondary) }
+                    }
+                } header: {
+                    Text("Your data")
+                } footer: {
+                    Text("Moves your walks, achievements, companions and goals to another phone, also between Android and iPhone. Import adds what is missing and never removes anything. The CSV file has one line per walk, for a spreadsheet.")
+                }
+                .disabled(isTransferring)
+
+                Section {
                     Button("Read the safety notice") { showNotice = true }
                     Link("Privacy policy", destination: Links.privacyPolicy)
                 } header: {
@@ -94,6 +133,16 @@ struct SettingsView: View {
             .onChange(of: stride.manualStrideCm) { _, _ in stride.persist() }
             .onChange(of: goalsStore.goals) { _, _ in goalsStore.persist() }
             .onDisappear { stride.confirm() }
+            .sheet(item: $sharedFile) { ShareSheet(url: $0.url) }
+            .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json, .plainText, .data]) { result in
+                importFile(result)
+            }
+            .alert(transferAlert?.title ?? "", isPresented: Binding(get: { transferAlert != nil }, set: { if !$0 { transferAlert = nil } }),
+                   presenting: transferAlert) { _ in
+                Button("OK") {}
+            } message: { alert in
+                Text(alert.message)
+            }
             .alert("Notifications are off", isPresented: $showNotificationsOff) {
                 Button("Open Settings") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
@@ -147,6 +196,47 @@ struct SettingsView: View {
             }
         }
         .font(.footnote).foregroundStyle(.secondary)
+    }
+
+    // MARK: Export and import
+
+    private struct TransferAlert: Identifiable {
+        let id = UUID()
+        let title: String
+        let message: String
+    }
+
+    private func export(csv: Bool) {
+        isTransferring = true
+        Task {
+            defer { isTransferring = false }
+            do {
+                let data: Data
+                if csv { data = await ProgressTransfer.exportCSV() } else { data = try await ProgressTransfer.exportData(stride: stride) }
+                let name = csv ? ProgressTransfer.fileName("csv", "amble-walks") : ProgressTransfer.fileName("json", "amble-progress")
+                sharedFile = SharedFile(url: try ProgressTransfer.temporaryFile(data, name: name))
+            } catch {
+                transferAlert = TransferAlert(title: String(localized: "Export failed"), message: error.localizedDescription)
+            }
+        }
+    }
+
+    private func importFile(_ result: Result<URL, Error>) {
+        guard case .success(let url) = result else { return }
+        isTransferring = true
+        Task {
+            defer { isTransferring = false }
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            do {
+                let data = try Data(contentsOf: url)
+                let r = try await ProgressTransfer.importData(data, stride: stride, queue: pad.healthQueue)
+                transferAlert = TransferAlert(title: String(localized: "Imported"),
+                                              message: String(localized: "\(r.walksAdded) of \(r.walksInFile) walks in the file were new and have been added."))
+            } catch {
+                transferAlert = TransferAlert(title: String(localized: "Import failed"), message: error.localizedDescription)
+            }
+        }
     }
 
     private var reminderTime: Binding<Date> {

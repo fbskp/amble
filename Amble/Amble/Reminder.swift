@@ -2,7 +2,7 @@ import Foundation
 import UserNotifications
 
 /// An optional daily reminder, off by default. Scheduled on the phone only (no server, no account): the next week of
-/// reminders is queued whenever the app updates its history, and today's is dropped once a walk is done.
+/// reminders is queued whenever the app updates its history, and today's is dropped once a walk has started or is done.
 @MainActor
 enum Reminder {
     static let enabledKey = "reminderEnabled"
@@ -30,6 +30,13 @@ enum Reminder {
         "Your companion has been eyeing the belt all day.",
     ]
 
+    private static var isWalking: Bool {
+        let manual = ManualWalk.shared
+        if manual.isRunning || manual.isAwaitingDetails { return true }
+        // Creating the pad connection asks for permissions, so not before the safety notice.
+        return Onboarding.isAcknowledged && PadConnection.shared.hasOpenWalk
+    }
+
     /// Replaces the queued reminders with the next week's, or with none when the reminder is off.
     static func reschedule(now: Date = Date(), calendar: Calendar = .current) async {
         let center = UNUserNotificationCenter.current()
@@ -38,7 +45,8 @@ enum Reminder {
         let status = await center.notificationSettings().authorizationStatus
         guard status == .authorized || status == .provisional || status == .ephemeral else { return }
 
-        let walkedToday = GoalsStore.shared.walkedToday
+        // A walk that is still open is not in the history yet, but it counts just as much.
+        let walkedToday = GoalsStore.shared.walkedToday || isWalking
         let minutes = Self.minutes
         for offset in 0..<days {
             guard let day = calendar.date(byAdding: .day, value: offset, to: now),

@@ -56,6 +56,13 @@ struct Units: Equatable {
             : "\(miles.formatted(.number.precision(.fractionLength(2)))) mi"
     }
 
+    /// As `distance`, but round figures go without the ",00": a trail is 97 km long, not 97,00 km.
+    func trailDistance(_ meters: Double) -> String {
+        let text = distance(meters)
+        let zeros = (Locale.current.decimalSeparator ?? ".") + "00 "
+        return text.replacingOccurrences(of: zeros, with: " ")
+    }
+
     /// A lifetime total: kilometres or miles with one decimal, and thousands separators.
     func totalDistance(_ meters: Double) -> String {
         let value = isMetric ? meters / 1000 : meters / (Self.kmPerMile * 1000)

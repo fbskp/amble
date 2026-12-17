@@ -199,6 +199,7 @@ final class PadConnection: NSObject {
 
     private func startLiveActivity() {
         guard let start = recorder.walkStart else { return }
+        Task { await Reminder.reschedule() }   // no reminder in the middle of a walk
         activity.start(padName: deviceName ?? String(localized: "Walking pad"), startDate: start,
                        state: activityState())
     }
@@ -219,6 +220,7 @@ final class PadConnection: NSObject {
     /// Ends the open walk, if any, and hands it to Health.
     private func finishSession() {
         defer { updateDataSubscription() }
+        if recorder.hasWalk { Task { await Reminder.reschedule() } }   // runs after the walk is closed below
         activity.end(activityState())
         switch recorder.finish(data: data, model: stepModel) {
         case .walk(let walk):
@@ -238,6 +240,18 @@ final class PadConnection: NSObject {
     private var inFlight: FTMSCommand?
     private var commandToken = 0
     private var lastSpeedCommand: (kmh: Double, at: Date)?
+    /// The speed chosen with + and -, shown until the belt has reached it. Sent once the taps stop, because the pad
+    /// beeps at every command.
+    private(set) var targetSpeedKmh: Double?
+    private var targetSpeedSent = false
+    private var speedTask: Task<Void, Never>?
+    /// Longer than the pause before a held button starts repeating, so holding it sends only one command.
+    private static let speedSendDelay: Duration = .milliseconds(700)
+    /// What the speed read-out shows.
+    var shownSpeedKmh: Double { targetSpeedKmh ?? data.speedKmh ?? 0 }
+    var hasOpenWalk: Bool { !isDemo && recorder.hasWalk }
+    /// Distance of the walk in progress, a demo walk included; zero between walks.
+    var openWalkMeters: Int { recorder.hasWalk ? sessionDistanceMeters : 0 }
 
     var canControl: Bool { state == .connected && (controlPoint != nil || isDemo) }
     var isBeltActive: Bool {
@@ -259,6 +273,7 @@ final class PadConnection: NSObject {
     /// Stop jumps the queue, survives failures of other commands, and only briefly waits for a command in flight.
     func stop() {
         guard canControl else { return }
+        cancelSpeedChange()
         lastError = nil
         enqueue(controlGranted ? [.stop] : [.requestControl, .stop], replacing: true)
         expediteStop()
@@ -282,6 +297,7 @@ final class PadConnection: NSObject {
     /// Pauses the belt without ending the walk.
     func pause() {
         guard canControl, isBeltActive else { return }
+        cancelSpeedChange()
         lastError = nil
         enqueue(controlGranted ? [.pause] : [.requestControl, .pause], replacing: true)
     }
@@ -298,6 +314,11 @@ final class PadConnection: NSObject {
     func quickSpeeds(kmPerUnit: Double) -> [Double] { (speedRange ?? .sportstechPad).quickSpeeds(kmPerUnit: kmPerUnit) }
 
     func setSpeed(_ kmh: Double) {
+        cancelSpeedChange()
+        sendSpeed(kmh)
+    }
+
+    private func sendSpeed(_ kmh: Double) {
         guard canControl, !queue.contains(.stop), inFlight != .stop else { return }
         let v = (speedRange ?? .sportstechPad).normalized(kmh)
         lastSpeedCommand = (v, Date())
@@ -309,11 +330,33 @@ final class PadConnection: NSObject {
 
     /// `delta` is in the unit shown: 0.1 is a tenth of a km/h, or of a mph with `kmPerUnit` a mile.
     func changeSpeed(by delta: Double, kmPerUnit: Double = 1) {
-        // Base on a very recent command so quick repeated taps add up before the belt catches up.
+        guard canControl, !queue.contains(.stop), inFlight != .stop else { return }
+        // Base on the pending or a very recent speed so quick repeated taps add up before the belt catches up.
         let base: Double
-        if let last = lastSpeedCommand, Date().timeIntervalSince(last.at) < 2 { base = last.kmh }
+        if let target = targetSpeedKmh { base = target }
+        else if let last = lastSpeedCommand, Date().timeIntervalSince(last.at) < 2 { base = last.kmh }
         else { base = data.speedKmh ?? 0 }
-        setSpeed((speedRange ?? .sportstechPad).stepped(from: base, by: delta, kmPerUnit: kmPerUnit))
+        let target = (speedRange ?? .sportstechPad).stepped(from: base, by: delta, kmPerUnit: kmPerUnit)
+        speedTask?.cancel()
+        targetSpeedKmh = target
+        targetSpeedSent = false
+        speedTask = Task { @MainActor in
+            try? await Task.sleep(for: Self.speedSendDelay)
+            guard !Task.isCancelled else { return }
+            // The belt may have been stopped at the pad in the meantime.
+            guard isBeltActive, !isPaused else { targetSpeedKmh = nil; return }
+            targetSpeedSent = true
+            sendSpeed(target)
+            // Show the real speed again, also if the belt never gets exactly there.
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled { targetSpeedKmh = nil }
+        }
+    }
+
+    private func cancelSpeedChange() {
+        speedTask?.cancel()
+        speedTask = nil
+        targetSpeedKmh = nil
     }
 
     private func enqueue(_ commands: [FTMSCommand], replacing: Bool) {
@@ -364,6 +407,7 @@ final class PadConnection: NSObject {
                 : String(localized: "The pad rejected the command (code \(r.rawResult)).")
             if r.result == .controlNotPermitted { controlGranted = false }
             queue.removeAll { $0 != .stop }   // a failed command must never cancel a Stop waiting behind it
+            cancelSpeedChange()
         }
         pump()
     }
@@ -589,12 +633,14 @@ final class PadConnection: NSObject {
         inFlight = nil
         lastError = nil
         lastSpeedCommand = nil
+        cancelSpeedChange()
         idleSince = nil
     }
 
     private func ingest(_ packet: TreadmillData) {
         let d = packet.merged(over: data)
         data = d
+        if targetSpeedSent, let target = targetSpeedKmh, abs((d.speedKmh ?? 0) - target) < 0.05 { cancelSpeedChange() }
         recorder.ingest(d, model: stepModel)
         updateLiveActivity()
         // Forgotten pause: close the walk after 30 minutes, ending where the pause began.

@@ -34,7 +34,8 @@ Amble is a personal project. It is **not affiliated with** Sportstech, FITHOME o
   walks wait in a queue while the phone is locked and are saved on unlock
 - Live Activity on the lock screen and in the Dynamic Island, showing speed, distance and time
 - Walk history with each walk's numbers and a speed curve (saved to Health minute by minute)
-- Weekly goals (walks and minutes), progress rings, streaks, a lifetime distance counter, and 25 sloth-themed achievements,
+- Optionally, outdoor walks from Apple Health (Apple Watch or other apps) count too, from a date you choose
+- Weekly goals (active days and minutes), progress rings, streaks, a lifetime distance counter, and 25 sloth-themed achievements,
   all computed from the walks in Health, so there is no separate database
 - An animated sloth that sleeps, wakes up and walks at the pace of the belt; a snail, tortoise, koala, capybara and penguin
   join as you walk further, and the companion sometimes says something in a speech bubble
@@ -44,6 +45,43 @@ Amble is a personal project. It is **not affiliated with** Sportstech, FITHOME o
 - Metric or imperial units (km/h or mph), by region or set by hand; the pad itself stays in km/h
 - Home screen widget (small and medium) with this week's progress
 - Demo mode with a simulated pad; demo walks are not saved
+
+## Android
+
+**Android development is paused** at version 1.2; new features go to the iPhone app only. What Android is missing is
+listed in [CHANGELOG.md](CHANGELOG.md).
+
+`Android/` holds a native Android port (Kotlin, Jetpack Compose, Material 3) that behaves like the iPhone app:
+same pad control, step estimate, goals, achievements and companions, in English and German. Differences that
+follow from the platform: walks are kept in the app itself and written to Health Connect when allowed (Android has
+no Apple Health to read them back from), and the Live Activity is an ongoing notification with a pause button plus
+a home screen widget with the weekly rings.
+
+Build it with JDK 17 and the Android SDK (platform 36):
+
+```bash
+cd Android
+./gradlew :app:assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
+./gradlew :app:testDebugUnitTest    # the Kotlin ports of the AmbleCore tests
+```
+
+Demo mode (in the pad picker) works on the emulator; Bluetooth needs a real phone. The English text is the key of
+every string: `Android/tools/gen_strings.py` generates the Android string resources from the iOS String Catalog.
+
+## Moving progress between phones
+
+Settings > Your data (in both apps) exports your walks, achievements, companions, goals, step length and units as
+one JSON file and imports such a file again, from either platform. Import only adds: walks are matched by their
+start time to the second, so importing twice, or a file that overlaps what the phone already has, changes nothing.
+Outdoor walks are marked `isOutdoor` in the file; the iPhone app does not import them, because they stay in Apple Health
+under whoever recorded them.
+Imported achievements are not celebrated. "Export walks as CSV" writes one line per walk for a spreadsheet; it cannot
+be imported.
+
+The file (`"format": "amble-export"`, `"version": 1`) holds `settings`, `achievements` (id to ISO 8601 date),
+`companions` and `walks`. Walks carry distance in metres, energy in kcal, steps, optional `pauses` and per-minute
+`segments`. All dates are ISO 8601 in UTC with milliseconds. A step length that came from Apple Health is exported as
+`strideCm` and imported as a manual step length.
 
 ## Languages
 
@@ -100,6 +138,7 @@ The protocol tests use byte captures from a real pad.
 | `Amble/AmbleWidgets/` | Live Activity (lock screen and Dynamic Island) |
 | `Amble/Shared/` | Code used by both: theme, sloth artwork, Live Activity state |
 | `AmbleCore/` | Pure Swift package: FTMS parsing and commands, step estimate, walk recording (`WalkRecorder`), weekly progress, achievements, with tests |
+| `Android/` | The Android app (Compose), with `core/` (Kotlin ports of `AmbleCore`), `data/`, `ble/`, `service/`, `ui/`, `widget/` |
 | `tools/probe/` | Mac command-line tool used to reverse-engineer the pad |
 
 ## How steps are estimated
@@ -161,7 +200,8 @@ and Ctrl-C sends a stop. Your terminal asks for Bluetooth permission the first t
 - **Steps are estimated** as distance divided by step length, because the pad reports none. The step length
   comes from Health, your height (41% of it) or manual entry. It is shorter at slow belt speeds, so expect
   approximate numbers. A time-based calibration is on the backlog.
-- **History comes from Health**, not from a private database. Amble reads back the workouts it wrote. Only the
+- **History comes from Health**, not from a private database. Amble reads back the workouts it wrote (and outdoor
+  walking workouts from others, if you turn that on). Only the
   dates of earned achievements and the goals are stored on the phone.
 - **Live Activities** cannot animate continuously and can only be started while the app is in the foreground;
   updates and the buttons work in the background.
@@ -169,5 +209,9 @@ and Ctrl-C sends a stop. Your terminal asks for Bluetooth permission the first t
 ## License
 
 [MIT](LICENSE).
+
+The route lines in [`Amble/Amble/Routes.json`](Amble/Amble/Routes.json) are the exception: they are simplified from
+[OpenStreetMap](https://www.openstreetmap.org/copyright) data, © OpenStreetMap contributors, and are available under the
+[Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/).
 
 Privacy: Amble collects nothing and sends nothing; see [PRIVACY.md](PRIVACY.md) ([Deutsch](PRIVACY.de.md)).

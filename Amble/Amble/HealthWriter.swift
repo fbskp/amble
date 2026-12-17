@@ -19,6 +19,8 @@ final class HealthWriter {
     /// Amble's own workout metadata: whether the steps are an estimate, and whether the walk was timed by hand.
     private static let stepsEstimatedKey = "AmbleStepsEstimated"
     private static let manualKey = "AmbleManual"
+    /// Steps of outdoor walks already counted, by workout.
+    private var outdoorSteps: [UUID: Int] = [:]
     /// Estimated steps are written by default; Health decides which source wins when the Watch also counts.
     var writeSteps = true
 
@@ -29,8 +31,9 @@ final class HealthWriter {
          HKQuantityType(.activeEnergyBurned)]
     }
 
-    /// Read access: the user's step length and height (for the step estimate), and the walks Amble saved itself
-    /// with their distance, energy and steps (for the history). Queries for those are limited to Amble's own data.
+    /// Read access: the user's step length and height (for the step estimate), and walks with their distance,
+    /// energy and steps (for the history). Queries for those are limited to Amble's own data, unless the user
+    /// lets outdoor walks count.
     private var readTypes: Set<HKObjectType> {
         [HKQuantityType(.walkingStepLength), HKQuantityType(.height), HKObjectType.workoutType(),
          HKQuantityType(.distanceWalkingRunning), HKQuantityType(.activeEnergyBurned), HKQuantityType(.stepCount)]
@@ -63,33 +66,83 @@ final class HealthWriter {
                 if let own { return own[HKQuantityType(id)] ?? 0 }
                 return w.statistics(for: HKQuantityType(id))?.sumQuantity()?.doubleValue(for: unit) ?? 0
             }
-            // Pauses come back from the workout's pause and resume events.
-            var pauses: [WalkPause] = []
-            var pausedAt: Date?
-            for event in w.workoutEvents ?? [] {
-                switch event.type {
-                case .pause: pausedAt = event.dateInterval.start
-                case .resume:
-                    if let start = pausedAt { pauses.append(WalkPause(start: start, end: event.dateInterval.start)) }
-                    pausedAt = nil
-                default: break
-                }
-            }
-            var walk = WalkSession(start: w.startDate, end: w.endDate,
-                                   distanceMeters: sum(.distanceWalkingRunning, .meter()),
-                                   energyKcal: sum(.activeEnergyBurned, .kilocalorie()),
-                                   steps: Int(sum(.stepCount, .count())),
-                                   pauses: pauses.isEmpty ? nil : pauses,
-                                   stepsEstimated: (w.metadata?[Self.stepsEstimatedKey] as? NSNumber)?.boolValue,
-                                   isManual: (w.metadata?[Self.manualKey] as? NSNumber)?.boolValue)
-            // `duration` excludes paused time. If the events do not explain the difference, shorten `end`
-            // instead, so `activeSeconds` stays right for goals.
-            if abs(walk.activeSeconds - w.duration) > 1 {
-                walk.end = w.startDate.addingTimeInterval(w.duration)
-                walk.pauses = nil
-            }
-            return walk
+            return Self.session(w, WalkSession(
+                start: w.startDate, end: w.endDate,
+                distanceMeters: sum(.distanceWalkingRunning, .meter()),
+                energyKcal: sum(.activeEnergyBurned, .kilocalorie()),
+                steps: Int(sum(.stepCount, .count())),
+                stepsEstimated: (w.metadata?[Self.stepsEstimatedKey] as? NSNumber)?.boolValue,
+                isManual: (w.metadata?[Self.manualKey] as? NSNumber)?.boolValue))
         }
+    }
+
+    /// Walking and hiking workouts that others (the Watch, other apps) saved, without those marked as indoors.
+    /// Nil when Health cannot be read.
+    func readOutdoorWalks(since: Date) async -> [WalkSession]? {
+        guard HKHealthStore.isHealthDataAvailable() else { return nil }
+        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            NSCompoundPredicate(notPredicateWithSubpredicate: HKQuery.predicateForObjects(from: HKSource.default())),
+            NSCompoundPredicate(orPredicateWithSubpredicates: [HKQuery.predicateForWorkouts(with: .walking),
+                                                               HKQuery.predicateForWorkouts(with: .hiking)]),
+            HKQuery.predicateForSamples(withStart: since, end: nil, options: [.strictStartDate]),
+        ])
+        let query = HKSampleQueryDescriptor(
+            predicates: [.workout(predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .reverse)],
+            limit: HKObjectQueryNoLimit)
+        guard let workouts = try? await query.result(for: store) else { return nil }
+        var walks: [WalkSession] = []
+        for w in workouts where (w.metadata?[HKMetadataKeyIndoorWorkout] as? NSNumber)?.boolValue != true {
+            func sum(_ id: HKQuantityTypeIdentifier, _ unit: HKUnit) -> Double {
+                w.statistics(for: HKQuantityType(id))?.sumQuantity()?.doubleValue(for: unit) ?? 0
+            }
+            var steps = Int(sum(.stepCount, .count()))
+            if steps == 0 { steps = await stepCount(during: w) }
+            walks.append(Self.session(w, WalkSession(
+                start: w.startDate, end: w.endDate,
+                distanceMeters: sum(.distanceWalkingRunning, .meter()),
+                energyKcal: sum(.activeEnergyBurned, .kilocalorie()),
+                steps: steps, stepsEstimated: false, isOutdoor: true)))
+        }
+        return walks
+    }
+
+    /// Workouts from the Watch usually carry no steps, so they are taken from what Health counted meanwhile
+    /// (a statistics query counts iPhone and Watch only once).
+    private func stepCount(during workout: HKWorkout) async -> Int {
+        if let known = outdoorSteps[workout.uuid] { return known }
+        let query = HKStatisticsQueryDescriptor(
+            predicate: .quantitySample(type: HKQuantityType(.stepCount),
+                                       predicate: HKQuery.predicateForSamples(withStart: workout.startDate, end: workout.endDate)),
+            options: .cumulativeSum)
+        let steps = Int((try? await query.result(for: store))?.sumQuantity()?.doubleValue(for: .count()) ?? 0)
+        if steps > 0 { outdoorSteps[workout.uuid] = steps }   // none yet may only mean not synced yet
+        return steps
+    }
+
+    /// Adds the workout's pauses to a walk made from it.
+    private static func session(_ w: HKWorkout, _ walk: WalkSession) -> WalkSession {
+        // Pauses come back from the workout's pause and resume events.
+        var pauses: [WalkPause] = []
+        var pausedAt: Date?
+        for event in w.workoutEvents ?? [] {
+            switch event.type {
+            case .pause: pausedAt = event.dateInterval.start
+            case .resume:
+                if let start = pausedAt { pauses.append(WalkPause(start: start, end: event.dateInterval.start)) }
+                pausedAt = nil
+            default: break
+            }
+        }
+        var walk = walk
+        walk.pauses = pauses.isEmpty ? nil : pauses
+        // `duration` excludes paused time. If the events do not explain the difference, shorten `end`
+        // instead, so `activeSeconds` stays right for goals.
+        if abs(walk.activeSeconds - w.duration) > 1 {
+            walk.end = w.startDate.addingTimeInterval(w.duration)
+            walk.pauses = nil
+        }
+        return walk
     }
 
     /// Distance (m), energy (kcal) and steps of Amble's own samples that start inside each workout, by workout.

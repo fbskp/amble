@@ -1,7 +1,7 @@
 import SwiftUI
 import AmbleCore
 
-/// The "this week" card: two rings (walks, minutes), the sloth, a short message and the streak.
+/// The "this week" card: two rings (active days, minutes), the sloth, a short message and the streak.
 struct WeekCard: View {
     let week: WeekSummary
     let goals: WeeklyGoals
@@ -11,9 +11,9 @@ struct WeekCard: View {
     var body: some View {
         VStack(spacing: 16) {
             HStack(spacing: 24) {
-                GoalRings(walkProgress: goals.walkProgress(week), minuteProgress: goals.minuteProgress(week), diameter: 150)
+                GoalRings(dayProgress: goals.dayProgress(week), minuteProgress: goals.minuteProgress(week), diameter: 150)
                 VStack(alignment: .leading, spacing: 14) {
-                    legend("Walks", "\(week.walks) / \(goals.walks)", Theme.green)
+                    legend("Active days", "\(week.activeDays) / \(goals.days)", Theme.green)
                     legend("Minutes", "\(week.minutes) / \(goals.minutes)", Theme.mint)
                 }
             }
@@ -33,7 +33,7 @@ struct WeekCard: View {
 
     private var message: String {
         guard loaded else { return String(localized: "Loading...") }
-        return GoalMessage.text(walks: week.walks, minutes: week.minutes, goalWalks: goals.walks, goalMinutes: goals.minutes)
+        return GoalMessage.text(days: week.activeDays, minutes: week.minutes, goalDays: goals.days, goalMinutes: goals.minutes)
     }
 
     private func legend(_ title: LocalizedStringKey, _ value: String, _ color: Color) -> some View {

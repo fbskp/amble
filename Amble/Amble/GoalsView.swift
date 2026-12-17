@@ -18,7 +18,7 @@ struct GoalsView: View {
                     if !store.walks.isEmpty { RecentWalks(entries: store.walks) }
                     if store.hasLoaded, store.report.totals.walks > 0 { totalLabel }
                 }
-                .padding([.horizontal, .bottom])
+                .padding(.horizontal, .pageMargin).padding(.bottom)
             }
             .navigationTitle("Goals")
             .toolbar {

@@ -49,10 +49,13 @@ public struct WalkSession: Sendable, Codable, Equatable {
     public var stepsEstimated: Bool?
     /// True for a walk timed by hand, whose numbers the user entered. Nil (as for older walks) means a pad walk.
     public var isManual: Bool?
+    /// True for a walk outdoors that another app or the Watch saved to Health. Amble only reads it.
+    public var isOutdoor: Bool?
 
     public init(start: Date, end: Date, distanceMeters: Double, energyKcal: Double, steps: Int,
                 pauses: [WalkPause]? = nil, saveAttempts: Int? = nil, segments: [WalkSegment]? = nil,
-                stepsEstimated: Bool? = nil, isManual: Bool? = nil) {
+                stepsEstimated: Bool? = nil, isManual: Bool? = nil, isOutdoor: Bool? = nil) {
+        self.isOutdoor = isOutdoor
         self.stepsEstimated = stepsEstimated
         self.isManual = isManual
         self.start = start
@@ -69,6 +72,21 @@ public struct WalkSession: Sendable, Codable, Equatable {
     public var activeSeconds: Double {
         let paused = (pauses ?? []).reduce(0) { $0 + $1.end.timeIntervalSince($1.start) }
         return max(0, end.timeIntervalSince(start) - paused)
+    }
+
+    /// The `others` that are not already among `walks` or each other: two walks are the same one when more than half
+    /// of the shorter lies within the other, as when the Watch and a second app both save it. The longer one is kept.
+    public static func distinct(_ others: [WalkSession], from walks: [WalkSession]) -> [WalkSession] {
+        func same(_ a: WalkSession, _ b: WalkSession) -> Bool {
+            let overlap = min(a.end, b.end).timeIntervalSince(max(a.start, b.start))
+            return overlap > min(a.end.timeIntervalSince(a.start), b.end.timeIntervalSince(b.start)) / 2
+        }
+        var kept: [WalkSession] = []
+        for walk in others.sorted(by: { $0.activeSeconds > $1.activeSeconds })
+        where !walks.contains(where: { same($0, walk) }) && !kept.contains(where: { same($0, walk) }) {
+            kept.append(walk)
+        }
+        return kept.sorted { $0.start > $1.start }
     }
 
     public var averageSpeedKmh: Double { activeSeconds > 0 ? distanceMeters / activeSeconds * 3.6 : 0 }

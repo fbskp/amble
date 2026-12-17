@@ -3,7 +3,8 @@ import Observation
 import AmbleCore
 import WidgetKit
 
-/// Weekly goals, progress and achievements. History is read back from Apple Health (walks saved by Amble), plus
+/// Weekly goals, progress and achievements. History is read back from Apple Health (walks saved by Amble and, if
+/// the user wants, outdoor walks saved by others), plus
 /// walks that are still queued because Health was locked, so there is no separate database. Only the dates of
 /// earned achievements are stored on the phone, so they stay earned if a workout is deleted later.
 @MainActor @Observable
@@ -11,7 +12,7 @@ final class GoalsStore {
     static let shared = GoalsStore()
 
     static let weeksShown = 8
-    static let walkRange = 1...14
+    static let dayRange = 1...7
     static let minuteRange = 10...600
 
     var goals: WeeklyGoals
@@ -42,6 +43,27 @@ final class GoalsStore {
         }
     }
 
+    /// Whether outdoor walks from Health count too, and from which day on. The day is kept while this is off.
+    private(set) var countsOutdoorWalks = UserDefaults.standard.bool(forKey: "countsOutdoorWalks")
+    private(set) var outdoorSince = UserDefaults.standard.object(forKey: "outdoorWalksSince") as? Date
+        ?? Calendar.current.startOfDay(for: Date())
+    /// The next read brings walks from the past, so what it earns is not celebrated.
+    private var takeInSilently = false
+
+    func setOutdoorWalks(_ on: Bool, since: Date) {
+        let day = Calendar.current.startOfDay(for: since)
+        guard on != countsOutdoorWalks || day != outdoorSince else { return }
+        countsOutdoorWalks = on
+        outdoorSince = day
+        defaults.set(on, forKey: "countsOutdoorWalks")
+        defaults.set(day, forKey: "outdoorWalksSince")
+        takeInSilently = true
+        Task {
+            if on { try? await health.requestAuthorization() }
+            await refresh()
+        }
+    }
+
     private let health = HealthWriter()
     private let defaults = UserDefaults.standard
     private var isRefreshing = false
@@ -56,9 +78,10 @@ final class GoalsStore {
     private static let animalsKey = "unlockedAnimals"
 
     init() {
-        let walks = defaults.object(forKey: "goalWalks") as? Int ?? WeeklyGoals.default.walks
+        // The key still says "walks" from when the goal counted them; a number above seven days is cut down.
+        let days = defaults.object(forKey: "goalWalks") as? Int ?? WeeklyGoals.default.days
         let minutes = defaults.object(forKey: "goalMinutes") as? Int ?? WeeklyGoals.default.minutes
-        goals = WeeklyGoals(walks: walks, minutes: minutes)
+        goals = WeeklyGoals(days: min(days, Self.dayRange.upperBound), minutes: minutes)
         unlocked = Self.loadUnlocked()
         #if !DEBUG
         discardDebugLeftovers()
@@ -129,12 +152,28 @@ final class GoalsStore {
     }
 
     func persist() {
-        defaults.set(goals.walks, forKey: "goalWalks")
+        defaults.set(goals.days, forKey: "goalWalks")
         defaults.set(goals.minutes, forKey: "goalMinutes")
         if hasLoaded { publishSnapshot() }   // the widget shows the goals too
     }
 
     func noteWalkSaved() { walkJustSaved = true }
+
+    /// Takes in progress from another phone without celebrating it: earned dates (the earliest wins), companions,
+    /// and whatever the imported walks earn together with the walks already here.
+    func absorbImport(achievements: [AchievementID: Date], animals: Set<AnimalID>, newWalks: [WalkSession]) {
+        for (id, date) in achievements where unlocked[id].map({ date < $0 }) ?? true { unlocked[id] = date }
+        let records = (walks.map(\.walk) + newWalks).map {
+            WalkRecord(start: $0.start, durationSeconds: $0.activeSeconds, distanceMeters: $0.distanceMeters, steps: $0.steps, energyKcal: $0.energyKcal)
+        }
+        let result = AchievementEngine.evaluate(walks: records, goals: goals, calendar: Calendar.current)
+        for (id, date) in result.unlocked where unlocked[id] == nil { unlocked[id] = date }
+        Self.saveUnlocked(unlocked)
+        unlockedAnimals.formUnion(animals)
+        unlockedAnimals.formUnion(AnimalID.unlocked(distanceMeters: result.totals.distanceMeters))
+        defaults.set(unlockedAnimals.map(\.rawValue), forKey: Self.animalsKey)
+        defaults.set(true, forKey: Self.initialisedKey)
+    }
 
     func refresh() async {
         guard !isRefreshing else { refreshAgain = true; return }
@@ -150,6 +189,8 @@ final class GoalsStore {
 
         let calendar = Calendar.current
         let now = Date()
+        let silent = takeInSilently
+        takeInSilently = false
         // All-time history: achievements need more than the weeks shown.
         let fromHealth = await health.readWalks(since: .distantPast)
         healthAvailable = fromHealth != nil
@@ -158,13 +199,19 @@ final class GoalsStore {
             WalkRecord(start: w.start, durationSeconds: w.activeSeconds, distanceMeters: w.distanceMeters, steps: w.steps, energyKcal: w.energyKcal)
         }
         let pending = HealthQueue.loadPending()
-        let records = (fromHealth ?? []).map(record) + pending.map(record)
-        walks = ((fromHealth ?? []).map { HistoryEntry(walk: $0, isPending: false) }
+        let own = (fromHealth ?? []) + pending
+        var outdoor: [WalkSession] = []
+        if countsOutdoorWalks, let found = await health.readOutdoorWalks(since: outdoorSince) {
+            outdoor = WalkSession.distinct(found, from: own)
+        }
+        let saved = (fromHealth ?? []) + outdoor
+        let records = saved.map(record) + pending.map(record)
+        walks = (saved.map { HistoryEntry(walk: $0, isPending: false) }
                  + pending.map { HistoryEntry(walk: $0, isPending: true) })
             .sorted { $0.walk.start > $1.walk.start }
 
         allWeeks = WeeklyProgress.summariesForAllHistory(of: records, minimumWeeks: Self.weeksShown, endingAt: now, calendar: calendar)
-        updateAchievements(records: records, calendar: calendar, historyRead: fromHealth != nil)
+        updateAchievements(records: records, calendar: calendar, historyRead: fromHealth != nil, silent: silent)
         hasLoaded = true
         // Only after a successful read: an unreadable Health must not blank the widget.
         if fromHealth != nil { publishSnapshot() }
@@ -178,16 +225,16 @@ final class GoalsStore {
         let interval = calendar.dateInterval(of: .weekOfYear, for: Date())
         let snapshot = GoalsSnapshot(weekStart: interval?.start ?? week.start,
                                      weekEnd: interval?.end ?? week.start.addingTimeInterval(7 * 86_400),
-                                     walks: week.walks, minutes: week.minutes,
-                                     goalWalks: goals.walks, goalMinutes: goals.minutes, streak: streak)
+                                     days: week.activeDays, minutes: week.minutes,
+                                     goalDays: goals.days, goalMinutes: goals.minutes, streak: streak)
         guard GoalsSnapshotStore.load() != snapshot else { return }
         GoalsSnapshotStore.save(snapshot)
         WidgetCenter.shared.reloadTimelines(ofKind: GoalsSnapshotStore.widgetKind)
     }
 
-    private func updateAchievements(records: [WalkRecord], calendar: Calendar, historyRead: Bool) {
+    private func updateAchievements(records: [WalkRecord], calendar: Calendar, historyRead: Bool, silent: Bool) {
         report = AchievementEngine.evaluate(walks: records, goals: goals, calendar: calendar)
-        updateAnimals(historyRead: historyRead)
+        updateAnimals(historyRead: historyRead, silent: silent)
         let earnedNow = report.unlocked.filter { unlocked[$0.key] == nil }
         let initialised = defaults.bool(forKey: Self.initialisedKey)
         // Mark the first successful read even when nothing is earned yet, so a new user's first walks are celebrated.
@@ -199,7 +246,7 @@ final class GoalsStore {
         // after Health access was granted), is taken in silently instead of celebrating a dozen at once.
         // A walk that just happened is always celebrated, however many awards it earned at once.
         let justWalked = savedJustNow || earnedNow.values.contains { abs($0.timeIntervalSinceNow) < 6 * 3600 }
-        let celebrateThem = initialised && (earnedNow.count <= 2 || justWalked)
+        let celebrateThem = initialised && !silent && (earnedNow.count <= 2 || justWalked)
         for (id, date) in earnedNow { unlocked[id] = date }
         Self.saveUnlocked(unlocked)
         if celebrateThem {
@@ -209,14 +256,14 @@ final class GoalsStore {
         }
     }
 
-    private func updateAnimals(historyRead: Bool) {
+    private func updateAnimals(historyRead: Bool, silent: Bool = false) {
         let earned = Set(AnimalID.unlocked(distanceMeters: lifetimeDistanceMeters))
         let new = earned.subtracting(unlockedAnimals)
         guard !new.isEmpty else { return }
         unlockedAnimals.formUnion(new)
         defaults.set(unlockedAnimals.map(\.rawValue), forKey: Self.animalsKey)
         // Same rule as achievements: no celebrating the first read or a sudden pile.
-        if debugDistanceKm != nil || (defaults.bool(forKey: Self.initialisedKey) && new.count <= 1) {
+        if debugDistanceKm != nil || (!silent && defaults.bool(forKey: Self.initialisedKey) && new.count <= 1) {
             celebrateAnimals = AnimalID.allCases.filter { new.contains($0) || celebrateAnimals.contains($0) }
             saveCelebration()
         }

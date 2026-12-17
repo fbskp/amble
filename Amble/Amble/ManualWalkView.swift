@@ -10,13 +10,25 @@ struct ManualWalkView: View {
     @AppStorage(Nudges.enabledKey) private var bubblesOn = true
     @Environment(\.scenePhase) private var scenePhase
     @State private var bubble: LocalizedStringResource?
+    @State private var shownJourney: Journey.ID?
 
     var body: some View {
         VStack(spacing: 18) {
             Spacer(minLength: 0)
-            SlothView(speedKmh: 1.2, isAwake: walk.isRunning && !walk.isPaused, companion: GoalsStore.shared.companion)
-                .aspectRatio(SlothArt.designSize.width / SlothArt.designSize.height, contentMode: .fit)
-                .frame(maxHeight: 220)
+            // While a journey is on, its landscape takes the belt's place.
+            Group {
+                if let journey = trail {
+                    // The pad reports nothing, so the scenery passes at a leisurely pace and the distance stands
+                    // still until the numbers are entered.
+                    JourneyWalkView(speedKmh: isMoving ? 1.2 : 0, isAwake: isMoving, companion: GoalsStore.shared.companion,
+                                    journey: journey, meters: JourneyLog.shared.progress(journey).meters)
+                } else {
+                    SlothView(speedKmh: 1.2, isAwake: isMoving, companion: GoalsStore.shared.companion)
+                        .aspectRatio(SlothArt.designSize.width / SlothArt.designSize.height, contentMode: .fit)
+                }
+            }
+                // The landscape is as wide as the page and limits its own height; the belt keeps its size.
+                .frame(maxHeight: trail == nil ? 220 : 280)
                 .overlay(alignment: .topLeading) {
                     if let bubble {
                         SpeechBubble(text: bubble)
@@ -42,8 +54,9 @@ struct ManualWalkView: View {
             Spacer(minLength: 0)
             controls
         }
-        .padding(.horizontal).padding(.bottom)
+        .padding(.horizontal, .pageMargin).padding(.bottom)
         .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: JourneyLog.shared.underway?.id, initial: true) { _, id in if let id { shownJourney = id } }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button { showSettings = true } label: { Image(systemName: "gearshape") }
@@ -81,6 +94,14 @@ struct ManualWalkView: View {
         }
         // The phone may lock while the pad runs; the timer works from dates, so nothing is lost.
         .onChange(of: walk.isRunning) { _, running in UIApplication.shared.isIdleTimerDisabled = running }
+    }
+
+    private var isMoving: Bool { walk.isRunning && !walk.isPaused }
+
+    /// The journey to show. It stays after the walk that finishes it, so the last arrival is announced.
+    private var trail: Journey? {
+        let log = JourneyLog.shared
+        return log.underway ?? log.active.flatMap { $0.id == shownJourney ? $0 : nil }
     }
 
     // MARK: Companion remarks

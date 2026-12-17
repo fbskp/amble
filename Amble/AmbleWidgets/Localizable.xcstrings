@@ -92,7 +92,7 @@
         }
       }
     },
-    "%lld more walks" : {
+    "%lld more active days" : {
       "localizations" : {
         "de" : {
           "variations" : {
@@ -100,13 +100,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Spaziergang"
+                  "value" : "%lld aktiver Tag"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Spaziergänge"
+                  "value" : "%lld aktive Tage"
                 }
               }
             }
@@ -118,13 +118,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld more walk"
+                  "value" : "%lld more active day"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld more walks"
+                  "value" : "%lld more active days"
                 }
               }
             }
@@ -266,12 +266,12 @@
         }
       }
     },
-    "Walks" : {
+    "Active days" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spaziergänge"
+            "value" : "Aktive Tage"
           }
         }
       }
@@ -286,12 +286,12 @@
         }
       }
     },
-    "Your walks and minutes this week." : {
+    "Your active days and minutes this week." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Spaziergänge und Minuten in dieser Woche."
+            "value" : "Deine aktiven Tage und Minuten in dieser Woche."
           }
         }
       }

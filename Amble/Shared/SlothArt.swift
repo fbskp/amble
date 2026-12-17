@@ -6,6 +6,7 @@ struct SlothPose {
     var walk: Double = 0    // 0 = standing still ... 1 = full stride
     var awake: Double = 1   // 0 = asleep ... 1 = awake
     var time: Double = 0    // seconds, drives blinking, breathing and the floating z's
+    var onBelt = true       // false on the journey, where the scenery is drawn behind the animal
 }
 
 /// Flat, minimal sloth walking on a belt, side view, facing right. Drawn in a fixed 320x210 design space.
@@ -64,6 +65,7 @@ enum SlothArt {
     }
 
     static func drawBelt(_ ctx: inout GraphicsContext, pose: SlothPose, pixelsPerCycle: Double = beltPixelsPerCycle) {
+        guard pose.onBelt else { return }
         let rect = CGRect(x: 18, y: 176, width: 284, height: 20)
         let path = Path(roundedRect: rect, cornerRadius: 10)
         ctx.fill(path, with: .linearGradient(Gradient(colors: [beltLight, belt]),
@@ -170,6 +172,18 @@ enum Companion: String, CaseIterable, Identifiable {
         case .koala: KoalaArt.draw(&ctx, size: size, pose: pose)
         case .capybara: CapybaraArt.draw(&ctx, size: size, pose: pose)
         case .penguin: PenguinArt.draw(&ctx, size: size, pose: pose)
+        }
+    }
+
+    /// How far the ground moves under this animal per walk cycle, in design pixels.
+    var pixelsPerCycle: Double {
+        switch self {
+        case .sloth: SlothArt.beltPixelsPerCycle
+        case .snail: SnailArt.beltPixelsPerCycle
+        case .tortoise: TortoiseArt.beltPixelsPerCycle
+        case .koala: KoalaArt.beltPixelsPerCycle
+        case .capybara: CapybaraArt.beltPixelsPerCycle
+        case .penguin: PenguinArt.beltPixelsPerCycle
         }
     }
 

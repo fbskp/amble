@@ -44,6 +44,9 @@ struct WalkRow: View {
                     .font(.subheadline.weight(.semibold))
                 HStack(spacing: 4) {
                     Text(entry.walk.start, format: .dateTime.hour().minute())
+                    if entry.walk.isOutdoor == true {
+                        Image(systemName: "tree").accessibilityLabel("Outdoors")
+                    }
                     if entry.isPending {
                         Image(systemName: "clock.arrow.circlepath").accessibilityLabel("Waiting for Apple Health")
                     }
@@ -145,7 +148,10 @@ struct WalkDetailView: View {
             VStack(alignment: .leading, spacing: 18) {
                 Text(verbatim: timeRange).font(.subheadline).foregroundStyle(.secondary)
                 // A manual walk only has the totals the user entered, so there is no speed curve to show.
-                if walk.isManual == true {
+                if walk.isOutdoor == true {
+                    Label("Outdoors, from Apple Health", systemImage: "tree")
+                        .font(.footnote).foregroundStyle(.secondary)
+                } else if walk.isManual == true {
                     Label("Entered by hand", systemImage: "hand.tap")
                         .font(.footnote).foregroundStyle(.secondary)
                 } else {
@@ -175,7 +181,7 @@ struct WalkDetailView: View {
         .navigationTitle(Text(walk.start, format: .dateTime.weekday(.wide).day().month(.wide)))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { shareButton } }
-        .task { if walk.isManual != true { await load() } }
+        .task { if walk.isManual != true, walk.isOutdoor != true { await load() } }
         .task(id: units) { shareCard = WalkShare.image(for: walk, units: units, companion: GoalsStore.shared.companion) }
     }
 

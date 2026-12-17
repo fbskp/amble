@@ -131,7 +131,7 @@ struct AchievementsView: View {
             .onTapGesture(perform: counterTapped)
             if debugMode { DebugPanel(store: store, debugMode: $debugMode) }
             VStack(alignment: .leading, spacing: 8) {
-                Text("Companions").font(.headline).padding(.horizontal)
+                Text("Companions").font(.headline).padding(.horizontal, .pageMargin)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(alignment: .top, spacing: 10) {
                         ForEach(AnimalID.allCases, id: \.self) { animal in
@@ -146,7 +146,7 @@ struct AchievementsView: View {
                         }
                     }
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal)
+                    .padding(.horizontal, .pageMargin)
                 }
             }
             .padding(.top, 14)
@@ -155,6 +155,7 @@ struct AchievementsView: View {
             if !open.isEmpty { section("Still to earn", open) }
         }
         .navigationTitle("Awards")
+        .settingsButton()
         .task { await store.refresh() }
     }
 
@@ -179,7 +180,7 @@ struct AchievementsView: View {
                 }
             }
         }
-        .padding(.horizontal).padding(.top, 14)
+        .padding(.horizontal, .pageMargin).padding(.top, 14)
     }
 
     private var earned: [AchievementID] {
@@ -342,6 +343,12 @@ struct DebugPanel: View {
                 }
                 .labelsHidden()
             }
+            #if DEBUG
+            HStack(spacing: 10) {
+                button("Jump to next station") { JourneyLog.shared.debugJump() }
+                button("Reset journeys") { JourneyLog.shared.debugReset() }
+            }
+            #endif
             HStack(spacing: 10) {
                 button("Reset animals") { store.debugResetAnimals() }
                 button("Hide") { debugMode = false }
@@ -349,7 +356,7 @@ struct DebugPanel: View {
         }
         .padding(14)
         .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
-        .padding(.horizontal).padding(.top, 14)
+        .padding(.horizontal, .pageMargin).padding(.top, 14)
     }
 
     private func button(_ title: String, action: @escaping () -> Void) -> some View {

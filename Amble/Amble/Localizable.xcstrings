@@ -1,6 +1,36 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Every companion you have earned comes with its own icon." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder Begleiter, den du freigeschaltet hast, bringt sein eigenes Symbol mit."
+          }
+        }
+      }
+    },
+    "Standard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        }
+      }
+    },
+    "App icon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Symbol"
+          }
+        }
+      }
+    },
     "" : {
       "shouldTranslate" : false
     },
@@ -107,7 +137,7 @@
         }
       }
     },
-    "%lld more walks" : {
+    "%lld more active days" : {
       "localizations" : {
         "de" : {
           "variations" : {
@@ -115,13 +145,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Spaziergang"
+                  "value" : "%lld aktiver Tag"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Spaziergänge"
+                  "value" : "%lld aktive Tage"
                 }
               }
             }
@@ -133,13 +163,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld more walk"
+                  "value" : "%lld more active day"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld more walks"
+                  "value" : "%lld more active days"
                 }
               }
             }
@@ -153,6 +183,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld von %lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld walks in the file were new and have been added." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld Spaziergängen in der Datei waren neu und wurden hinzugefügt."
           }
         }
       }
@@ -337,12 +377,12 @@
         }
       }
     },
-    "A week runs from %@ to %@. Both goals must be reached to complete it." : {
+    "A week runs from %@ to %@. An active day is a day with at least one walk. Both goals must be reached to complete it." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Woche läuft von %@ bis %@. Beide Ziele müssen erreicht werden, um sie abzuschließen."
+            "value" : "Eine Woche läuft von %@ bis %@. Ein aktiver Tag ist ein Tag mit mindestens einem Spaziergang. Beide Ziele müssen erreicht werden, um sie abzuschließen."
           }
         }
       }
@@ -1020,6 +1060,36 @@
         }
       }
     },
+    "Export failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Export progress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt exportieren"
+          }
+        }
+      }
+    },
+    "Export walks as CSV" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergänge als CSV exportieren"
+          }
+        }
+      }
+    },
     "Far From the Trunk" : {
       "localizations" : {
         "de" : {
@@ -1060,32 +1130,32 @@
         }
       }
     },
-    "Finish 10 walks." : {
+    "Walk on 10 days." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beende 10 Spaziergänge."
+            "value" : "Geh an 10 Tagen."
           }
         }
       }
     },
-    "Finish 100 walks." : {
+    "Walk on 100 days." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beende 100 Spaziergänge."
+            "value" : "Geh an 100 Tagen."
           }
         }
       }
     },
-    "Finish 50 walks." : {
+    "Walk on 50 days." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beende 50 Spaziergänge."
+            "value" : "Geh an 50 Tagen."
           }
         }
       }
@@ -1310,6 +1380,36 @@
         }
       }
     },
+    "Import failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Import progress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt importieren"
+          }
+        }
+      }
+    },
+    "Imported" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importiert"
+          }
+        }
+      }
+    },
     "Jungle Trek" : {
       "localizations" : {
         "de" : {
@@ -1496,6 +1596,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minuten pro Woche: %lld"
+          }
+        }
+      }
+    },
+    "Moves your walks, achievements, companions and goals to another phone, also between Android and iPhone. Import adds what is missing and never removes anything. The CSV file has one line per walk, for a spreadsheet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überträgt deine Spaziergänge, Erfolge, Begleiter und Ziele auf ein anderes Handy, auch zwischen Android und iPhone. Beim Importieren wird ergänzt, was fehlt; nichts wird entfernt. Die CSV-Datei hat eine Zeile pro Spaziergang, für eine Tabellenkalkulation."
           }
         }
       }
@@ -1901,6 +2011,16 @@
         }
       }
     },
+    "Preparing..." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird vorbereitet..."
+          }
+        }
+      }
+    },
     "Privacy policy" : {
       "localizations" : {
         "de" : {
@@ -2281,6 +2401,66 @@
         }
       }
     },
+    "Count outdoor walks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergänge draußen mitzählen"
+          }
+        }
+      }
+    },
+    "Count walks from" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergänge zählen ab"
+          }
+        }
+      }
+    },
+    "Outdoor walks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaziergänge draußen"
+          }
+        }
+      }
+    },
+    "Outdoors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draußen"
+          }
+        }
+      }
+    },
+    "Outdoors, from Apple Health" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draußen, aus Apple Health"
+          }
+        }
+      }
+    },
+    "Walking and hiking workouts that your Apple Watch or another app saves to Apple Health count like walks on the pad. Steps without a workout do not count." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geh- und Wander-Workouts, die deine Apple Watch oder eine andere App in Apple Health speichert, zählen wie Spaziergänge auf dem Pad. Schritte ohne Workout zählen nicht."
+          }
+        }
+      }
+    },
     "Speech bubbles" : {
       "localizations" : {
         "de" : {
@@ -2641,6 +2821,26 @@
         }
       }
     },
+    "This file comes from a newer version of Amble. Update the app first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei stammt aus einer neueren Version von Amble. Aktualisiere zuerst die App."
+          }
+        }
+      }
+    },
+    "This is not an Amble export file." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist keine Amble-Exportdatei."
+          }
+        }
+      }
+    },
     "This is the fastest I've moved all year." : {
       "localizations" : {
         "de" : {
@@ -2942,12 +3142,12 @@
         }
       }
     },
-    "Walk 3 times in one week." : {
+    "Walk on 3 days in one week." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geh 3-mal in einer Woche."
+            "value" : "Geh an 3 Tagen in einer Woche."
           }
         }
       }
@@ -3132,12 +3332,12 @@
         }
       }
     },
-    "Walks per week: %lld" : {
+    "Active days per week: %lld" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spaziergänge pro Woche: %lld"
+            "value" : "Aktive Tage pro Woche: %lld"
           }
         }
       }
@@ -3262,6 +3462,16 @@
         }
       }
     },
+    "Your data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Daten"
+          }
+        }
+      }
+    },
     "Your first companion." : {
       "localizations" : {
         "de" : {
@@ -3359,6 +3569,626 @@
     },
     "•" : {
       "shouldTranslate" : false
+    },
+    "Arrived in %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angekommen: %@"
+          }
+        }
+      }
+    },
+    "Still %@ to %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch %1$@ bis %2$@"
+          }
+        }
+      }
+    },
+    "Trail complete" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weg geschafft"
+          }
+        }
+      }
+    },
+    "Turns the card over" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dreht die Karte um"
+          }
+        }
+      }
+    },
+    "Still ahead" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liegt noch vor dir"
+          }
+        }
+      }
+    },
+    "The journey started on %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Reise begann am %@."
+          }
+        }
+      }
+    },
+    "Reached on %@. Walks on this stage: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreicht am %1$@. Läufe auf dieser Etappe: %2$lld"
+          }
+        }
+      }
+    },
+    "Journeys" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reisen"
+          }
+        }
+      }
+    },
+    "%@ of %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@"
+          }
+        }
+      }
+    },
+    "%@, %lld stations" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$lld Stationen"
+          }
+        }
+      }
+    },
+    "Walks count while this journey is on. Distances are approximate." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läufe zählen, solange diese Reise läuft. Die Entfernungen sind ungefähr."
+          }
+        }
+      }
+    },
+    "Finish your walk to start or pause a journey." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beende deinen Lauf, um eine Reise zu starten oder zu pausieren."
+          }
+        }
+      }
+    },
+    "Switch journeys?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reise wechseln?"
+          }
+        }
+      }
+    },
+    "Switch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wechseln"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Your current journey is paused. You can continue it later from where you are." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine aktuelle Reise wird pausiert. Du kannst sie später an derselben Stelle fortsetzen."
+          }
+        }
+      }
+    },
+    "Completed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschafft"
+          }
+        }
+      }
+    },
+    "Under way" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterwegs"
+          }
+        }
+      }
+    },
+    "Paused" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert"
+          }
+        }
+      }
+    },
+    "Pause journey" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reise pausieren"
+          }
+        }
+      }
+    },
+    "Continue journey" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reise fortsetzen"
+          }
+        }
+      }
+    },
+    "Start journey" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reise starten"
+          }
+        }
+      }
+    },
+    "Through the Harz, over the Brocken and down the Bode valley." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durch den Harz, über den Brocken und das Bodetal hinab."
+          }
+        }
+      }
+    },
+    "A half-timbered town at the western edge of the Harz, where the witches' trail sets off." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Fachwerkstadt am Westrand des Harzes, hier beginnt der Hexenstieg."
+          }
+        }
+      }
+    },
+    "High moorland with a clear view across to the Brocken." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hochmoor mit freiem Blick hinüber zum Brocken."
+          }
+        }
+      }
+    },
+    "At 1,141 metres the highest mountain in northern Germany, and often wrapped in fog." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit 1.141 Metern der höchste Berg Norddeutschlands, oft im Nebel."
+          }
+        }
+      }
+    },
+    "Here the narrow-gauge steam trains stop on their way up the Brocken." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier halten die Dampfzüge der Schmalspurbahn auf dem Weg zum Brocken."
+          }
+        }
+      }
+    },
+    "A village on the river Bode, next to a reservoir and a small waterfall." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Dorf an der Bode, mit Talsperre und kleinem Wasserfall in der Nähe."
+          }
+        }
+      }
+    },
+    "Known for its show caves full of stalactites." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekannt für seine Tropfsteinhöhlen."
+          }
+        }
+      }
+    },
+    "A quiet village deep in the Bode valley." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein stilles Dorf tief im Bodetal."
+          }
+        }
+      }
+    },
+    "The end, where the Bode leaves its gorge below the Hexentanzplatz." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Ziel: Hier verlässt die Bode ihre Schlucht unterhalb des Hexentanzplatzes."
+          }
+        }
+      }
+    },
+    "Where it starts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier geht es los"
+          }
+        }
+      }
+    },
+    "The start near Pirna, where the path enters a narrow sandstone valley." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Start bei Pirna, wo der Weg in ein enges Sandsteintal führt."
+          }
+        }
+      }
+    },
+    "A small town on the Elbe, with a castle ruin above the market square." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Städtchen an der Elbe, mit einer Burgruine über dem Markt."
+          }
+        }
+      }
+    },
+    "A stone bridge among rock needles, high above the Elbe." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine steinerne Brücke zwischen Felsnadeln, hoch über der Elbe."
+          }
+        }
+      }
+    },
+    "A castle town above the Polenz valley, known for its puppet plays." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Burgstadt über dem Polenztal, bekannt für ihr Puppenspiel."
+          }
+        }
+      }
+    },
+    "A ridge village with half-timbered houses and a view of the table mountains." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Höhendorf mit Fachwerkhäusern und Blick auf die Tafelberge."
+          }
+        }
+      }
+    },
+    "An old sawmill in the Kirnitzsch valley." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine alte Sägemühle im Kirnitzschtal."
+          }
+        }
+      }
+    },
+    "The last village on the Elbe before the Czech border. Here the path turns back." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das letzte Dorf an der Elbe vor der tschechischen Grenze. Hier kehrt der Weg um."
+          }
+        }
+      }
+    },
+    "A huge fortress on a table mountain, never taken by force." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine mächtige Festung auf einem Tafelberg, nie mit Gewalt erobert."
+          }
+        }
+      }
+    },
+    "Below the Rauenstein, a narrow ridge of rock with wide views." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterhalb des Rauensteins, eines schmalen Felsgrats mit weiter Sicht."
+          }
+        }
+      }
+    },
+    "The end, in the old town of Pirna with its large church." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Ziel in der Altstadt von Pirna mit ihrer großen Kirche."
+          }
+        }
+      }
+    },
+    "A green mountain lake below the Seekofel, where the high route begins." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein grüner Bergsee unter dem Seekofel, hier beginnt der Höhenweg."
+          }
+        }
+      }
+    },
+    "A wide high plateau with mountain huts and grazing cattle." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine weite Hochfläche mit Hütten und weidenden Kühen."
+          }
+        }
+      }
+    },
+    "A high valley of pale rock, rich in Ladin legends." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Hochtal aus hellem Fels, reich an ladinischen Sagen."
+          }
+        }
+      }
+    },
+    "One of the highest points of the way, with tunnels from the First World War." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einer der höchsten Punkte des Wegs, mit Stollen aus dem Ersten Weltkrieg."
+          }
+        }
+      }
+    },
+    "The hut on the summit is one of the oldest in the Dolomites." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Gipfelhütte ist eine der ältesten in den Dolomiten."
+          }
+        }
+      }
+    },
+    "A pass below the mighty walls of the Pelmo." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Pass unter den mächtigen Wänden des Pelmo."
+          }
+        }
+      }
+    },
+    "A small lake at the foot of the great wall of the Civetta." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein kleiner See am Fuß der großen Civetta-Wand."
+          }
+        }
+      }
+    },
+    "A hut among larches, beneath the towers of the Civetta." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Hütte zwischen Lärchen, unter den Türmen der Civetta."
+          }
+        }
+      }
+    },
+    "A quiet pass, and the gateway to the wilder southern part." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein stiller Pass und das Tor zum wilderen Südteil."
+          }
+        }
+      }
+    },
+    "A lonely hut in the national park of the Belluno Dolomites." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine einsame Hütte im Nationalpark der Belluneser Dolomiten."
+          }
+        }
+      }
+    },
+    "The end, in the old town above the river Piave." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Ziel in der Altstadt über dem Fluss Piave."
+          }
+        }
+      }
+    },
+    "Through Saxon Switzerland, past sandstone rocks high above the Elbe." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durch die Sächsische Schweiz, vorbei an Sandsteinfelsen hoch über der Elbe."
+          }
+        }
+      }
+    },
+    "The high route through the Dolomites, from a green lake down to Belluno." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Höhenweg durch die Dolomiten, von einem grünen See hinab nach Belluno."
+          }
+        }
+      }
+    },
+    "Route: © OpenStreetMap contributors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strecke: © OpenStreetMap-Mitwirkende"
+          }
+        }
+      }
+    },
+    "Map of the route" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karte der Strecke"
+          }
+        }
+      }
+    },
+    "Turn over" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umdrehen"
+          }
+        }
+      }
+    },
+    "A small village among meadows and the old ponds of the Upper Harz mines." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein kleines Dorf zwischen Wiesen und den alten Teichen des Oberharzer Bergbaus."
+          }
+        }
+      }
+    },
+    "An old mining town at the head of the Oker valley." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine alte Bergstadt am Anfang des Okertals."
+          }
+        }
+      }
+    },
+    "More journeys coming soon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Reisen folgen bald"
+          }
+        }
+      }
+    },
+    "Active days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktive Tage"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

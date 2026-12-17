@@ -21,7 +21,13 @@ final class ManualWalk {
         var end: Date?
     }
 
-    private var state: State? { didSet { persist() } }
+    private var state: State? {
+        didSet {
+            persist()
+            // Starting or dropping a walk changes whether today still needs a reminder.
+            if (oldValue == nil) != (state == nil) { Task { await Reminder.reschedule() } }
+        }
+    }
     private let defaults: UserDefaults
     private let activity = WalkActivityController(manual: true)
 
