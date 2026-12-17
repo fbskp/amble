@@ -27,6 +27,7 @@ Progress files stay compatible: Android skips achievements and companions it doe
 
 ## Next (iOS)
 
+- The page of a journey is divided into three parts: Route, Postcards and Ahead.
 - Outdoor walks: walking and hiking workouts that your Apple Watch or another app saved to Apple Health can count like
   walks on the pad, from a date you choose (Settings > Outdoor walks, off by default).
 - Changed: the weekly goal counts active days instead of walks, so several short walks on one day no longer fill it. The same

@@ -1,6 +1,36 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Route" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strecke"
+          }
+        }
+      }
+    },
+    "Postcards" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postkarten"
+          }
+        }
+      }
+    },
+    "Ahead" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch vor dir"
+          }
+        }
+      }
+    },
     "Every companion you have earned comes with its own icon." : {
       "localizations" : {
         "de" : {
@@ -3606,16 +3636,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dreht die Karte um"
-          }
-        }
-      }
-    },
-    "Still ahead" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Liegt noch vor dir"
           }
         }
       }

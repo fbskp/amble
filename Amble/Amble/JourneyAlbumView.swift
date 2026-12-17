@@ -10,16 +10,28 @@ struct JourneyAlbumView: View {
 
     var body: some View {
         let progress = JourneyLog.shared.progress(journey)
+        let reached = journey.stations.filter { progress.arrivals[$0.id] != nil }
+        let ahead = journey.stations.filter { progress.arrivals[$0.id] == nil }
         ScrollView {
             VStack(spacing: 16) {
+                heading("Route")
                 VStack(spacing: 6) {
                     Text("\(units.trailDistance(min(progress.meters, journey.length))) of \(units.trailDistance(journey.length))")
                         .font(.headline)
                     profile(meters: progress.meters).frame(height: 90)
                 }
                 RouteMapView(journey: journey.id, fraction: progress.meters / journey.length)
-                ForEach(journey.stations) { station in
-                    card(station, arrival: progress.arrivals[station.id])
+                if !reached.isEmpty {
+                    heading("Postcards")
+                    ForEach(reached) { station in
+                        card(station, arrival: progress.arrivals[station.id])
+                    }
+                }
+                if !ahead.isEmpty {
+                    heading("Ahead")
+                    ForEach(ahead) { station in
+                        card(station, arrival: nil)
+                    }
                 }
                 Text("Walks count while this journey is on. Distances are approximate.")
                     .font(.footnote).foregroundStyle(.secondary)
@@ -29,6 +41,13 @@ struct JourneyAlbumView: View {
         .navigationTitle(Text(verbatim: journey.id.name))
         .navigationBarTitleDisplayMode(.inline)
         .task { await store.refresh() }
+    }
+
+    private func heading(_ title: LocalizedStringKey) -> some View {
+        Text(title).font(.title3.weight(.bold))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 8)
+            .accessibilityAddTraits(.isHeader)
     }
 
     /// Height over distance, filled as far as walked, with a dot for each station.
@@ -79,7 +98,7 @@ struct JourneyAlbumView: View {
             VStack(spacing: 4) {
                 Image(systemName: "signpost.right").font(.title2)
                 Text(verbatim: "\(station.id.name) · \(units.trailDistance(station.meters))").font(.subheadline.weight(.semibold))
-                Text(station.meters == 0 ? "Where it starts" : "Still ahead").font(.footnote)
+                if station.meters == 0 { Text("Where it starts").font(.footnote) }
             }
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, minHeight: 90)
